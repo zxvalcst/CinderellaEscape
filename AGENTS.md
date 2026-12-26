@@ -12,7 +12,7 @@ Camera: zoom in/out, roll, pitch, yaw, orbit, collision, cinematography.
 Lighting: ambient, diffuse, specular, shadow, transparency, theme-appropriate lighting, environment.
 
 ## Stack
-Vite + Three.js, plain JavaScript modules. Models are GLB in public/models/.
+Vite + Three.js, plain JavaScript modules. Models are GLB or FBX in public/models/.
 raw-assets/ holds original downloads and is not committed.
 
 ## Code layout
@@ -29,9 +29,12 @@ new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 1, 700)
   lower near for that shot only, then restore it.
 - Call updateProjectionMatrix() after changing fov, near or far.
 
-## Cuts (team to confirm)
-The overview says one continuous take, but panels 3, 5 and 7 ask for cuts.
-Until confirmed: cut only where a panel says so, otherwise fly the camera.
+## Playback
+- One button starts the whole 1:40 sequence, with no further input.
+- "One take" means automatic playback. Camera cuts are allowed where the storyboard says so.
+- Playback UI: play/pause, seek bar, fast forward, hide UI.
+- Everything must be computed from timeline time, so seeking works (including slipper.js).
+- Panel timings live in one file. Panel 4 may be made longer to show the prince and Cinderella's simultaneous actions.
 
 ## Working rules
 - Never run git commit or git push, and never change git history. The user does this.
