@@ -1,0 +1,7 @@
+node_modules/
+dist/
+raw-assets/*
+!raw-assets/.gitkeep
+.DS_Store
+Thumbs.db
+.env
