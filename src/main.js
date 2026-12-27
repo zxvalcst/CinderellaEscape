@@ -136,6 +136,7 @@ function setCameraPreset(pos, target) {
 
 // ---------- Build Panel Jump Buttons & Full 1:40 Segment Indicator ----------
 function buildTimelineUI() {
+  seekBar.max = String(ACTIVE_DURATION);
   seekSegments.innerHTML = '';
   seekPanels.innerHTML = '';
   panelButtons.clear();
@@ -168,7 +169,7 @@ function syncUI(state) {
   pbTime.textContent = `${formatTime(state.time)} / ${formatTime(state.maxPlayTime)}`;
   pbPanelLabel.textContent =
     `Panel ${state.panel.id} · ${state.panel.title}` +
-    (state.panel.cutAtEnd && state.time >= state.panel.end - 0.05 ? ' [CUT → P4]' : '');
+    (state.panel.cutAtEnd && state.time >= state.panel.end - 0.05 ? ` [CUT → P${state.panel.id + 1}]` : '');
 
   if (!isScrubbing) {
     seekBar.value = String(state.time);
@@ -256,6 +257,15 @@ async function init() {
     scene.add(cind);
     addSkirtTuckMorph(cind);
 
+    // Prince Charming normalized to 1.80 m (Panels 5–6)
+    loadingText.textContent = 'Loading Prince Charming (1.80 m)…';
+    const princeData = await loadModel(ASSET_MAP.get('prince'));
+    const prince = princeData.root;
+    prince.scale.setScalar(MODEL_SCALES.prince);
+    prince.visible = false;
+    enableShadows(prince);
+    scene.add(prince);
+
     // Glass slipper (0.28 m) managed deterministically via SlipperFall
     loadingText.textContent = 'Loading glass slipper (0.28 m)…';
     const slipperData = await loadModel(ASSET_MAP.get('glass_slipper'));
@@ -266,10 +276,12 @@ async function init() {
       MODEL_SCALES.glass_slipper * 1.903 // 0.28 m
     );
 
-    // Pure-time director for Panels 1–3
+    // Pure-time director for Panels 1–3 & 5–6 (Panel 4 placeholder)
     director = createTimelineDirector({
       cinderella: cind,
       cinderellaClips: cindData.animations,
+      prince,
+      princeClips: princeData.animations,
       horseA,
       horseAClips: horseData.animations,
       horseB,
@@ -283,7 +295,7 @@ async function init() {
       lighting,
     });
 
-    // Camera choreography controller for Panels 1–3
+    // Camera choreography controller for Panels 1–3 & 5–6
     shotCam = createShotCameraController(camera, colliders);
 
     timeline.addEvaluator((ctx) => {

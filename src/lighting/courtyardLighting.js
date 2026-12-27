@@ -249,6 +249,11 @@ export function setupCourtyardLighting(scene, courtyardRoot) {
   nightGroup.add(stairKey);
   torchLights.push(stairKey);
 
+  // Arch key light so Prince reads clearly at the top of the stairs in Panels 5–6
+  const archPrinceKey = new THREE.PointLight(0xffe0b2, 0, 26, 1.35);
+  archPrinceKey.position.set(-2.2, 13.6, -68.2);
+  nightGroup.add(archPrinceKey);
+
   scene.add(nightGroup);
 
   // Studio inspection group (bright neutral lights)
@@ -285,7 +290,10 @@ export function setupCourtyardLighting(scene, courtyardRoot) {
    * Pure-time light animation (flicker + doorway glow + clock strike pulse + slipper sparkle).
    * Safe for seeking because it depends only on `timeSec` and input state.
    */
-  function updateAtTime(timeSec, { doorOpen = 0, clockPulse = 0, slipperActive = false, slipperPos = null } = {}) {
+  function updateAtTime(
+    timeSec,
+    { doorOpen = 0, clockPulse = 0, slipperActive = false, slipperPos = null, slipperIntensity = 6.5, princeArchKey = 0 } = {}
+  ) {
     if (!nightGroup.visible) return;
     for (const pt of torchLights) {
       const f =
@@ -295,9 +303,10 @@ export function setupCourtyardLighting(scene, courtyardRoot) {
       pt.intensity = pt.userData.baseIntensity * f;
     }
     doorwayGlow.intensity = 6 + doorOpen * 62 + clockPulse * 24;
+    archPrinceKey.intensity = princeArchKey;
     if (slipperActive && slipperPos) {
       slipperLight.position.set(slipperPos.x + 0.35, slipperPos.y + 0.45, slipperPos.z + 0.25);
-      slipperLight.intensity = 6.5;
+      slipperLight.intensity = slipperIntensity;
     } else {
       slipperLight.intensity = 0;
     }

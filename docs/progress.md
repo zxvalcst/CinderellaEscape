@@ -20,13 +20,21 @@
   - Doors, actors & Panels 1–3: hinged real palace double doors at `z = -125.97` (`src/actors/doors.js`, splitting `Object_172`/`Object_176`); pure-time director (`src/actors/timelineActors.js`) with seamless dual-action loop crossfade (`0.08s` fade for the new treadmill `slow_run.fbx`) and foot-stride measurement. Panel 2 set to `7–20s` (`13s`, `~3.17 m/s`, matching the stairs pace `~3.28 m/s`) with elevated side→behind camera (`cinderella_escape.mp4` / `panel02` ref). Panel 1 clears the `y = 20.5` gate crest (`y = 33.5 → 13.8`, `≥ 23.0` behind `z = 6.5`). Panel 3 (`20–30s`) stumbles on `Stairs_Flight3`, pops the slipper behind her heel, zooms into a tight step-level close-up (`FOV 36→32`, `near = 0.08`, `glass_slippers.mp4` ref), and hard-cuts mid-tumble at `30.0s` before landing (Panel 5 will land it flat on its side on `Landing_2`).
   - Docs updated: `docs/asset_report.md` records new treadmill `slow_run.fbx` (`549,616` bytes; old kept as `slow_run2.fbx`), Prince clip status, and `castle_passage.glb` raw bounds.
 
+- **Session 4 (Panels 5 & 6 built, awaiting browser visual check; Panel 4 placeholder, Panels 1–3 untouched):**
+  - Updated `src/timeline/panels.js`: Panel 5 `34–44.8s` (`10.8s`), Panel 6 `44.8–52.8s` (`8.0s`), `ACTIVE_DURATION = 52.8s`, `TOTAL_DURATION = 107.8s` (`1:47.8`).
+  - Added subtle `archPrinceKey` point light in `src/lighting/courtyardLighting.js` (0 during P1–P3, lit for Prince in P5–P6) and optional `slipperIntensity` parameter.
+  - Loaded `prince` (`1.80 m`) in `src/main.js`, updated `index.html` seek max/labels dynamically, and wired dynamic cut label `P${id+1}`.
+  - Updated `src/actors/timelineActors.js`:
+    - Panel 5 slipper finishes rolling onto flat `Landing_2` (`0.12, 5.015, -48.10`), settling flat on its side (`Euler(π/2, 0.55, 0)`) without touching Panel 3's trajectory.
+    - Trimmed `running_to_turn` start (`0.32s`) on `Landing_2`, trimmed `edge_slip` (`0.38–1.88s`, `1.50s`) to remove the standing lead-in/trailing rise so she's mid-trip on cut, then immediately plays `walking_turn_180` (`+165.7° → 0°`) into `slow_run`, with `groundByToes()` eliminating `edge_slip`'s `+12 cm` floating.
+    - Prince uses the new treadmill `standard_run.fbx` (`2.000s`, 4 strides, `4.23 m/s` measured dynamically via `measureClipStrideSpeed()`) instead of the hardcoded `0.80s` / `3.05 m` cycle length (fixing the `2.77×` hyper-speed leg motion), descending at `3.20 m/s`.
+  - Updated `src/camera/shots.js`:
+    - Panel 5: slipper close-up (`near=0.08`, FOV `50→20` zoom in, `2.0s` hold, `20→50` zoom out), medium glance-back shot, cut to Cinderella's POV of Prince arriving at top of stairs.
+    - Panel 6: cut to front view of Cinderella reaching (`edge_slip` → `walking_turn_180`) with carriage framed behind her, cut to Prince descending with `180°` swing around his `+X` side into an over-the-shoulder view.
+  - Verified `npm run build` passes cleanly (`dist/index.html` and `dist/viewer.html`).
+
 ## Next
-- Visually verify updated Panel 2 pace (`~3.17 m/s`), treadmill `slow_run.fbx`, and Play/Pause UI (`npm run dev`).
-- Test `cabinClip.js` (`K` seats Cinderella, `B` shows outline) and tune `CABIN`.
-- **Session 4 (Panels 4–6):**
-  - Panel 4 (`30–34s`, may extend if needed): scale/light `castle_passage.glb`, upgrade all 66 unlit materials, run Prince along L-shaped carpet using `standard_run` + `running_right_turn` with warm candlelight and back→front handheld camera.
-  - Panel 5 (`34–39s`): slipper finishes tumbling and settles **flat on its side** on `Landing_2` (`y = 5.01`); close-up FOV zoom in (`50 → 20`), hold `2s`, zoom out; Cinderella glances back (`run_look_back`), starts back, cuts to Prince at top of stairs.
-  - Panel 6 (`39–48s`): Prince crosses forecourt (`standard_run` → `walk_to_stop` / `goalkeeper_idle`), camera swings `180°` over-the-shoulder; Cinderella turns `180°` (`walking_turn_180` / `running_to_turn`) and flees down stairs while Prince gives chase (`descending_stairs`).
+- Browser visual check of Panels 5–6 (`P5` and `P6` jump buttons), then Session 5 for Panel 4 (`castle_passage.glb`).
 
 ## Known problems
 - Cinderella's tucked skirt still passes through the carriage floor without the cabin clip (`cabinClip.js` added, not yet browser-checked).

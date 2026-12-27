@@ -12,20 +12,22 @@ function easeInOutCubic(x) {
 }
 
 /**
- * Pure-time camera choreography for Panels 1–3 (0:00–0:35):
+ * Pure-time camera choreography for Panels 1–3 & 5–6 (Panel 4 placeholder):
  *   - Panel 1 (0–7s): High above the gate crest (y >= 22.8 while z > 7.5 so the
  *     z=8.2 crest ornament NEVER blocks the view!), gliding smoothly over the crest,
  *     pitching down and zooming in (FOV 56 -> 30) across the fountain, waiting
  *     carriage & white horses at the foot of the stairs, and up to the castle door.
- *   - Panel 2 (7–25s): Matches cinderella_escape.mp4 & panel02 ref:
- *     starts on an elevated SIDE tracking shot as Cinderella crosses the forecourt,
- *     then sweeps around behind and above her until she runs straight through the
- *     center of the arch looking out toward the courtyard & glowing carriage below.
- *   - Panel 3 (25–35s): Side tracking down the stairs with yaw & ~15° Dutch roll
- *     during her stumble; then cuts to a tight step-level CLOSE-UP (near=0.08,
- *     FOV=34, distance ~1.05m) matching glass_slippers.mp4 as her blue dress exits
- *     frame and the glass slipper tumbles behind her on the stairs — hard cutting
- *     at t=35.0s before it finishes landing!
+ *   - Panel 2 (7–20s): Elevated SIDE tracking shot sweeping around behind and above her.
+ *   - Panel 3 (20–30s): Side tracking down stairs with yaw & ~15° Dutch roll; then tight
+ *     close-up (near=0.08) as the glass slipper tumbles behind her — hard cut mid-tumble.
+ *   - Panel 4 (30–34s): Placeholder (holds last Panel 3 frame).
+ *   - Panel 5 (34–44.8s):
+ *       1) Slipper settles on its side on Landing_2; close-up zoom FOV 50 -> 20, hold, 20 -> 50 (near=0.08).
+ *       2) Medium side-front shot of Cinderella realizing & glancing back (running_to_turn trimmed).
+ *       3) Cut to Cinderella's POV looking up the grand staircase as Prince arrives at the top.
+ *   - Panel 6 (44.8–54.0s):
+ *       4) Cut to front view of Cinderella reaching for slipper (edge_slip -> walking_turn_180), carriage behind.
+ *       5) Cut to Prince starting down the stairs, camera swinging 180° into an over-the-shoulder view.
  */
 export function createShotCameraController(camera, colliders) {
   const pos = new THREE.Vector3();
@@ -165,8 +167,116 @@ export function createShotCameraController(camera, colliders) {
         roll = THREE.MathUtils.degToRad(4) * (1 - cuU); // tiny settle tilt out of stumble
         near = 0.08; // temporary close-up near plane (restored to 1 on all other shots!)
       }
+    } else if (panelId === 5) {
+      // Panel 5 (34.0–44.8s):
+      //   1) 34.0–40.0s: Slipper settles flat on its side on Landing_2; FOV 50 -> 20, hold, 20 -> 50
+      //   2) 40.0–42.0s: Medium shot of Cinderella realizing & glancing back (running_to_turn trimmed)
+      //   3) 42.0–44.8s: Cut to Prince arriving at top of stairs from Cinderella's POV
+      const sx = actorState.slipperPos.x;
+      const sy = actorState.slipperPos.y;
+      const sz = actorState.slipperPos.z;
+
+      if (t < 40.0) {
+        const local = t - 34.0; // 0..6.0s
+        // Zoom in (0.8..2.6s), hold (2.6..4.6s), zoom out (4.6..6.0s)
+        let zoomU = 0;
+        if (local < 0.8) {
+          zoomU = 0;
+        } else if (local < 2.6) {
+          zoomU = easeInOutCubic((local - 0.8) / 1.8);
+        } else if (local < 4.6) {
+          zoomU = 1;
+        } else {
+          zoomU = 1 - easeInOutCubic((local - 4.6) / 1.4);
+        }
+
+        const settleU = smoothstep(0, 1.4, local);
+        pos.set(
+          sx + THREE.MathUtils.lerp(1.05, 0.90, settleU),
+          sy + THREE.MathUtils.lerp(0.28, 0.19, zoomU),
+          sz + THREE.MathUtils.lerp(0.42, 0.28, zoomU)
+        );
+        target.set(sx, sy + 0.045, sz);
+        fov = THREE.MathUtils.lerp(50, 20, zoomU);
+        roll = 0;
+        near = 0.08;
+      } else if (t < 42.0) {
+        // Beat 2: Cinderella realizes and glances back (docs/refs/panels5-6.mp4 @ 00:05)
+        const u = smoothstep(0, 1, (t - 40.0) / 2.0);
+        pos.set(
+          cx + THREE.MathUtils.lerp(1.95, 1.72, u),
+          cy + THREE.MathUtils.lerp(1.42, 1.38, u),
+          cz + THREE.MathUtils.lerp(2.40, 1.95, u)
+        );
+        target.set(cx, cy + 1.18, cz - 0.12);
+        fov = THREE.MathUtils.lerp(42, 38, u);
+        roll = 0;
+        near = 1;
+      } else {
+        // Beat 3: Prince arriving at top of stairs, seen from Cinderella's POV (@ 00:06)
+        const px = actorState.princePos.x;
+        const py = actorState.princePos.y;
+        const pz = actorState.princePos.z;
+        pos.set(cx, cy + 1.46, cz + 0.15);
+        target.set(px, py + 1.12, Math.max(-70.8, pz));
+        fov = 38;
+        roll = 0;
+        near = 1;
+      }
+    } else if (panelId === 6) {
+      // Panel 6 (44.8–52.8s):
+      //   4) 44.8–47.6s: Front view of Cinderella mid-trip reaching for slipper (trimmed edge_slip -> walking_turn_180 -> run), carriage behind
+      //   5) 47.6–52.8s: Cut to Prince starting down stairs, camera swinging 180° into OTS view
+      if (t < 47.6) {
+        const u = (t - 44.8) / 2.8;
+        pos.set(
+          THREE.MathUtils.lerp(0.42, 0.28, u),
+          6.42,
+          THREE.MathUtils.lerp(-49.60, -49.35, u)
+        );
+        // Frame Cinderella heroically with the glowing golden carriage behind her shoulders (@ 00:07–00:09)
+        target.set(cx * 0.4, cy + THREE.MathUtils.lerp(0.90, 1.05, smoothstep(0.45, 0.85, u)), cz + 0.15);
+        fov = 44;
+        roll = 0;
+        near = 1;
+      } else {
+        // Beat 5: Prince descends grand staircase; camera swings 180° around his +X side into OTS (@ 00:10–00:11)
+        const local = t - 47.6; // 0..5.2s
+        const swingU = easeInOutCubic(smoothstep(0.6, 3.6, local));
+        const px = actorState.princePos.x;
+        const py = actorState.princePos.y;
+        const pz = actorState.princePos.z;
+
+        const theta = THREE.MathUtils.lerp(0.18, Math.PI - 0.30, swingU);
+        const rx = 2.95; // stays well inside 9 m staircase balustrades (±4.5 m)
+        const rz = THREE.MathUtils.lerp(4.20, 2.75, swingU);
+
+        pos.set(
+          px + Math.sin(theta) * rx,
+          py + THREE.MathUtils.lerp(1.42, 1.88, swingU),
+          pz + Math.cos(theta) * rz
+        );
+
+        const lookFrontX = px;
+        const lookFrontY = py + 1.15;
+        const lookFrontZ = pz;
+
+        const lookOtsX = cx * 0.35;
+        const lookOtsY = cy + 0.95;
+        const lookOtsZ = Math.min(-21.7, cz + 6.0);
+
+        const lookBlend = easeInOutCubic(smoothstep(0.35, 0.92, swingU));
+        target.set(
+          THREE.MathUtils.lerp(lookFrontX, lookOtsX, lookBlend),
+          THREE.MathUtils.lerp(lookFrontY, lookOtsY, lookBlend),
+          THREE.MathUtils.lerp(lookFrontZ, lookOtsZ, lookBlend)
+        );
+        fov = THREE.MathUtils.lerp(46, 52, swingU);
+        roll = 0;
+        near = 1;
+      }
     } else {
-      // Panels 4–12 not implemented yet: hold final close-up frame
+      // Panels 4 & 7–12 not implemented yet: hold final close-up frame
       pos.set(actorState.slipperPos.x + 0.98, actorState.slipperPos.y + 0.2, actorState.slipperPos.z + 0.18);
       target.set(actorState.slipperPos.x, actorState.slipperPos.y + 0.04, actorState.slipperPos.z);
       fov = 32;

@@ -7,8 +7,8 @@
  * architecture and seek bar match the complete 1:40 sequence.
  */
 
-export const TOTAL_DURATION = 103; // ~1:43 (Panel 2 matched to stairs running pace)
-export const ACTIVE_DURATION = 30; // Session 3 implemented range (Panels 1–3)
+export const TOTAL_DURATION = 107.8; // ~1:47.8 (Panels 5–6 tuned so every beat reads clearly)
+export const ACTIVE_DURATION = 52.8; // Panels 1–3 + 5–6 implemented (Panel 4 placeholder)
 
 export const PANELS = [
   {
@@ -49,27 +49,27 @@ export const PANELS = [
   },
   {
     id: 5,
-    title: 'Slipper close-up',
+    title: 'Slipper settles & Prince arrives',
     start: 34,
-    end: 39,
-    implemented: false,
-    cutAtEnd: true,
+    end: 44.8, // 6.0s slipper close-up + 2.0s running_to_turn + 2.8s Prince POV
+    implemented: true,
+    cutAtEnd: true, // cut to front view of Cinderella reaching for slipper
     rubric: ['zoom in and out', 'transparency', 'specular'],
   },
   {
     id: 6,
-    title: 'The prince reaches the stairs',
-    start: 39,
-    end: 48,
-    implemented: false,
+    title: 'Missed slipper & Prince descends',
+    start: 44.8,
+    end: 52.8, // 2.8s front trimmed edge_slip + walking_turn_180 + run, then 5.2s Prince 180° OTS
+    implemented: true,
     cutAtEnd: false,
     rubric: ['yaw', 'cinematography'],
   },
   {
     id: 7,
     title: 'Boarding the carriage (collision)',
-    start: 48,
-    end: 58,
+    start: 52.8,
+    end: 62.8,
     implemented: false,
     cutAtEnd: false,
     rubric: ['collision', 'transparency (water)'],
@@ -77,8 +77,8 @@ export const PANELS = [
   {
     id: 8,
     title: 'The carriage leaves',
-    start: 58,
-    end: 66,
+    start: 62.8,
+    end: 70.8,
     implemented: false,
     cutAtEnd: false,
     rubric: ['yaw', 'zoom out', 'shadow'],
@@ -86,8 +86,8 @@ export const PANELS = [
   {
     id: 9,
     title: 'Orbit around the slipper',
-    start: 66,
-    end: 78,
+    start: 70.8,
+    end: 82.8,
     implemented: false,
     cutAtEnd: false,
     rubric: ['orbit', 'specular', 'transparency'],
@@ -95,8 +95,8 @@ export const PANELS = [
   {
     id: 10,
     title: 'The prince holds the slipper',
-    start: 78,
-    end: 86,
+    start: 82.8,
+    end: 90.8,
     implemented: false,
     cutAtEnd: false,
     rubric: ['zoom in', 'cinematography', 'diffuse'],
@@ -104,8 +104,8 @@ export const PANELS = [
   {
     id: 11,
     title: 'Mounted soldiers give chase',
-    start: 86,
-    end: 96,
+    start: 90.8,
+    end: 100.8,
     implemented: false,
     cutAtEnd: false,
     rubric: ['yaw', 'roll', 'shadow'],
@@ -113,8 +113,8 @@ export const PANELS = [
   {
     id: 12,
     title: 'Ending',
-    start: 96,
-    end: 103,
+    start: 100.8,
+    end: 107.8,
     implemented: false,
     cutAtEnd: false,
     rubric: ['pitch', 'zoom out', 'ambient', 'environment'],
