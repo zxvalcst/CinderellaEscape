@@ -1,0 +1,5433 @@
+{
+  "generatedAt": "2026-12-26T18:46:41.197Z",
+  "totalFiles": 26,
+  "totalBytes": 114643764,
+  "assets": [
+    {
+      "file": "models/characters/cinderella/anims/edge_slip.fbx",
+      "sizeMB": 0.73,
+      "format": "FBX-Binary",
+      "version": 7700,
+      "byteLength": 764528,
+      "hasTake001": true,
+      "hasMixamoRig": true,
+      "hasMixamoColon": true,
+      "hasEmbeddedMedia": false,
+      "texturePathHints": []
+    },
+    {
+      "file": "models/characters/cinderella/anims/holding_idle.fbx",
+      "sizeMB": 0.76,
+      "format": "FBX-Binary",
+      "version": 7700,
+      "byteLength": 800384,
+      "hasTake001": true,
+      "hasMixamoRig": false,
+      "hasMixamoColon": false,
+      "hasEmbeddedMedia": false,
+      "texturePathHints": []
+    },
+    {
+      "file": "models/characters/cinderella/anims/run_look_back.fbx",
+      "sizeMB": 0.63,
+      "format": "FBX-Binary",
+      "version": 7700,
+      "byteLength": 656160,
+      "hasTake001": true,
+      "hasMixamoRig": true,
+      "hasMixamoColon": true,
+      "hasEmbeddedMedia": false,
+      "texturePathHints": []
+    },
+    {
+      "file": "models/characters/cinderella/anims/running_to_turn.fbx",
+      "sizeMB": 0.48,
+      "format": "FBX-Binary",
+      "version": 7700,
+      "byteLength": 499568,
+      "hasTake001": true,
+      "hasMixamoRig": true,
+      "hasMixamoColon": true,
+      "hasEmbeddedMedia": false,
+      "texturePathHints": []
+    },
+    {
+      "file": "models/characters/cinderella/anims/sitting.fbx",
+      "sizeMB": 0.98,
+      "format": "FBX-Binary",
+      "version": 7700,
+      "byteLength": 1032112,
+      "hasTake001": true,
+      "hasMixamoRig": false,
+      "hasMixamoColon": false,
+      "hasEmbeddedMedia": false,
+      "texturePathHints": []
+    },
+    {
+      "file": "models/characters/cinderella/anims/slow_run.fbx",
+      "sizeMB": 0.33,
+      "format": "FBX-Binary",
+      "version": 7700,
+      "byteLength": 349824,
+      "hasTake001": true,
+      "hasMixamoRig": false,
+      "hasMixamoColon": false,
+      "hasEmbeddedMedia": false,
+      "texturePathHints": []
+    },
+    {
+      "file": "models/characters/cinderella/anims/standing_to_crouch.fbx",
+      "sizeMB": 0.31,
+      "format": "FBX-Binary",
+      "version": 7700,
+      "byteLength": 329360,
+      "hasTake001": true,
+      "hasMixamoRig": false,
+      "hasMixamoColon": false,
+      "hasEmbeddedMedia": false,
+      "texturePathHints": []
+    },
+    {
+      "file": "models/characters/cinderella/anims/walking_turn_180.fbx",
+      "sizeMB": 0.32,
+      "format": "FBX-Binary",
+      "version": 7700,
+      "byteLength": 336064,
+      "hasTake001": true,
+      "hasMixamoRig": true,
+      "hasMixamoColon": true,
+      "hasEmbeddedMedia": false,
+      "texturePathHints": []
+    },
+    {
+      "file": "models/characters/cinderella/anims/walking_up_the_stairs.fbx",
+      "sizeMB": 0.36,
+      "format": "FBX-Binary",
+      "version": 7700,
+      "byteLength": 376528,
+      "hasTake001": true,
+      "hasMixamoRig": false,
+      "hasMixamoColon": false,
+      "hasEmbeddedMedia": false,
+      "texturePathHints": []
+    },
+    {
+      "file": "models/characters/cinderella/model.fbx",
+      "sizeMB": 1.45,
+      "format": "FBX-Binary",
+      "version": 7400,
+      "byteLength": 1522204,
+      "hasTake001": false,
+      "hasMixamoRig": false,
+      "hasMixamoColon": false,
+      "hasEmbeddedMedia": true,
+      "texturePathHints": [
+        "/mnt/user-data/outputs/cinderella_mesh2motion.fbm/Image_3.png",
+        "cinderella_mesh2motion.fbm/Image_3.png",
+        "/mnt/user-data/outputs/cinderella_mesh2motion.fbm/Image_1.png",
+        "cinderella_mesh2motion.fbm/Image_1.png",
+        "/mnt/user-data/outputs/cinderella_mesh2motion.fbm/Image_2.png",
+        "cinderella_mesh2motion.fbm/Image_2.png",
+        "/mnt/user-data/outputs/cinderella_mesh2motion.fbm/Image_0.png",
+        "cinderella_mesh2motion.fbm/Image_0.png",
+        "/mnt/user-data/outputs/cinderella_mesh2motion.fbm/Image_4.png",
+        "cinderella_mesh2motion.fbm/Image_4.png"
+      ]
+    },
+    {
+      "file": "models/characters/prince/anims/descending_stairs.fbx",
+      "sizeMB": 0.31,
+      "format": "FBX-Binary",
+      "version": 7700,
+      "byteLength": 328400,
+      "hasTake001": true,
+      "hasMixamoRig": true,
+      "hasMixamoColon": true,
+      "hasEmbeddedMedia": false,
+      "texturePathHints": []
+    },
+    {
+      "file": "models/characters/prince/anims/goalkeeper_idle.fbx",
+      "sizeMB": 0.55,
+      "format": "FBX-Binary",
+      "version": 7700,
+      "byteLength": 579168,
+      "hasTake001": true,
+      "hasMixamoRig": true,
+      "hasMixamoColon": true,
+      "hasEmbeddedMedia": false,
+      "texturePathHints": []
+    },
+    {
+      "file": "models/characters/prince/anims/kneel.fbx",
+      "sizeMB": 0.96,
+      "format": "FBX-Binary",
+      "version": 7700,
+      "byteLength": 1011840,
+      "hasTake001": true,
+      "hasMixamoRig": true,
+      "hasMixamoColon": true,
+      "hasEmbeddedMedia": false,
+      "texturePathHints": []
+    },
+    {
+      "file": "models/characters/prince/anims/picking_up.fbx",
+      "sizeMB": 0.83,
+      "format": "FBX-Binary",
+      "version": 7700,
+      "byteLength": 874160,
+      "hasTake001": true,
+      "hasMixamoRig": true,
+      "hasMixamoColon": true,
+      "hasEmbeddedMedia": false,
+      "texturePathHints": []
+    },
+    {
+      "file": "models/characters/prince/anims/running_right_turn.fbx",
+      "sizeMB": 0.33,
+      "format": "FBX-Binary",
+      "version": 7700,
+      "byteLength": 347072,
+      "hasTake001": true,
+      "hasMixamoRig": true,
+      "hasMixamoColon": true,
+      "hasEmbeddedMedia": false,
+      "texturePathHints": []
+    },
+    {
+      "file": "models/characters/prince/anims/standard_run.fbx",
+      "sizeMB": 0.33,
+      "format": "FBX-Binary",
+      "version": 7700,
+      "byteLength": 350352,
+      "hasTake001": true,
+      "hasMixamoRig": true,
+      "hasMixamoColon": true,
+      "hasEmbeddedMedia": false,
+      "texturePathHints": []
+    },
+    {
+      "file": "models/characters/prince/anims/walk_to_stop.fbx",
+      "sizeMB": 0.49,
+      "format": "FBX-Binary",
+      "version": 7700,
+      "byteLength": 515872,
+      "hasTake001": true,
+      "hasMixamoRig": true,
+      "hasMixamoColon": true,
+      "hasEmbeddedMedia": false,
+      "texturePathHints": []
+    },
+    {
+      "file": "models/characters/prince/model.fbx",
+      "sizeMB": 2.31,
+      "format": "FBX-Binary",
+      "version": 7400,
+      "byteLength": 2425212,
+      "hasTake001": false,
+      "hasMixamoRig": true,
+      "hasMixamoColon": true,
+      "hasEmbeddedMedia": true,
+      "texturePathHints": [
+        "prince_outfit_v6_basecolor.png",
+        "/mnt/user-data/outputs/prince_charming_mixamo_v6.fbm/prince_outfit_v6_basecolor.png",
+        "prince_charming_mixamo_v6.fbm/prince_outfit_v6_basecolor.png",
+        "prince_closure_white.png",
+        "/mnt/user-data/outputs/prince_charming_mixamo_v6.fbm/prince_closure_white.png",
+        "prince_charming_mixamo_v6.fbm/prince_closure_white.png"
+      ]
+    },
+    {
+      "file": "models/environment/castle_courtyard.glb",
+      "sizeMB": 5.4,
+      "format": "GLB",
+      "version": 2,
+      "byteLength": 5666240,
+      "declaredLength": 5666240,
+      "generator": "Sketchfab-17.3.0",
+      "extensionsUsed": [
+        "KHR_materials_unlit"
+      ],
+      "extensionsRequired": [],
+      "meshCount": 301,
+      "primitiveCount": 301,
+      "nodeCount": 301,
+      "vertexCount": 162306,
+      "triangleCount": 54102,
+      "materialCount": 102,
+      "textureCount": 90,
+      "imageCount": 90,
+      "externalImageRefs": [],
+      "imageDetails": [
+        {
+          "index": 0,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1736,
+          "width": 64,
+          "height": 128
+        },
+        {
+          "index": 1,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 2522,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "index": 2,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 87,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 3,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 87,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 4,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 97,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "index": 5,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 97,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "index": 6,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 690,
+          "width": 64,
+          "height": 32
+        },
+        {
+          "index": 7,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 2164,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 8,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 452,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 9,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 2240,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 10,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 798,
+          "width": 32,
+          "height": 64
+        },
+        {
+          "index": 11,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 2961,
+          "width": 128,
+          "height": 64
+        },
+        {
+          "index": 12,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 448,
+          "width": 32,
+          "height": 64
+        },
+        {
+          "index": 13,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1189,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "index": 14,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 100,
+          "width": 32,
+          "height": 32
+        },
+        {
+          "index": 15,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 450,
+          "width": 128,
+          "height": 64
+        },
+        {
+          "index": 16,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 863,
+          "width": 64,
+          "height": 32
+        },
+        {
+          "index": 17,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 852,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 18,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 4436,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "index": 19,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 989,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 20,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1020,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 21,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 2350,
+          "width": 128,
+          "height": 64
+        },
+        {
+          "index": 22,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1975,
+          "width": 128,
+          "height": 64
+        },
+        {
+          "index": 23,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 883,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 24,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1495,
+          "width": 128,
+          "height": 64
+        },
+        {
+          "index": 25,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1039,
+          "width": 64,
+          "height": 32
+        },
+        {
+          "index": 26,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1589,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 27,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 2467,
+          "width": 128,
+          "height": 64
+        },
+        {
+          "index": 28,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 425,
+          "width": 32,
+          "height": 32
+        },
+        {
+          "index": 29,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1358,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 30,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1539,
+          "width": 64,
+          "height": 128
+        },
+        {
+          "index": 31,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 776,
+          "width": 32,
+          "height": 64
+        },
+        {
+          "index": 32,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 552,
+          "width": 32,
+          "height": 64
+        },
+        {
+          "index": 33,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 2351,
+          "width": 128,
+          "height": 64
+        },
+        {
+          "index": 34,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1069,
+          "width": 128,
+          "height": 64
+        },
+        {
+          "index": 35,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 2961,
+          "width": 128,
+          "height": 64
+        },
+        {
+          "index": 36,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1753,
+          "width": 128,
+          "height": 64
+        },
+        {
+          "index": 37,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1788,
+          "width": 128,
+          "height": 64
+        },
+        {
+          "index": 38,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 987,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 39,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1033,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 40,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1869,
+          "width": 128,
+          "height": 64
+        },
+        {
+          "index": 41,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 2804,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "index": 42,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1863,
+          "width": 64,
+          "height": 128
+        },
+        {
+          "index": 43,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 397,
+          "width": 32,
+          "height": 32
+        },
+        {
+          "index": 44,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 2240,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 45,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 2247,
+          "width": 64,
+          "height": 128
+        },
+        {
+          "index": 46,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 4042,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "index": 47,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 2336,
+          "width": 64,
+          "height": 128
+        },
+        {
+          "index": 48,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 4112,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "index": 49,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 2249,
+          "width": 64,
+          "height": 128
+        },
+        {
+          "index": 50,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 643,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 51,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 941,
+          "width": 64,
+          "height": 128
+        },
+        {
+          "index": 52,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 854,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 53,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1749,
+          "width": 64,
+          "height": 128
+        },
+        {
+          "index": 54,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1308,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 55,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1868,
+          "width": 64,
+          "height": 128
+        },
+        {
+          "index": 56,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1871,
+          "width": 64,
+          "height": 128
+        },
+        {
+          "index": 57,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1633,
+          "width": 128,
+          "height": 64
+        },
+        {
+          "index": 58,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 2270,
+          "width": 128,
+          "height": 64
+        },
+        {
+          "index": 59,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1512,
+          "width": 64,
+          "height": 128
+        },
+        {
+          "index": 60,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 580,
+          "width": 32,
+          "height": 64
+        },
+        {
+          "index": 61,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1617,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 62,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1342,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 63,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1048,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 64,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 3002,
+          "width": 128,
+          "height": 64
+        },
+        {
+          "index": 65,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 772,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 66,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1405,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 67,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 2459,
+          "width": 128,
+          "height": 64
+        },
+        {
+          "index": 68,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 12676,
+          "width": 128,
+          "height": 256
+        },
+        {
+          "index": 69,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 2570,
+          "width": 128,
+          "height": 64
+        },
+        {
+          "index": 70,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 661,
+          "width": 64,
+          "height": 32
+        },
+        {
+          "index": 71,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1843,
+          "width": 128,
+          "height": 64
+        },
+        {
+          "index": 72,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1800,
+          "width": 128,
+          "height": 64
+        },
+        {
+          "index": 73,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1329,
+          "width": 128,
+          "height": 64
+        },
+        {
+          "index": 74,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1537,
+          "width": 128,
+          "height": 64
+        },
+        {
+          "index": 75,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1675,
+          "width": 128,
+          "height": 64
+        },
+        {
+          "index": 76,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1951,
+          "width": 64,
+          "height": 128
+        },
+        {
+          "index": 77,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1076,
+          "width": 64,
+          "height": 128
+        },
+        {
+          "index": 78,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1075,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 79,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 858,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 80,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 9701,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "index": 81,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 6985,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "index": 82,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 9415,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "index": 83,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 19549,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "index": 84,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1973,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 85,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 10547,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "index": 86,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 6780,
+          "width": 128,
+          "height": 256
+        },
+        {
+          "index": 87,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 3643,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "index": 88,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 3643,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "index": 89,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 110,
+          "width": 32,
+          "height": 4
+        }
+      ],
+      "materialSummary": [
+        {
+          "index": 0,
+          "name": "material",
+          "alphaMode": "BLEND",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 1,
+          "name": "material_1",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 2,
+          "name": "material_2",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 3,
+          "name": "material_3",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 4,
+          "name": "material_4",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 5,
+          "name": "material_5",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 6,
+          "name": "material_6",
+          "alphaMode": "BLEND",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 7,
+          "name": "material_7",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 8,
+          "name": "material_8",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 9,
+          "name": "material_9",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 10,
+          "name": "material_10",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 11,
+          "name": "material_11",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 12,
+          "name": "material_12",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 13,
+          "name": "material_13",
+          "alphaMode": "BLEND",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 14,
+          "name": "material_14",
+          "alphaMode": "BLEND",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 15,
+          "name": "material_15",
+          "alphaMode": "BLEND",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 16,
+          "name": "material_16",
+          "alphaMode": "BLEND",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 17,
+          "name": "material_17",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 18,
+          "name": "material_18",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 19,
+          "name": "material_19",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 20,
+          "name": "material_20",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 21,
+          "name": "material_21",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 22,
+          "name": "material_22",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 23,
+          "name": "material_23",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 24,
+          "name": "material_24",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 25,
+          "name": "material_25",
+          "alphaMode": "BLEND",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 26,
+          "name": "material_26",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 27,
+          "name": "material_27",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 28,
+          "name": "material_28",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 29,
+          "name": "material_29",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 30,
+          "name": "material_30",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 31,
+          "name": "material_31",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 32,
+          "name": "material_32",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 33,
+          "name": "material_33",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 34,
+          "name": "material_34",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 35,
+          "name": "material_35",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 36,
+          "name": "material_36",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 37,
+          "name": "material_37",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 38,
+          "name": "material_38",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 39,
+          "name": "material_39",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 40,
+          "name": "material_40",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 41,
+          "name": "material_41",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 42,
+          "name": "material_42",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 43,
+          "name": "material_43",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 44,
+          "name": "material_44",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 45,
+          "name": "material_45",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 46,
+          "name": "material_46",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 47,
+          "name": "material_47",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 48,
+          "name": "material_48",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 49,
+          "name": "material_49",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 50,
+          "name": "material_50",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 51,
+          "name": "material_51",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 52,
+          "name": "material_52",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 53,
+          "name": "material_53",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 54,
+          "name": "material_54",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 55,
+          "name": "material_55",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 56,
+          "name": "material_56",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 57,
+          "name": "material_57",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 58,
+          "name": "material_58",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 59,
+          "name": "material_59",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 60,
+          "name": "material_60",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 61,
+          "name": "material_61",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 62,
+          "name": "material_62",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 63,
+          "name": "material_63",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 64,
+          "name": "material_64",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 65,
+          "name": "material_65",
+          "alphaMode": "BLEND",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 66,
+          "name": "material_66",
+          "alphaMode": "BLEND",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 67,
+          "name": "material_67",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 68,
+          "name": "material_68",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 69,
+          "name": "material_69",
+          "alphaMode": "BLEND",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 70,
+          "name": "material_70",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 71,
+          "name": "material_71",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 72,
+          "name": "material_72",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 73,
+          "name": "material_73",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 74,
+          "name": "material_74",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 75,
+          "name": "material_75",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 76,
+          "name": "material_76",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 77,
+          "name": "material_77",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 78,
+          "name": "material_78",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 79,
+          "name": "material_79",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 80,
+          "name": "material_80",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 81,
+          "name": "material_81",
+          "alphaMode": "BLEND",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 82,
+          "name": "material_82",
+          "alphaMode": "BLEND",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 83,
+          "name": "material_83",
+          "alphaMode": "BLEND",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 84,
+          "name": ".001",
+          "alphaMode": "BLEND",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 85,
+          "name": "material_85",
+          "alphaMode": "BLEND",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 86,
+          "name": "material_86",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 87,
+          "name": "material_87",
+          "alphaMode": "BLEND",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 88,
+          "name": "79.001",
+          "alphaMode": "BLEND",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 89,
+          "name": "material_89",
+          "alphaMode": "BLEND",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 90,
+          "name": "26.001",
+          "alphaMode": "BLEND",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 91,
+          "name": "grass_fill",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 92,
+          "name": "lantern",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 93,
+          "name": "stair_stone",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": false,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 0.9
+        },
+        {
+          "index": 94,
+          "name": "trim_stone",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": false,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 0.9
+        },
+        {
+          "index": 95,
+          "name": "fountain_rock",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": false,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 0.9
+        },
+        {
+          "index": 96,
+          "name": "water",
+          "alphaMode": "BLEND",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": false,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 0.1
+        },
+        {
+          "index": 97,
+          "name": "water_jet",
+          "alphaMode": "BLEND",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": false,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 0.2
+        },
+        {
+          "index": 98,
+          "name": "flame",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": false,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 0.9
+        },
+        {
+          "index": 99,
+          "name": "lamp_metal",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": false,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 0.5
+        },
+        {
+          "index": 100,
+          "name": "road_fill",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": false,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 0.9
+        },
+        {
+          "index": 101,
+          "name": "hedge",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": false,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 0.9
+        }
+      ],
+      "skinSummary": [],
+      "animationSummary": [],
+      "interestingNodes": [
+        {
+          "idx": 70,
+          "name": "Stairs_Flight1"
+        },
+        {
+          "idx": 71,
+          "name": "Step_Nosing"
+        },
+        {
+          "idx": 76,
+          "name": "LampPost_0L"
+        },
+        {
+          "idx": 78,
+          "name": "LampPost_0R"
+        },
+        {
+          "idx": 84,
+          "name": "Stairs_Flight2"
+        },
+        {
+          "idx": 88,
+          "name": "LampPost_1L"
+        },
+        {
+          "idx": 90,
+          "name": "LampPost_1R"
+        },
+        {
+          "idx": 96,
+          "name": "Stairs_Flight3"
+        },
+        {
+          "idx": 100,
+          "name": "LampPost_2L"
+        },
+        {
+          "idx": 102,
+          "name": "LampPost_2R"
+        },
+        {
+          "idx": 108,
+          "name": "Stairs_Flight4"
+        },
+        {
+          "idx": 112,
+          "name": "LampPost_3L"
+        },
+        {
+          "idx": 114,
+          "name": "LampPost_3R"
+        },
+        {
+          "idx": 118,
+          "name": "Arch_Pier"
+        },
+        {
+          "idx": 119,
+          "name": "Arch_Capital"
+        },
+        {
+          "idx": 120,
+          "name": "LampPost_arch-1"
+        },
+        {
+          "idx": 121,
+          "name": "Flame_arch-1"
+        },
+        {
+          "idx": 122,
+          "name": "LampPost_arch1"
+        },
+        {
+          "idx": 123,
+          "name": "Flame_arch1"
+        },
+        {
+          "idx": 124,
+          "name": "Arch"
+        },
+        {
+          "idx": 127,
+          "name": "Fountain_Basin"
+        },
+        {
+          "idx": 128,
+          "name": "Fountain_Water"
+        },
+        {
+          "idx": 129,
+          "name": "Fountain_Rock"
+        },
+        {
+          "idx": 130,
+          "name": "Fountain_Pedestal"
+        },
+        {
+          "idx": 131,
+          "name": "Fountain_Statue"
+        },
+        {
+          "idx": 132,
+          "name": "Fountain_SmallStatue_0"
+        },
+        {
+          "idx": 133,
+          "name": "Water_Jet_0"
+        },
+        {
+          "idx": 134,
+          "name": "Fountain_SmallStatue_1"
+        },
+        {
+          "idx": 135,
+          "name": "Water_Jet_1"
+        },
+        {
+          "idx": 136,
+          "name": "Fountain_SmallStatue_2"
+        },
+        {
+          "idx": 137,
+          "name": "Water_Jet_2"
+        },
+        {
+          "idx": 138,
+          "name": "Fountain_SmallStatue_3"
+        },
+        {
+          "idx": 139,
+          "name": "Water_Jet_3"
+        },
+        {
+          "idx": 140,
+          "name": "LampPost_fountain0"
+        },
+        {
+          "idx": 141,
+          "name": "Flame_fountain0"
+        },
+        {
+          "idx": 142,
+          "name": "LampPost_fountain1"
+        },
+        {
+          "idx": 143,
+          "name": "Flame_fountain1"
+        },
+        {
+          "idx": 144,
+          "name": "LampPost_fountain2"
+        },
+        {
+          "idx": 145,
+          "name": "Flame_fountain2"
+        },
+        {
+          "idx": 146,
+          "name": "LampPost_fountain3"
+        },
+        {
+          "idx": 147,
+          "name": "Flame_fountain3"
+        },
+        {
+          "idx": 148,
+          "name": "LampPost_fountain4"
+        },
+        {
+          "idx": 149,
+          "name": "Flame_fountain4"
+        },
+        {
+          "idx": 150,
+          "name": "LampPost_fountain5"
+        },
+        {
+          "idx": 151,
+          "name": "Flame_fountain5"
+        },
+        {
+          "idx": 156,
+          "name": "Path_To_Stairs"
+        },
+        {
+          "idx": 157,
+          "name": "LampPost_forecourt0"
+        },
+        {
+          "idx": 160,
+          "name": "LampPost_forecourt1"
+        },
+        {
+          "idx": 162,
+          "name": "LampPost_forecourt2"
+        },
+        {
+          "idx": 164,
+          "name": "LampPost_forecourt3"
+        },
+        {
+          "idx": 166,
+          "name": "LampPost_forecourt4"
+        },
+        {
+          "idx": 168,
+          "name": "LampPost_forecourt5"
+        },
+        {
+          "idx": 170,
+          "name": "LampPost_forecourt6"
+        },
+        {
+          "idx": 172,
+          "name": "LampPost_forecourt7"
+        },
+        {
+          "idx": 174,
+          "name": "LampPost_forecourt8"
+        },
+        {
+          "idx": 176,
+          "name": "LampPost_forecourt9"
+        },
+        {
+          "idx": 178,
+          "name": "LampPost_forecourt10"
+        },
+        {
+          "idx": 180,
+          "name": "LampPost_forecourt11"
+        },
+        {
+          "idx": 182,
+          "name": "LampPost_forecourt12"
+        },
+        {
+          "idx": 184,
+          "name": "LampPost_forecourt13"
+        },
+        {
+          "idx": 186,
+          "name": "LampPost_forecourt14"
+        },
+        {
+          "idx": 188,
+          "name": "LampPost_forecourt15"
+        },
+        {
+          "idx": 190,
+          "name": "LampPost_forecourt16"
+        },
+        {
+          "idx": 192,
+          "name": "LampPost_forecourt17"
+        },
+        {
+          "idx": 194,
+          "name": "LampPost_forecourt18"
+        },
+        {
+          "idx": 196,
+          "name": "LampPost_forecourt19"
+        },
+        {
+          "idx": 199,
+          "name": "Arcade_Arch"
+        },
+        {
+          "idx": 200,
+          "name": "LampPost_arcade-1_0"
+        },
+        {
+          "idx": 202,
+          "name": "LampPost_arcade-1_1"
+        },
+        {
+          "idx": 204,
+          "name": "LampPost_arcade-1_2"
+        },
+        {
+          "idx": 206,
+          "name": "LampPost_arcade-1_3"
+        },
+        {
+          "idx": 208,
+          "name": "LampPost_arcade-1_4"
+        },
+        {
+          "idx": 210,
+          "name": "LampPost_arcade-1_5"
+        },
+        {
+          "idx": 213,
+          "name": "LampPost_arcade1_0"
+        },
+        {
+          "idx": 215,
+          "name": "LampPost_arcade1_1"
+        },
+        {
+          "idx": 217,
+          "name": "LampPost_arcade1_2"
+        },
+        {
+          "idx": 219,
+          "name": "LampPost_arcade1_3"
+        },
+        {
+          "idx": 221,
+          "name": "LampPost_arcade1_4"
+        },
+        {
+          "idx": 223,
+          "name": "LampPost_arcade1_5"
+        },
+        {
+          "idx": 225,
+          "name": "Garden_Wall"
+        }
+      ],
+      "topLevelNodes": [
+        "Object_12",
+        "Object_14",
+        "Object_16",
+        "Object_18",
+        "Object_20",
+        "Object_24",
+        "Object_30",
+        "Object_32",
+        "Object_34",
+        "Object_42",
+        "Object_44",
+        "Object_46",
+        "Object_48",
+        "Object_50",
+        "Object_52",
+        "Object_54",
+        "Object_56",
+        "Object_58",
+        "Object_60",
+        "Object_62",
+        "Object_64",
+        "Object_66",
+        "Object_68",
+        "Object_70",
+        "Object_72",
+        "Object_74",
+        "Object_78",
+        "Object_80",
+        "Object_82",
+        "Object_84",
+        "Object_86",
+        "Object_88",
+        "Object_90",
+        "Object_98",
+        "Object_100",
+        "Object_102",
+        "Object_104",
+        "Object_106",
+        "Object_108",
+        "Object_110",
+        "Object_112",
+        "Object_114",
+        "Object_116",
+        "Object_118",
+        "Object_120",
+        "Object_122",
+        "Object_124",
+        "Object_126",
+        "Object_128",
+        "Object_130",
+        "Object_134",
+        "Object_136",
+        "Object_138",
+        "Object_140",
+        "Object_142",
+        "Object_144",
+        "Object_146",
+        "Object_148",
+        "Object_150",
+        "Object_152",
+        "Object_154",
+        "Object_156",
+        "Object_158",
+        "Object_160",
+        "Object_162",
+        "Object_168",
+        "Object_172",
+        "Object_174",
+        "Object_176",
+        "Object_178",
+        "Stairs_Flight1",
+        "Step_Nosing",
+        "Balustrade_F1",
+        "Rail_F1",
+        "Baluster_F1",
+        "Newel",
+        "LampPost_0L",
+        "Flame_0L",
+        "LampPost_0R",
+        "Flame_0R",
+        "Landing_1",
+        "Balustrade_L1",
+        "Rail_L1",
+        "Baluster_L1",
+        "Stairs_Flight2",
+        "Balustrade_F2",
+        "Rail_F2",
+        "Baluster_F2",
+        "LampPost_1L",
+        "Flame_1L",
+        "LampPost_1R",
+        "Flame_1R",
+        "Landing_2",
+        "Balustrade_L2",
+        "Rail_L2",
+        "Baluster_L2",
+        "Stairs_Flight3",
+        "Balustrade_F3",
+        "Rail_F3",
+        "Baluster_F3",
+        "LampPost_2L",
+        "Flame_2L",
+        "LampPost_2R",
+        "Flame_2R",
+        "Landing_3",
+        "Balustrade_L3",
+        "Rail_L3",
+        "Baluster_L3",
+        "Stairs_Flight4",
+        "Balustrade_F4",
+        "Rail_F4",
+        "Baluster_F4",
+        "LampPost_3L",
+        "Flame_3L",
+        "LampPost_3R",
+        "Flame_3R",
+        "Terrace_Base",
+        "Upper_Lawn",
+        "Arch_Pier",
+        "Arch_Capital",
+        "LampPost_arch-1",
+        "Flame_arch-1",
+        "LampPost_arch1",
+        "Flame_arch1",
+        "Arch",
+        "Hedge_Tree",
+        "Courtyard_Road",
+        "Fountain_Basin",
+        "Fountain_Water",
+        "Fountain_Rock",
+        "Fountain_Pedestal",
+        "Fountain_Statue",
+        "Fountain_SmallStatue_0",
+        "Water_Jet_0",
+        "Fountain_SmallStatue_1",
+        "Water_Jet_1",
+        "Fountain_SmallStatue_2",
+        "Water_Jet_2",
+        "Fountain_SmallStatue_3",
+        "Water_Jet_3",
+        "LampPost_fountain0",
+        "Flame_fountain0",
+        "LampPost_fountain1",
+        "Flame_fountain1",
+        "LampPost_fountain2",
+        "Flame_fountain2",
+        "LampPost_fountain3",
+        "Flame_fountain3",
+        "LampPost_fountain4",
+        "Flame_fountain4",
+        "LampPost_fountain5",
+        "Flame_fountain5",
+        "Forecourt_Curb",
+        "Forecourt_Circle",
+        "Forecourt_InnerRing",
+        "Path_From_Palace",
+        "Path_To_Stairs",
+        "LampPost_forecourt0",
+        "Flame_forecourt0",
+        "Forecourt_Shrub",
+        "LampPost_forecourt1",
+        "Flame_forecourt1",
+        "LampPost_forecourt2",
+        "Flame_forecourt2",
+        "LampPost_forecourt3",
+        "Flame_forecourt3",
+        "LampPost_forecourt4",
+        "Flame_forecourt4",
+        "LampPost_forecourt5",
+        "Flame_forecourt5",
+        "LampPost_forecourt6",
+        "Flame_forecourt6",
+        "LampPost_forecourt7",
+        "Flame_forecourt7",
+        "LampPost_forecourt8",
+        "Flame_forecourt8",
+        "LampPost_forecourt9",
+        "Flame_forecourt9",
+        "LampPost_forecourt10",
+        "Flame_forecourt10",
+        "LampPost_forecourt11",
+        "Flame_forecourt11",
+        "LampPost_forecourt12",
+        "Flame_forecourt12",
+        "LampPost_forecourt13",
+        "Flame_forecourt13",
+        "LampPost_forecourt14",
+        "Flame_forecourt14",
+        "LampPost_forecourt15",
+        "Flame_forecourt15",
+        "LampPost_forecourt16",
+        "Flame_forecourt16",
+        "LampPost_forecourt17",
+        "Flame_forecourt17",
+        "LampPost_forecourt18",
+        "Flame_forecourt18",
+        "LampPost_forecourt19",
+        "Flame_forecourt19",
+        "Arcade_Column",
+        "Arcade_Arch",
+        "LampPost_arcade-1_0",
+        "Flame_arcade-1_0",
+        "LampPost_arcade-1_1",
+        "Flame_arcade-1_1",
+        "LampPost_arcade-1_2",
+        "Flame_arcade-1_2",
+        "LampPost_arcade-1_3",
+        "Flame_arcade-1_3",
+        "LampPost_arcade-1_4",
+        "Flame_arcade-1_4",
+        "LampPost_arcade-1_5",
+        "Flame_arcade-1_5",
+        "Arcade_Cornice",
+        "LampPost_arcade1_0",
+        "Flame_arcade1_0",
+        "LampPost_arcade1_1",
+        "Flame_arcade1_1",
+        "LampPost_arcade1_2",
+        "Flame_arcade1_2",
+        "LampPost_arcade1_3",
+        "Flame_arcade1_3",
+        "LampPost_arcade1_4",
+        "Flame_arcade1_4",
+        "LampPost_arcade1_5",
+        "Flame_arcade1_5",
+        "Garden_Wall",
+        "Garden_Merlon",
+        "Gate_Left",
+        "Gate_Right",
+        "Ground_Far",
+        "Long_Road",
+        "Road_Curb",
+        "LampPost_road-1_0",
+        "Flame_road-1_0",
+        "LampPost_road-1_1",
+        "Flame_road-1_1",
+        "LampPost_road-1_2",
+        "Flame_road-1_2",
+        "LampPost_road-1_3",
+        "Flame_road-1_3",
+        "LampPost_road-1_4",
+        "Flame_road-1_4",
+        "LampPost_road-1_5",
+        "Flame_road-1_5",
+        "LampPost_road-1_6",
+        "Flame_road-1_6",
+        "LampPost_road-1_7",
+        "Flame_road-1_7",
+        "LampPost_road-1_8",
+        "Flame_road-1_8",
+        "LampPost_road-1_9",
+        "Flame_road-1_9",
+        "LampPost_road-1_10",
+        "Flame_road-1_10",
+        "LampPost_road-1_11",
+        "Flame_road-1_11",
+        "LampPost_road-1_12",
+        "Flame_road-1_12",
+        "LampPost_road-1_13",
+        "Flame_road-1_13",
+        "LampPost_road-1_14",
+        "Flame_road-1_14",
+        "LampPost_road-1_15",
+        "Flame_road-1_15",
+        "LampPost_road-1_16",
+        "Flame_road-1_16",
+        "Road_Tree",
+        "LampPost_road1_0",
+        "Flame_road1_0",
+        "LampPost_road1_1",
+        "Flame_road1_1",
+        "LampPost_road1_2",
+        "Flame_road1_2",
+        "LampPost_road1_3",
+        "Flame_road1_3",
+        "LampPost_road1_4",
+        "Flame_road1_4",
+        "LampPost_road1_5",
+        "Flame_road1_5",
+        "LampPost_road1_6",
+        "Flame_road1_6",
+        "LampPost_road1_7",
+        "Flame_road1_7",
+        "LampPost_road1_8",
+        "Flame_road1_8",
+        "LampPost_road1_9",
+        "Flame_road1_9",
+        "LampPost_road1_10",
+        "Flame_road1_10",
+        "LampPost_road1_11",
+        "Flame_road1_11",
+        "LampPost_road1_12",
+        "Flame_road1_12",
+        "LampPost_road1_13",
+        "Flame_road1_13",
+        "LampPost_road1_14",
+        "Flame_road1_14",
+        "LampPost_road1_15",
+        "Flame_road1_15",
+        "LampPost_road1_16",
+        "Flame_road1_16"
+      ]
+    },
+    {
+      "file": "models/environment/castle_passage.glb",
+      "sizeMB": 1.18,
+      "format": "GLB",
+      "version": 2,
+      "byteLength": 1242456,
+      "declaredLength": 1242456,
+      "generator": "Sketchfab-17.3.0",
+      "extensionsUsed": [
+        "KHR_materials_unlit"
+      ],
+      "extensionsRequired": [],
+      "meshCount": 66,
+      "primitiveCount": 66,
+      "nodeCount": 141,
+      "vertexCount": 13087,
+      "triangleCount": 12299,
+      "materialCount": 66,
+      "textureCount": 65,
+      "imageCount": 65,
+      "externalImageRefs": [],
+      "imageDetails": [
+        {
+          "index": 0,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 4437,
+          "width": 64,
+          "height": 128
+        },
+        {
+          "index": 1,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 2522,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "index": 2,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 87,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 3,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 87,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 4,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 97,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "index": 5,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 97,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "index": 6,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1995,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 7,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 2240,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 8,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 14292,
+          "width": 128,
+          "height": 256
+        },
+        {
+          "index": 9,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 9914,
+          "width": 64,
+          "height": 256
+        },
+        {
+          "index": 10,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 3287,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 11,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 5467,
+          "width": 64,
+          "height": 128
+        },
+        {
+          "index": 12,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 13522,
+          "width": 128,
+          "height": 256
+        },
+        {
+          "index": 13,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1682,
+          "width": 128,
+          "height": 64
+        },
+        {
+          "index": 14,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 844,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 15,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 4347,
+          "width": 64,
+          "height": 256
+        },
+        {
+          "index": 16,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1291,
+          "width": 32,
+          "height": 128
+        },
+        {
+          "index": 17,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 4362,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "index": 18,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 3502,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "index": 19,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1139,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 20,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 2596,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 21,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 4834,
+          "width": 64,
+          "height": 128
+        },
+        {
+          "index": 22,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 3236,
+          "width": 64,
+          "height": 128
+        },
+        {
+          "index": 23,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 5416,
+          "width": 128,
+          "height": 64
+        },
+        {
+          "index": 24,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 2170,
+          "width": 128,
+          "height": 64
+        },
+        {
+          "index": 25,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 13833,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "index": 26,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 8851,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "index": 27,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 14080,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "index": 28,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 4679,
+          "width": 128,
+          "height": 64
+        },
+        {
+          "index": 29,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 5791,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "index": 30,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 4509,
+          "width": 64,
+          "height": 128
+        },
+        {
+          "index": 31,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 272,
+          "width": 64,
+          "height": 128
+        },
+        {
+          "index": 32,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 84,
+          "width": 32,
+          "height": 32
+        },
+        {
+          "index": 33,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 744,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 34,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 3801,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 35,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1090,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 36,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 5049,
+          "width": 64,
+          "height": 128
+        },
+        {
+          "index": 37,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 3776,
+          "width": 64,
+          "height": 128
+        },
+        {
+          "index": 38,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 2251,
+          "width": 64,
+          "height": 128
+        },
+        {
+          "index": 39,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1305,
+          "width": 64,
+          "height": 128
+        },
+        {
+          "index": 40,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1799,
+          "width": 64,
+          "height": 128
+        },
+        {
+          "index": 41,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 389,
+          "width": 32,
+          "height": 32
+        },
+        {
+          "index": 42,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 8486,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "index": 43,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 874,
+          "width": 64,
+          "height": 128
+        },
+        {
+          "index": 44,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1622,
+          "width": 64,
+          "height": 128
+        },
+        {
+          "index": 45,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 7386,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "index": 46,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 4683,
+          "width": 64,
+          "height": 128
+        },
+        {
+          "index": 47,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1617,
+          "width": 64,
+          "height": 128
+        },
+        {
+          "index": 48,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 4342,
+          "width": 128,
+          "height": 64
+        },
+        {
+          "index": 49,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 3264,
+          "width": 128,
+          "height": 64
+        },
+        {
+          "index": 50,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 5029,
+          "width": 128,
+          "height": 64
+        },
+        {
+          "index": 51,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 2703,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 52,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 2566,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 53,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 8322,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "index": 54,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 7601,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "index": 55,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 3515,
+          "width": 128,
+          "height": 64
+        },
+        {
+          "index": 56,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 7096,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "index": 57,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 5628,
+          "width": 64,
+          "height": 128
+        },
+        {
+          "index": 58,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 2240,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 59,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1030,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 60,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 828,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 61,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 8346,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "index": 62,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 258,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "index": 63,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 3085,
+          "width": 64,
+          "height": 128
+        },
+        {
+          "index": 64,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1180,
+          "width": 64,
+          "height": 128
+        }
+      ],
+      "materialSummary": [
+        {
+          "index": 0,
+          "name": "37.007",
+          "alphaMode": "BLEND",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 1,
+          "name": "0.009",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 2,
+          "name": "1.009",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 3,
+          "name": "2.009",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 4,
+          "name": "3.009",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 5,
+          "name": "4.009",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 6,
+          "name": "42.003",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 7,
+          "name": "43.002",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 8,
+          "name": "23.009",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 9,
+          "name": "24.009",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 10,
+          "name": "26.008",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 11,
+          "name": "29.008",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 12,
+          "name": "30.008",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 13,
+          "name": "5.009",
+          "alphaMode": "BLEND",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 14,
+          "name": "6.009",
+          "alphaMode": "BLEND",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 15,
+          "name": "7.009",
+          "alphaMode": "BLEND",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 16,
+          "name": "8.009",
+          "alphaMode": "BLEND",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 17,
+          "name": "9.009",
+          "alphaMode": "BLEND",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 18,
+          "name": "10.009",
+          "alphaMode": "BLEND",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 19,
+          "name": "11.009",
+          "alphaMode": "BLEND",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 20,
+          "name": "12.009",
+          "alphaMode": "BLEND",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 21,
+          "name": "14.009",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 22,
+          "name": "15.009",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 23,
+          "name": "16.009",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 24,
+          "name": "17.009",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 25,
+          "name": "19.009",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 26,
+          "name": "20.009",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 27,
+          "name": "21.009",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 28,
+          "name": "22.009",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 29,
+          "name": "25.009",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 30,
+          "name": "27.008",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 31,
+          "name": "28.008",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 32,
+          "name": "31.008",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 33,
+          "name": "32.007",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 34,
+          "name": "33.007",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 35,
+          "name": "34.007",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 36,
+          "name": "35.008",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 37,
+          "name": "36.007",
+          "alphaMode": "BLEND",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 38,
+          "name": "18.009",
+          "alphaMode": "BLEND",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 39,
+          "name": "39.005",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 40,
+          "name": "38.001",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 41,
+          "name": "40.005",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 42,
+          "name": "41.007",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 43,
+          "name": "44.002",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 44,
+          "name": "material",
+          "alphaMode": "BLEND",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 45,
+          "name": "45.002",
+          "alphaMode": "BLEND",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 46,
+          "name": "material_46",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 47,
+          "name": "material_47",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 48,
+          "name": "material_48",
+          "alphaMode": "BLEND",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 49,
+          "name": "material_49",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 50,
+          "name": "material_50",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 51,
+          "name": "material_51",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 52,
+          "name": "13.009",
+          "alphaMode": "BLEND",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 53,
+          "name": "material_53",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 54,
+          "name": "material_54",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 55,
+          "name": "material_55",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 56,
+          "name": "material_56",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 57,
+          "name": "material_57",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 58,
+          "name": "material_58",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 59,
+          "name": "material_59",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 60,
+          "name": "material_60",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 61,
+          "name": "material_61",
+          "alphaMode": "BLEND",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 62,
+          "name": "material_62",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 63,
+          "name": "material_63",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 64,
+          "name": "material_64",
+          "alphaMode": "OPAQUE",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        },
+        {
+          "index": 65,
+          "name": "material_65",
+          "alphaMode": "BLEND",
+          "doubleSided": false,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 1
+        }
+      ],
+      "skinSummary": [
+        {
+          "index": 0,
+          "name": "(unnamed 0)",
+          "jointCount": 3,
+          "rootNode": "_rootJoint",
+          "sampleJoints": [
+            "_rootJoint",
+            "������������_00",
+            "������������_end_01"
+          ]
+        }
+      ],
+      "animationSummary": [],
+      "interestingNodes": [],
+      "topLevelNodes": [
+        "Sketchfab_model"
+      ]
+    },
+    {
+      "file": "models/horses/soldier/soldier_horse.glb",
+      "sizeMB": 8.77,
+      "format": "GLB",
+      "version": 2,
+      "byteLength": 9191052,
+      "declaredLength": 9191052,
+      "generator": "THREE.GLTFExporter r187",
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "meshCount": 2,
+      "primitiveCount": 2,
+      "nodeCount": 58,
+      "vertexCount": 65856,
+      "triangleCount": 119758,
+      "materialCount": 2,
+      "textureCount": 3,
+      "imageCount": 3,
+      "externalImageRefs": [],
+      "imageDetails": [
+        {
+          "index": 0,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 2082736,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "index": 1,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/jpeg",
+          "bytes": 325324,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "index": 2,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/jpeg",
+          "bytes": 360464,
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "materialSummary": [
+        {
+          "index": 0,
+          "name": "Armor_Mat",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": true,
+          "metallic": 1,
+          "roughness": 1
+        },
+        {
+          "index": 1,
+          "name": "Armor_Mat",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": true,
+          "metallic": 1,
+          "roughness": 1
+        }
+      ],
+      "skinSummary": [
+        {
+          "index": 0,
+          "name": "(unnamed 0)",
+          "jointCount": 56,
+          "rootNode": "root",
+          "sampleJoints": [
+            "root",
+            "hips",
+            "back_leg_pelvis_l",
+            "back_leg_upper_l",
+            "back_leg_lower_l",
+            "back_leg_ankle_l",
+            "back_leg_foot_l",
+            "back_leg_toe_l",
+            "back_leg_leaf_l",
+            "back_leg_pelvis_r",
+            "back_leg_upper_r",
+            "back_leg_lower_r"
+          ]
+        },
+        {
+          "index": 1,
+          "name": "(unnamed 1)",
+          "jointCount": 56,
+          "rootNode": "root",
+          "sampleJoints": [
+            "root",
+            "hips",
+            "back_leg_pelvis_l",
+            "back_leg_upper_l",
+            "back_leg_lower_l",
+            "back_leg_ankle_l",
+            "back_leg_foot_l",
+            "back_leg_toe_l",
+            "back_leg_leaf_l",
+            "back_leg_pelvis_r",
+            "back_leg_upper_r",
+            "back_leg_lower_r"
+          ]
+        }
+      ],
+      "animationSummary": [
+        {
+          "index": 0,
+          "name": "Idle",
+          "duration": 2.6333,
+          "channelCount": 57,
+          "samplerCount": 57,
+          "targetPaths": [
+            "translation",
+            "rotation"
+          ]
+        },
+        {
+          "index": 1,
+          "name": "Rear",
+          "duration": 2.9,
+          "channelCount": 57,
+          "samplerCount": 57,
+          "targetPaths": [
+            "translation",
+            "rotation"
+          ]
+        },
+        {
+          "index": 2,
+          "name": "Rest_Pose",
+          "duration": 0.9333,
+          "channelCount": 57,
+          "samplerCount": 57,
+          "targetPaths": [
+            "rotation",
+            "translation"
+          ]
+        },
+        {
+          "index": 3,
+          "name": "Run",
+          "duration": 0.4333,
+          "channelCount": 57,
+          "samplerCount": 57,
+          "targetPaths": [
+            "translation",
+            "rotation"
+          ]
+        },
+        {
+          "index": 4,
+          "name": "Trot",
+          "duration": 0.6667,
+          "channelCount": 57,
+          "samplerCount": 57,
+          "targetPaths": [
+            "translation",
+            "rotation"
+          ]
+        }
+      ],
+      "interestingNodes": [],
+      "topLevelNodes": [
+        "Skinned Mesh 1",
+        "Skinned Mesh 0"
+      ]
+    },
+    {
+      "file": "models/horses/white/horse_white_v2.glb",
+      "sizeMB": 27.74,
+      "format": "GLB",
+      "version": 2,
+      "byteLength": 29090848,
+      "declaredLength": 29090848,
+      "generator": "Sketchfab-0.17.0",
+      "extensionsUsed": [
+        "KHR_materials_clearcoat",
+        "KHR_materials_specular"
+      ],
+      "extensionsRequired": [],
+      "meshCount": 7,
+      "primitiveCount": 7,
+      "nodeCount": 106,
+      "vertexCount": 115682,
+      "triangleCount": 162188,
+      "materialCount": 4,
+      "textureCount": 8,
+      "imageCount": 8,
+      "externalImageRefs": [],
+      "imageDetails": [
+        {
+          "index": 0,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 1253078,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "index": 1,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 839965,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "index": 2,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/jpeg",
+          "bytes": 767389,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "index": 3,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/jpeg",
+          "bytes": 560687,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "index": 4,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 599087,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "index": 5,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/jpeg",
+          "bytes": 548966,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "index": 6,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/jpeg",
+          "bytes": 225398,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "index": 7,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/jpeg",
+          "bytes": 360430,
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "materialSummary": [
+        {
+          "index": 0,
+          "name": "Akhal_Teke_Baked_Mat",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": true,
+          "metallic": 1,
+          "roughness": 1
+        },
+        {
+          "index": 1,
+          "name": "Horse_Eye_Mat",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 0.08
+        },
+        {
+          "index": 2,
+          "name": "Horse_Hair_Mat",
+          "alphaMode": "MASK",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": true,
+          "metallic": 0,
+          "roughness": 0.62
+        },
+        {
+          "index": 3,
+          "name": "Horse_Tongue_Mat",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": true,
+          "metallic": 0,
+          "roughness": 0.38
+        }
+      ],
+      "skinSummary": [
+        {
+          "index": 0,
+          "name": "(unnamed 0)",
+          "jointCount": 88,
+          "rootNode": "GLTF_created_0_rootJoint",
+          "sampleJoints": [
+            "GLTF_created_0_rootJoint",
+            "DEF-pelvis_86",
+            "DEF-tail_01_10",
+            "DEF-tail_02_9",
+            "DEF-tail_03_8",
+            "DEF-tail_04_7",
+            "DEF-tail_05_6",
+            "DEF-tail_06_5",
+            "DEF-tail_07_4",
+            "DEF-tail_hair_01_3",
+            "DEF-tail_hair_02_2",
+            "DEF-tail_hair_03_1"
+          ]
+        }
+      ],
+      "animationSummary": [
+        {
+          "index": 0,
+          "name": "Chewing",
+          "duration": 9.4,
+          "channelCount": 112,
+          "samplerCount": 112,
+          "targetPaths": [
+            "translation",
+            "rotation",
+            "scale",
+            "weights"
+          ]
+        },
+        {
+          "index": 1,
+          "name": "Run_Gallop",
+          "duration": 2,
+          "channelCount": 106,
+          "samplerCount": 106,
+          "targetPaths": [
+            "translation",
+            "rotation",
+            "scale",
+            "weights"
+          ]
+        },
+        {
+          "index": 2,
+          "name": "Trot",
+          "duration": 2.9333,
+          "channelCount": 104,
+          "samplerCount": 104,
+          "targetPaths": [
+            "translation",
+            "rotation",
+            "scale",
+            "weights"
+          ]
+        },
+        {
+          "index": 3,
+          "name": "Rear",
+          "duration": 2.9,
+          "channelCount": 176,
+          "samplerCount": 176,
+          "targetPaths": [
+            "rotation",
+            "translation"
+          ]
+        },
+        {
+          "index": 4,
+          "name": "Idle",
+          "duration": 2.6333,
+          "channelCount": 176,
+          "samplerCount": 176,
+          "targetPaths": [
+            "rotation",
+            "translation"
+          ]
+        }
+      ],
+      "interestingNodes": [
+        {
+          "idx": 6,
+          "name": "Akhal_Teke_Horse_87"
+        },
+        {
+          "idx": 9,
+          "name": "Horse_Eye_L_88"
+        },
+        {
+          "idx": 11,
+          "name": "Horse_Eye_R_89"
+        },
+        {
+          "idx": 13,
+          "name": "Horse_Eyelashes_90"
+        },
+        {
+          "idx": 15,
+          "name": "Horse_Tail_Hair_91"
+        },
+        {
+          "idx": 17,
+          "name": "Horse_Tongue_92"
+        }
+      ],
+      "topLevelNodes": [
+        "Sketchfab_model"
+      ]
+    },
+    {
+      "file": "models/props/carriage/carriage_door.glb",
+      "sizeMB": 10.6,
+      "format": "GLB",
+      "version": 2,
+      "byteLength": 11118092,
+      "declaredLength": 11118092,
+      "generator": "Khronos glTF Blender I/O v4.2.57",
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "meshCount": 7,
+      "primitiveCount": 19,
+      "nodeCount": 9,
+      "vertexCount": 224144,
+      "triangleCount": 268969,
+      "materialCount": 5,
+      "textureCount": 5,
+      "imageCount": 5,
+      "externalImageRefs": [],
+      "imageDetails": [
+        {
+          "index": 0,
+          "name": "gold",
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 516223,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 1,
+          "name": "glass",
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 86,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "index": 2,
+          "name": "lace",
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 790553,
+          "width": 4096,
+          "height": 2048
+        },
+        {
+          "index": 3,
+          "name": "crystal",
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 82,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "index": 4,
+          "name": "glass50",
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 86,
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "materialSummary": [
+        {
+          "index": 0,
+          "name": "Gold",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0.8999999761581421,
+          "roughness": 0.36000001430511475
+        },
+        {
+          "index": 1,
+          "name": "Glass_30",
+          "alphaMode": "BLEND",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 0.07999999821186066
+        },
+        {
+          "index": 2,
+          "name": "Jewel_Filigree",
+          "alphaMode": "MASK",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0.8500000238418579,
+          "roughness": 0.30000001192092896
+        },
+        {
+          "index": 3,
+          "name": "Crystal",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0.6000000238418579,
+          "roughness": 0.03999999910593033
+        },
+        {
+          "index": 4,
+          "name": "Window_Glass_50",
+          "alphaMode": "BLEND",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 0.05999999865889549
+        }
+      ],
+      "skinSummary": [],
+      "animationSummary": [
+        {
+          "index": 0,
+          "name": "DoorsOpen",
+          "duration": 1.2,
+          "channelCount": 2,
+          "samplerCount": 2,
+          "targetPaths": [
+            "rotation"
+          ]
+        },
+        {
+          "index": 1,
+          "name": "DoorsClose",
+          "duration": 1.2,
+          "channelCount": 2,
+          "samplerCount": 2,
+          "targetPaths": [
+            "rotation"
+          ]
+        },
+        {
+          "index": 2,
+          "name": "DoorsOpenAndClose",
+          "duration": 4,
+          "channelCount": 2,
+          "samplerCount": 2,
+          "targetPaths": [
+            "rotation"
+          ]
+        }
+      ],
+      "interestingNodes": [
+        {
+          "idx": 0,
+          "name": "Carriage_Body"
+        },
+        {
+          "idx": 1,
+          "name": "Door_Right_Front"
+        },
+        {
+          "idx": 2,
+          "name": "Door_Right_Rear"
+        },
+        {
+          "idx": 4,
+          "name": "Wheel_Front_Left"
+        },
+        {
+          "idx": 5,
+          "name": "Wheel_Front_Right"
+        },
+        {
+          "idx": 6,
+          "name": "Wheel_Rear_Left"
+        },
+        {
+          "idx": 7,
+          "name": "Wheel_Rear_Right"
+        },
+        {
+          "idx": 8,
+          "name": "Carriage"
+        }
+      ],
+      "topLevelNodes": [
+        "Carriage"
+      ]
+    },
+    {
+      "file": "models/props/carriage/carriage_driving.glb",
+      "sizeMB": 10.75,
+      "format": "GLB",
+      "version": 2,
+      "byteLength": 11269120,
+      "declaredLength": 11269120,
+      "generator": "Khronos glTF Blender I/O v4.2.57",
+      "extensionsUsed": [
+        "KHR_materials_emissive_strength"
+      ],
+      "extensionsRequired": [],
+      "meshCount": 35,
+      "primitiveCount": 47,
+      "nodeCount": 37,
+      "vertexCount": 225488,
+      "triangleCount": 269417,
+      "materialCount": 6,
+      "textureCount": 5,
+      "imageCount": 5,
+      "externalImageRefs": [],
+      "imageDetails": [
+        {
+          "index": 0,
+          "name": "gold",
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 516223,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 1,
+          "name": "glass",
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 86,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "index": 2,
+          "name": "lace",
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 790553,
+          "width": 4096,
+          "height": 2048
+        },
+        {
+          "index": 3,
+          "name": "crystal",
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 82,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "index": 4,
+          "name": "glass50",
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 86,
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "materialSummary": [
+        {
+          "index": 0,
+          "name": "Sparkle",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": false,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 0.5
+        },
+        {
+          "index": 1,
+          "name": "Gold",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0.8999999761581421,
+          "roughness": 0.36000001430511475
+        },
+        {
+          "index": 2,
+          "name": "Glass_30",
+          "alphaMode": "BLEND",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 0.07999999821186066
+        },
+        {
+          "index": 3,
+          "name": "Jewel_Filigree",
+          "alphaMode": "MASK",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0.8500000238418579,
+          "roughness": 0.30000001192092896
+        },
+        {
+          "index": 4,
+          "name": "Crystal",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0.6000000238418579,
+          "roughness": 0.03999999910593033
+        },
+        {
+          "index": 5,
+          "name": "Window_Glass_50",
+          "alphaMode": "BLEND",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 0.05999999865889549
+        }
+      ],
+      "skinSummary": [],
+      "animationSummary": [
+        {
+          "index": 0,
+          "name": "Drive",
+          "duration": 2.4,
+          "channelCount": 90,
+          "samplerCount": 90,
+          "targetPaths": [
+            "translation",
+            "rotation",
+            "scale"
+          ]
+        }
+      ],
+      "interestingNodes": [
+        {
+          "idx": 28,
+          "name": "Carriage_Body"
+        },
+        {
+          "idx": 29,
+          "name": "Door_Right_Front"
+        },
+        {
+          "idx": 30,
+          "name": "Door_Right_Rear"
+        },
+        {
+          "idx": 32,
+          "name": "Wheel_Front_Left"
+        },
+        {
+          "idx": 33,
+          "name": "Wheel_Front_Right"
+        },
+        {
+          "idx": 34,
+          "name": "Wheel_Rear_Left"
+        },
+        {
+          "idx": 35,
+          "name": "Wheel_Rear_Right"
+        },
+        {
+          "idx": 36,
+          "name": "Carriage"
+        }
+      ],
+      "topLevelNodes": [
+        "Carriage"
+      ]
+    },
+    {
+      "file": "models/props/carriage/gold_pumpkin.glb",
+      "sizeMB": 10.85,
+      "format": "GLB",
+      "version": 2,
+      "byteLength": 11378796,
+      "declaredLength": 11378796,
+      "generator": "Khronos glTF Blender I/O v4.2.57",
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "meshCount": 5,
+      "primitiveCount": 25,
+      "nodeCount": 6,
+      "vertexCount": 226487,
+      "triangleCount": 272059,
+      "materialCount": 5,
+      "textureCount": 5,
+      "imageCount": 5,
+      "externalImageRefs": [],
+      "imageDetails": [
+        {
+          "index": 0,
+          "name": "gold",
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 516223,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 1,
+          "name": "glass",
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 86,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "index": 2,
+          "name": "lace",
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 790553,
+          "width": 4096,
+          "height": 2048
+        },
+        {
+          "index": 3,
+          "name": "crystal",
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 82,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "index": 4,
+          "name": "glass50",
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 86,
+          "width": 16,
+          "height": 16
+        }
+      ],
+      "materialSummary": [
+        {
+          "index": 0,
+          "name": "Gold",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0.8999999761581421,
+          "roughness": 0.36000001430511475
+        },
+        {
+          "index": 1,
+          "name": "Glass_30",
+          "alphaMode": "BLEND",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 0.07999999821186066
+        },
+        {
+          "index": 2,
+          "name": "Jewel_Filigree",
+          "alphaMode": "MASK",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0.8500000238418579,
+          "roughness": 0.30000001192092896
+        },
+        {
+          "index": 3,
+          "name": "Crystal",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0.6000000238418579,
+          "roughness": 0.03999999910593033
+        },
+        {
+          "index": 4,
+          "name": "Window_Glass_50",
+          "alphaMode": "BLEND",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": false,
+          "metallic": 0,
+          "roughness": 0.05999999865889549
+        }
+      ],
+      "skinSummary": [],
+      "animationSummary": [
+        {
+          "index": 0,
+          "name": "DoorsOpen",
+          "duration": 1.2,
+          "channelCount": 4,
+          "samplerCount": 4,
+          "targetPaths": [
+            "rotation"
+          ]
+        },
+        {
+          "index": 1,
+          "name": "DoorsClose",
+          "duration": 1.2,
+          "channelCount": 4,
+          "samplerCount": 4,
+          "targetPaths": [
+            "rotation"
+          ]
+        }
+      ],
+      "interestingNodes": [
+        {
+          "idx": 0,
+          "name": "Carriage_Body"
+        },
+        {
+          "idx": 1,
+          "name": "Door_Left_Front"
+        },
+        {
+          "idx": 2,
+          "name": "Door_Left_Rear"
+        },
+        {
+          "idx": 3,
+          "name": "Door_Right_Front"
+        },
+        {
+          "idx": 4,
+          "name": "Door_Right_Rear"
+        },
+        {
+          "idx": 5,
+          "name": "Carriage"
+        }
+      ],
+      "topLevelNodes": [
+        "Carriage"
+      ]
+    },
+    {
+      "file": "models/props/slippers/glass_slipper_enchantment.glb",
+      "sizeMB": 21.54,
+      "format": "GLB",
+      "version": 2,
+      "byteLength": 22588352,
+      "declaredLength": 22588352,
+      "generator": "Sketchfab-16.74.0",
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "meshCount": 4,
+      "primitiveCount": 4,
+      "nodeCount": 8,
+      "vertexCount": 214804,
+      "triangleCount": 357089,
+      "materialCount": 1,
+      "textureCount": 3,
+      "imageCount": 3,
+      "externalImageRefs": [],
+      "imageDetails": [
+        {
+          "index": 0,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/jpeg",
+          "bytes": 937413,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "index": 1,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/png",
+          "bytes": 826236,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "index": 2,
+          "name": null,
+          "uri": null,
+          "mimeType": "image/jpeg",
+          "bytes": 1064948,
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "materialSummary": [
+        {
+          "index": 0,
+          "name": "material_0",
+          "alphaMode": "OPAQUE",
+          "doubleSided": true,
+          "hasTransmission": false,
+          "hasIridescence": false,
+          "hasBaseColorTex": true,
+          "hasNormalTex": true,
+          "metallic": 1,
+          "roughness": 1
+        }
+      ],
+      "skinSummary": [],
+      "animationSummary": [],
+      "interestingNodes": [],
+      "topLevelNodes": [
+        "Sketchfab_model"
+      ]
+    }
+  ]
+}

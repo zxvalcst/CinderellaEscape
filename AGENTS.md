@@ -29,6 +29,14 @@ new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 1, 700)
   lower near for that shot only, then restore it.
 - Call updateProjectionMatrix() after changing fov, near or far.
 
+## Collision (applies to camera AND models)
+- Characters, horses and carriage stay on the ground and stairs: feet never sink or float.
+- The slipper rests on the steps and never passes through them.
+- Nothing passes through walls, doors, the fountain, the gate or other actors.
+- Cinderella's body and dress stay fully inside the carriage once she has boarded.
+- The camera never passes through geometry. In panel 7 it hits the fountain rim, stops, then slides around it.
+- Add a debug view showing colliders.
+
 ## Playback
 - One button starts the whole 1:40 sequence, with no further input.
 - "One take" means automatic playback. Camera cuts are allowed where the storyboard says so.
