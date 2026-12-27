@@ -1,6 +1,7 @@
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js';
 import { clipNameFromUrl } from './assetManifest.js';
+import { needsRetarget, retargetClip } from '../actors/retarget.js';
 
 const gltfLoader = new GLTFLoader();
 const fbxLoader = new FBXLoader();
@@ -95,8 +96,8 @@ export async function loadModel(entry, { onProgress, loadExternalAnims = true } 
     if (loadExternalAnims && entry.animationUrls?.length) {
       for (const animUrl of entry.animationUrls) {
         try {
-          const { clip } = await loadMixamoClip(animUrl);
-          animations.push(clip);
+          const { clip, fbx } = await loadMixamoClip(animUrl);
+          animations.push(needsRetarget(root, fbx) ? retargetClip(root, fbx, clip) : clip);
         } catch (err) {
           animErrors.push({ url: animUrl, message: String(err?.message ?? err) });
           warnings.push(`Failed to load animation ${animUrl}: ${err?.message ?? err}`);
