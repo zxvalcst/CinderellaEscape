@@ -6,25 +6,50 @@ import { MODEL_SCALES } from './core/scales.js';
 import {
   upgradeCourtyardMaterials,
   setupCourtyardLighting,
+  tuneWhiteHorseMaterials,
 } from './lighting/courtyardLighting.js';
 import {
   buildCourtyardColliders,
   createColliderDebugGroup,
 } from './camera/colliders.js';
+import { createShotCameraController } from './camera/shots.js';
 import { loadUnifiedCarriage } from './actors/carriage.js';
 import { createCabinClip } from './actors/cabinClip.js';
 import { addSkirtTuckMorph, setSkirtTuck } from './actors/cinderellaDress.js';
-import { glassMaterial } from './effects/slipper.js';
+import { setupCourtyardDoors } from './actors/doors.js';
+import { createTimelineDirector } from './actors/timelineActors.js';
+import { SlipperFall } from './effects/slipper.js';
+import {
+  PANELS,
+  ACTIVE_DURATION,
+  TOTAL_DURATION,
+  formatTime,
+} from './timeline/panels.js';
+import { TimelineEngine } from './timeline/engine.js';
 
 const canvas = document.getElementById('canvas');
 const loadingEl = document.getElementById('loading');
 const loadingText = document.getElementById('loading-text');
 const statsEl = document.getElementById('stats');
+const btnPlay = document.getElementById('btn-play');
+const btnRestart = document.getElementById('btn-restart');
+const btnFF = document.getElementById('btn-ff');
+const btnToggleUi = document.getElementById('btn-toggle-ui');
+const debugHud = document.getElementById('debug-hud');
+const btnDebugCollapse = document.getElementById('btn-debug-collapse');
+const btnCamStory = document.getElementById('btn-cam-story');
+const btnCamFree = document.getElementById('btn-cam-free');
 const btnNight = document.getElementById('btn-night');
 const btnStudio = document.getElementById('btn-studio');
 const chkColliders = document.getElementById('chk-colliders');
 const carScaleSlider = document.getElementById('car-scale');
 const carScaleVal = document.getElementById('car-scale-val');
+const seekBar = document.getElementById('seek-bar');
+const seekSegments = document.getElementById('seek-segments');
+const seekPanels = document.getElementById('seek-panels');
+const pbTime = document.getElementById('pb-time');
+const pbPanelLabel = document.getElementById('pb-panel-label');
+const timingHint = document.getElementById('timing-hint');
 
 // ---------- Renderer / Scene / Camera ----------
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
@@ -34,21 +59,28 @@ renderer.localClippingEnabled = true; // needed by cabinClip.js
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.1;
+renderer.toneMappingExposure = 1.12;
 
 const scene = new THREE.Scene();
 // Exact project camera spec from AGENTS.md (1 unit = 1 m)
 const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 1, 700);
-camera.position.set(18, 12, 16);
+camera.position.set(0, 20.5, 48);
 
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true;
 controls.dampingFactor = 0.08;
-controls.target.set(0, 3, -18);
+controls.target.set(0, 10, -28);
+controls.enabled = false; // starts on storyboard camera; toggleable in Debug mode
 controls.update();
 
-const mixers = [];
 const clock = new THREE.Clock();
+const timeline = new TimelineEngine({
+  maxPlayTime: ACTIVE_DURATION,
+  totalDuration: TOTAL_DURATION,
+});
+
+const SPEEDS = [1, 2, 4];
+let speedIdx = 0;
 
 let lighting = null;
 let colliderGroup = null;
@@ -56,12 +88,10 @@ let carriageRoot = null;
 let colliders = null;
 let cabinClip = null;
 let toggleSeated = null;
-
-function setCameraPreset(pos, target) {
-  camera.position.set(pos[0], pos[1], pos[2]);
-  controls.target.set(target[0], target[1], target[2]);
-  controls.update();
-}
+let director = null;
+let shotCam = null;
+let isScrubbing = false;
+let panelButtons = new Map();
 
 function groundObject(obj, groundY) {
   obj.updateMatrixWorld(true);
@@ -69,20 +99,6 @@ function groundObject(obj, groundY) {
   if (!box.isEmpty()) {
     obj.position.y += groundY - box.min.y;
   }
-}
-
-function playIdleClip(root, clips, preferredNames) {
-  let clip = null;
-  for (const name of preferredNames) {
-    clip = clips.find((c) => c.name.toLowerCase() === name.toLowerCase());
-    if (clip) break;
-  }
-  if (!clip) clip = clips[0];
-  if (!clip) return null;
-  const mixer = new THREE.AnimationMixer(root);
-  mixer.clipAction(clip).play();
-  mixers.push(mixer);
-  return clip.name;
 }
 
 function enableShadows(root) {
@@ -93,6 +109,77 @@ function enableShadows(root) {
     }
   });
 }
+
+function setFreeCameraMode(free) {
+  timeline.setFreeCamera(free);
+  controls.enabled = free;
+  btnCamStory.classList.toggle('active', !free);
+  btnCamFree.classList.toggle('active', free);
+  if (free) {
+    // Keep OrbitControls target directly in front of current camera view
+    const dir = new THREE.Vector3();
+    camera.getWorldDirection(dir);
+    controls.target.copy(camera.position).addScaledVector(dir, 14);
+    camera.near = 1;
+    camera.fov = 50;
+    camera.updateProjectionMatrix();
+    controls.update();
+  }
+}
+
+function setCameraPreset(pos, target) {
+  setFreeCameraMode(true);
+  camera.position.set(pos[0], pos[1], pos[2]);
+  controls.target.set(target[0], target[1], target[2]);
+  controls.update();
+}
+
+// ---------- Build Panel Jump Buttons & Full 1:40 Segment Indicator ----------
+function buildTimelineUI() {
+  seekSegments.innerHTML = '';
+  seekPanels.innerHTML = '';
+  panelButtons.clear();
+
+  for (const p of PANELS) {
+    const seg = document.createElement('div');
+    seg.className = `seek-seg ${p.implemented ? 'active-range' : 'placeholder-range'}`;
+    seg.style.width = `${((p.end - p.start) / TOTAL_DURATION) * 100}%`;
+    seg.title = `P${p.id}: ${p.title} (${formatTime(p.start)}–${formatTime(p.end)})`;
+    seekSegments.appendChild(seg);
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = p.implemented ? `P${p.id}` : `P${p.id}*`;
+    btn.title = p.implemented
+      ? `Panel ${p.id}: ${p.title} (${p.start}s–${p.end}s)`
+      : `Panel ${p.id}: ${p.title} (coming in later session)`;
+    btn.disabled = !p.implemented;
+    btn.addEventListener('click', () => {
+      timeline.jumpToPanel(p.id);
+    });
+    seekPanels.appendChild(btn);
+    panelButtons.set(p.id, btn);
+  }
+}
+
+function syncUI(state) {
+  btnPlay.textContent = state.playing ? 'Pause' : 'Play';
+  btnFF.textContent = `${state.speed}×`;
+  pbTime.textContent = `${formatTime(state.time)} / ${formatTime(state.maxPlayTime)}`;
+  pbPanelLabel.textContent =
+    `Panel ${state.panel.id} · ${state.panel.title}` +
+    (state.panel.cutAtEnd && state.time >= state.panel.end - 0.05 ? ' [CUT → P4]' : '');
+
+  if (!isScrubbing) {
+    seekBar.value = String(state.time);
+  }
+  for (const [id, btn] of panelButtons.entries()) {
+    btn.classList.toggle('active', state.panel.id === id);
+  }
+}
+
+timeline.onChange(syncUI);
+buildTimelineUI();
 
 async function init() {
   try {
@@ -106,136 +193,152 @@ async function init() {
     const { convertedCount } = upgradeCourtyardMaterials(courtyard);
     lighting = setupCourtyardLighting(scene, courtyard);
 
-    // Build real colliders + toggleable debug wireframe
+    // Hinge real palace double doors (z = -125.97) + iron gate helper
+    const doors = setupCourtyardDoors(courtyard);
+
+    // Build split colliders (open arch/stairs, solid walls/piers/lamps/fountain) + debug wireframe
     colliders = buildCourtyardColliders(courtyard);
     colliderGroup = createColliderDebugGroup(colliders);
     colliderGroup.visible = chkColliders.checked;
     scene.add(colliderGroup);
 
-    // Load unified carriage (DoorsOpen/DoorsClose/DoorsOpenAndClose + merged Drive)
+    // Load unified carriage right in front of the staircase (matching docs/refs/panel01_stairs_carriage_horse_idle.png)
+    // Positioned in the 6.65m strip between Stairs_Flight1 (z=-25.0) and Fountain_Basin (z=-18.35), facing -X
     loadingText.textContent = 'Loading unified carriage…';
     const carriage = await loadUnifiedCarriage({ scale: MODEL_SCALES.carriage_door });
     carriageRoot = carriage.root;
-    const carX = 11.2;
-    const carZ = -11.45;
+    const carX = 0.0;
+    const carZ = -21.7;
     carriageRoot.position.set(carX, 0, carZ);
-    carriageRoot.rotation.y = Math.PI * 0.08;
+    carriageRoot.rotation.y = -Math.PI * 0.5;
     groundObject(carriageRoot, colliders.sampleGroundY(carX, carZ));
     scene.add(carriageRoot);
 
-    // Two white horses at 1× scale hitched in front of the carriage (facing +Z toward gate)
+    // Two white horses at 1× scale hitched right in front of the carriage (facing -X along foot of stairs)
     loadingText.textContent = 'Loading white horses (1×)…';
     const horseData = await loadModel(ASSET_MAP.get('horse_white'));
     const horseA = horseData.root;
     horseA.scale.setScalar(MODEL_SCALES.horse_white);
     enableShadows(horseA);
-    horseA.position.set(carX - 0.85, 0, carZ + 3.85);
-    horseA.rotation.y = 0.08;
+    tuneWhiteHorseMaterials(horseA);
+    horseA.position.set(carX - 3.8, 0, carZ - 0.85);
+    horseA.rotation.y = -Math.PI * 0.5;
     groundObject(horseA, colliders.sampleGroundY(horseA.position.x, horseA.position.z));
     scene.add(horseA);
-    playIdleClip(horseA, horseData.animations, ['Idle']);
 
-    // Load a second independent instance for pair hitching (clean clone of skeleton)
     const horseDataB = await loadModel(ASSET_MAP.get('horse_white'));
     const horseB = horseDataB.root;
     horseB.scale.setScalar(MODEL_SCALES.horse_white);
     enableShadows(horseB);
-    horseB.position.set(carX + 0.95, 0, carZ + 3.85);
-    horseB.rotation.y = 0.08;
+    tuneWhiteHorseMaterials(horseB);
+    horseB.position.set(carX - 3.8, 0, carZ + 0.85);
+    horseB.rotation.y = -Math.PI * 0.5;
     groundObject(horseB, colliders.sampleGroundY(horseB.position.x, horseB.position.z));
     scene.add(horseB);
-    playIdleClip(horseB, horseDataB.animations, ['Idle']);
 
-    // Soldier + horse at 1× scale near fountain/gate
+    // Soldier + horse at 1× scale off to the left near the foot of the stairs (clear of fountain)
     loadingText.textContent = 'Loading mounted soldier (1×)…';
     const soldierData = await loadModel(ASSET_MAP.get('soldier_horse'));
     const soldier = soldierData.root;
     soldier.scale.setScalar(MODEL_SCALES.soldier_horse);
     enableShadows(soldier);
-    soldier.position.set(-10.5, 0, -10.5);
-    soldier.rotation.y = Math.PI * 0.2;
+    soldier.position.set(-7.8, 0, -21.5);
+    soldier.rotation.y = Math.PI * 0.35;
     groundObject(soldier, colliders.sampleGroundY(soldier.position.x, soldier.position.z));
     scene.add(soldier);
-    playIdleClip(soldier, soldierData.animations, ['Idle']);
 
-    // Cinderella normalized to 1.65 m (standing on Landing_1 preview; NOT placed in carriage yet)
+    // Cinderella normalized to 1.65 m
     loadingText.textContent = 'Loading Cinderella (1.65 m) & retargeted clips…';
     const cindData = await loadModel(ASSET_MAP.get('cinderella'));
     const cind = cindData.root;
     cind.scale.setScalar(MODEL_SCALES.cinderella);
     enableShadows(cind);
-    cind.position.set(0.4, 0, -34.8);
-    groundObject(cind, colliders.sampleGroundY(cind.position.x, cind.position.z));
     scene.add(cind);
     addSkirtTuckMorph(cind);
-    playIdleClip(cind, cindData.animations, ['holding_idle']);
 
-    // TEST ONLY: K seats her in the carriage, B shows the cabin outline
-    const cindMixer = mixers[mixers.length - 1];
-    const standing = { pos: cind.position.clone(), rot: cind.rotation.y };
+    // Glass slipper (0.28 m) managed deterministically via SlipperFall
+    loadingText.textContent = 'Loading glass slipper (0.28 m)…';
+    const slipperData = await loadModel(ASSET_MAP.get('glass_slipper'));
+    const slipperFall = new SlipperFall(
+      scene,
+      slipperData.root,
+      colliders.stairMeshes,
+      MODEL_SCALES.glass_slipper * 1.903 // 0.28 m
+    );
+
+    // Pure-time director for Panels 1–3
+    director = createTimelineDirector({
+      cinderella: cind,
+      cinderellaClips: cindData.animations,
+      horseA,
+      horseAClips: horseData.animations,
+      horseB,
+      horseBClips: horseDataB.animations,
+      soldier,
+      soldierClips: soldierData.animations,
+      carriageRoot,
+      doors,
+      slipperFall,
+      colliders,
+      lighting,
+    });
+
+    // Camera choreography controller for Panels 1–3
+    shotCam = createShotCameraController(camera, colliders);
+
+    timeline.addEvaluator((ctx) => {
+      const actorState = director.update(ctx);
+      shotCam.update(ctx, actorState);
+    });
+
+    // Keep cabinClip.js test working via K (seat/unseat) and B (outline)
+    const testMixer = new THREE.AnimationMixer(cind);
     cabinClip = createCabinClip(carriageRoot, cind);
     let seated = false;
     toggleSeated = () => {
       seated = !seated;
-      const name = seated ? 'sitting' : 'holding_idle';
-      cindMixer.stopAllAction();
-      cindMixer.clipAction(cindData.animations.find((c) => c.name === name)).play();
+      director.setSeatedTestOverride(seated);
+      testMixer.stopAllAction();
       if (seated) {
+        cind.visible = true;
+        const sitClip = cindData.animations.find((c) => c.name === 'sitting');
+        if (sitClip) {
+          testMixer.clipAction(sitClip).play();
+          testMixer.setTime(0.5);
+        }
         carriageRoot.updateMatrixWorld(true);
-        // seat position in carriage units (from the Fit Check offsets)
         cind.position.copy(carriageRoot.localToWorld(new THREE.Vector3(0, 0.274, -0.071)));
         cind.rotation.y = carriageRoot.rotation.y;
-        setCameraPreset([18, 4.2, -4], [carX, 1.8, carZ]);
+        setCameraPreset([8.5, 4.0, -14.5], [carX - 1.5, 1.8, carZ]);
       } else {
-        cind.position.copy(standing.pos);
-        cind.rotation.y = standing.rot;
+        timeline.evaluate(timeline.time);
       }
       setSkirtTuck(cind, seated ? 1 : 0);
       cabinClip.setEnabled(seated);
     };
 
-    // Prince Charming normalized to 1.80 m (at top of stairs / Path_To_Stairs)
-    loadingText.textContent = 'Loading Prince Charming (1.80 m)…';
-    const princeData = await loadModel(ASSET_MAP.get('prince'));
-    const prince = princeData.root;
-    prince.scale.setScalar(MODEL_SCALES.prince);
-    enableShadows(prince);
-    prince.position.set(0, 0, -70.6);
-    groundObject(prince, colliders.sampleGroundY(prince.position.x, prince.position.z));
-    scene.add(prince);
-    playIdleClip(prince, princeData.animations, ['goalkeeper_idle']);
+    // Evaluate initial frame at t = 0:00
+    timeline.seek(0);
 
-    // Glass slipper normalized to 0.28 m resting on Landing_1
-    loadingText.textContent = 'Loading glass slipper (0.28 m)…';
-    const slipperData = await loadModel(ASSET_MAP.get('glass_slipper'));
-    const slipper = slipperData.root;
-    slipper.traverse((o) => {
-      if (o.isMesh) {
-        o.material = glassMaterial(o.material);
-        o.castShadow = true;
-      }
-    });
-    slipper.scale.setScalar(MODEL_SCALES.glass_slipper);
-    slipper.position.set(-0.9, 0, -34.5);
-    slipper.rotation.set(0, 0.7, 0);
-    groundObject(slipper, colliders.sampleGroundY(slipper.position.x, slipper.position.z));
-    scene.add(slipper);
+    const tr = director.timingReport;
+    timingHint.textContent =
+      `Stride: ${tr.naturalStrideSpeedMps} m/s · P2: ${tr.panel2LengthMeters}m in ${tr.panel2RunWindowSec}s ` +
+      `(${tr.panel2WorldSpeedMps} m/s, ${tr.panel2AnimTimeScale}×) · P3 run: ${tr.panel3AnimTimeScale}×`;
 
-    const clipNames = carriage.clips.map((c) => c.name).join(', ');
     statsEl.textContent =
-      `1u=1m | converted ${convertedCount} unlit mats | ${lighting.lampCount} torch lights | ` +
+      `1u=1m | converted ${convertedCount} mats | ${lighting.lampCount} lights | ` +
       `colliders: ${colliders.cylinders.length} cyl + ${colliders.boxes.length} box | ` +
-      `carriage clips: [${clipNames}]`;
+      `door leaves split: ${doors.splitCount} | ${tr.note}`;
+
+    console.info('[CinderellaEscape] Timing report:', tr);
     window.__sceneReady = {
       convertedCount,
       lampCount: lighting.lampCount,
       colliderCylinders: colliders.cylinders.length,
       colliderBoxes: colliders.boxes.length,
+      doorSplitCount: doors.splitCount,
       carriageClips: carriage.clips.map((c) => c.name),
-      cinderellaClips: cindData.animations.map((c) => ({
-        name: c.name,
-        retargeted: Boolean(c.userData?.retargeted),
-      })),
+      timingReport: tr,
     };
   } catch (err) {
     console.error('Courtyard assembly error:', err);
@@ -246,10 +349,48 @@ async function init() {
 }
 
 // ---------- UI Events ----------
+btnPlay.addEventListener('click', () => {
+  timeline.togglePlay();
+});
+
+btnRestart.addEventListener('click', () => {
+  timeline.seek(0);
+  timeline.play();
+});
+
+btnFF.addEventListener('click', () => {
+  speedIdx = (speedIdx + 1) % SPEEDS.length;
+  timeline.setSpeed(SPEEDS[speedIdx]);
+});
+
+function toggleUiHidden() {
+  const hidden = document.body.classList.toggle('ui-hidden');
+  btnToggleUi.textContent = hidden ? 'Show UI' : 'Hide UI';
+}
+btnToggleUi.addEventListener('click', toggleUiHidden);
+
+btnDebugCollapse.addEventListener('click', () => {
+  debugHud.classList.toggle('collapsed');
+});
+
+btnCamStory.addEventListener('click', () => setFreeCameraMode(false));
+btnCamFree.addEventListener('click', () => setFreeCameraMode(true));
+
+seekBar.addEventListener('pointerdown', () => { isScrubbing = true; });
+seekBar.addEventListener('pointerup', () => { isScrubbing = false; });
+seekBar.addEventListener('input', () => {
+  timeline.seek(Number(seekBar.value));
+});
+seekBar.addEventListener('change', () => {
+  isScrubbing = false;
+  timeline.seek(Number(seekBar.value));
+});
+
 btnNight.addEventListener('click', () => {
   lighting?.setMood('night');
   btnNight.classList.add('active');
   btnStudio.classList.remove('active');
+  timeline.evaluate(timeline.time);
 });
 
 btnStudio.addEventListener('click', () => {
@@ -275,7 +416,7 @@ document.getElementById('btn-v-overview').addEventListener('click', () =>
   setCameraPreset([26, 20, 22], [0, 3, -24])
 );
 document.getElementById('btn-v-fountain').addEventListener('click', () =>
-  setCameraPreset([18, 4.2, -4], [9, 1.8, -11.45])
+  setCameraPreset([0, 4.2, -13.0], [2.8, 1.8, -21.7])
 );
 document.getElementById('btn-v-stairs').addEventListener('click', () =>
   setCameraPreset([9, 8.5, -24], [0, 4.5, -45])
@@ -285,8 +426,17 @@ document.getElementById('btn-v-gate').addEventListener('click', () =>
 );
 
 window.addEventListener('keydown', (e) => {
-  if (e.code === 'KeyK') toggleSeated?.();
-  if (e.code === 'KeyB' && cabinClip) cabinClip.outline.visible = !cabinClip.outline.visible;
+  if (e.target.tagName === 'INPUT') return;
+  if (e.code === 'Space') {
+    e.preventDefault();
+    timeline.togglePlay();
+  } else if (e.code === 'KeyH') {
+    toggleUiHidden();
+  } else if (e.code === 'KeyK') {
+    toggleSeated?.();
+  } else if (e.code === 'KeyB' && cabinClip) {
+    cabinClip.outline.visible = !cabinClip.outline.visible;
+  }
 });
 
 window.addEventListener('resize', () => {
@@ -296,7 +446,11 @@ window.addEventListener('resize', () => {
 });
 
 window.__courtyard = {
+  timeline,
   setCameraPreset,
+  setFreeCamera: setFreeCameraMode,
+  seek: (t) => timeline.seek(t),
+  start: () => timeline.start(),
   setMood: (m) => (m === 'studio' ? btnStudio.click() : btnNight.click()),
   setColliders: (v) => {
     chkColliders.checked = v;
@@ -307,10 +461,9 @@ window.__courtyard = {
 function animate() {
   requestAnimationFrame(animate);
   const dt = Math.min(clock.getDelta(), 0.05);
-  for (const m of mixers) m.update(dt);
-  lighting?.updateFlicker(clock.elapsedTime);
+  timeline.tick(dt);
   cabinClip?.update();
-  controls.update();
+  if (controls.enabled) controls.update();
   renderer.render(scene, camera);
 }
 animate();

@@ -149,3 +149,8 @@ All assets live in **3 incompatible unit systems** and MUST be normalized into a
 - **Materials:** 73 courtyard materials converted to lit ones.
 - **Carriage:** `carriage_door.glb` with the `Drive` clip merged from `carriage_driving.glb`.
 - **Dress:** the `tuck` morph narrows the skirt but does not stop it passing through the floor. `src/actors/cabinClip.js` was added for this and is not yet verified in the browser.
+
+## 10. Session 3 asset update
+- **Cinderella `slow_run.fbx` replaced** with a treadmill-style loop (`549,616` bytes; previous version kept as `slow_run2.fbx`, `349,824` bytes, unused in manifest).
+- **Prince `standard_run.fbx` & `running_right_turn.fbx`:** Both are already in-place (`54/54` bound, `0.80s` and `0.77s`). Keep `running_right_turn.fbx` for the L-bend in Panel 4; `standard_run.fbx` can be used as-is with our smooth dual-action loop crossfade (only swap for a treadmill version if a visual hitch appears during Panel 4 testing).
+- **`castle_passage.glb` measured bounds:** `141` nodes, `66` meshes, `66` unlit materials (`0`–`43.*`), raw bounds `x:[-33.85, 75.18]`, `y:[-2.09, 59.81]`, `z:[-57.99, 58.85]` — all 66 materials must be upgraded from `MeshBasicMaterial` to lit PBR before Panel 4 lighting/shadows work.

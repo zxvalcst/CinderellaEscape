@@ -9,7 +9,7 @@ export const CABIN = {
   halfX: 0.17,         // half width (door side)
   halfZ: 0.21,         // half length
   floor: 0.265,
-  ceiling: 0.76,
+  ceiling: 0.7,
 };
 
 export function createCabinClip(carriage, character, cabin = CABIN) {

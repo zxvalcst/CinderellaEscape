@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cinderella Escape — Courtyard Assembly (Session 2)</title>
+    <title>Cinderella Escape — Palace Escape (Session 3)</title>
     <style>
       :root {
         color-scheme: dark;
@@ -23,11 +23,20 @@
         width: 100%;
         height: 100%;
       }
+      .ui-hidden .hideable {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .hideable {
+        transition: opacity 0.2s ease;
+      }
+
+      /* Debug / Scene panel (top-left) */
       .hud {
         position: fixed;
         top: 12px;
         left: 12px;
-        width: 265px;
+        width: 268px;
         padding: 12px 14px;
         border-radius: 10px;
         background: rgba(10, 16, 32, 0.84);
@@ -35,7 +44,17 @@
         backdrop-filter: blur(6px);
         display: flex;
         flex-direction: column;
-        gap: 9px;
+        gap: 8px;
+        z-index: 10;
+      }
+      .hud.collapsed .debug-body {
+        display: none;
+      }
+      .hud-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
       }
       .hud h1 {
         margin: 0;
@@ -45,16 +64,22 @@
       .sub {
         font-size: 11px;
         color: #96aacc;
-        margin-top: -5px;
+        margin-top: 2px;
+      }
+      .debug-body {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 2px;
       }
       .row {
         display: flex;
-        gap: 6px;
+        gap: 5px;
         flex-wrap: wrap;
       }
       .row > button {
         flex: 1;
-        min-width: 72px;
+        min-width: 54px;
       }
       button, a.btn {
         background: #14203b;
@@ -67,13 +92,17 @@
         text-decoration: none;
         text-align: center;
       }
-      button:hover, a.btn:hover {
+      button:hover:not(:disabled), a.btn:hover {
         background: #1e2f56;
       }
       button.active {
-        background: rgba(91, 152, 255, 0.22);
+        background: rgba(91, 152, 255, 0.26);
         border-color: #5b98ff;
-        color: #d6e6ff;
+        color: #e4efff;
+      }
+      button:disabled {
+        opacity: 0.38;
+        cursor: not-allowed;
       }
       label.check {
         display: flex;
@@ -97,28 +126,113 @@
         width: 100%;
         accent-color: #5b98ff;
       }
-      .stats {
+      .hint {
+        font-size: 10.5px;
+        color: #889ec4;
+        line-height: 1.35;
+      }
+
+      /* Top-right floating button to restore UI when hidden */
+      .btn-show-ui {
+        position: fixed;
+        top: 12px;
+        right: 12px;
+        z-index: 15;
+        background: rgba(10, 16, 32, 0.72);
+        backdrop-filter: blur(4px);
+      }
+
+      /* Bottom Playback Bar */
+      .playback {
         position: fixed;
         left: 12px;
+        right: 12px;
         bottom: 12px;
-        padding: 6px 10px;
-        border-radius: 6px;
-        background: rgba(10, 16, 32, 0.78);
-        border: 1px solid rgba(148, 180, 238, 0.16);
-        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-        font-size: 11px;
-        color: #a8bad8;
+        padding: 10px 14px;
+        border-radius: 10px;
+        background: rgba(10, 16, 32, 0.88);
+        border: 1px solid rgba(148, 180, 238, 0.22);
+        backdrop-filter: blur(8px);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        z-index: 10;
       }
+      .pb-top {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .pb-time {
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 12px;
+        color: #cfe0ff;
+        min-width: 118px;
+      }
+      .pb-panel-label {
+        font-size: 12px;
+        color: #ffe09e;
+        font-weight: 500;
+        flex: 1;
+        min-width: 160px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .seek-wrap {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .seek-segments {
+        display: flex;
+        width: 100%;
+        height: 4px;
+        border-radius: 3px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .seek-seg {
+        height: 100%;
+        border-right: 1px solid rgba(8, 13, 27, 0.85);
+      }
+      .seek-seg.active-range {
+        background: rgba(91, 152, 255, 0.55);
+      }
+      .seek-seg.placeholder-range {
+        background: rgba(148, 163, 184, 0.16);
+      }
+      .seek-panels {
+        display: flex;
+        gap: 4px;
+        flex-wrap: wrap;
+      }
+      .seek-panels button {
+        padding: 3px 6px;
+        font-size: 10.5px;
+      }
+      .stats {
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 10.5px;
+        color: #8fa4c8;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* Loading overlay */
       .loading {
         position: fixed;
         inset: 0;
-        background: rgba(6, 10, 20, 0.85);
+        background: rgba(6, 10, 20, 0.88);
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
         gap: 10px;
-        z-index: 20;
+        z-index: 30;
       }
       .loading.hidden {
         display: none;
@@ -139,35 +253,70 @@
   <body>
     <canvas id="canvas"></canvas>
 
-    <div class="hud">
-      <h1>Cinderella Escape</h1>
-      <div class="sub">Session 2 · Lit Courtyard (1 unit = 1 m)</div>
+    <button id="btn-toggle-ui" class="btn-show-ui" type="button" title="Toggle UI (H)">Hide UI</button>
 
-      <div class="row">
-        <button id="btn-night" type="button" class="active">Night Mood</button>
-        <button id="btn-studio" type="button">Studio</button>
+    <div class="hud hideable" id="debug-hud">
+      <div class="hud-head">
+        <div>
+          <h1>Cinderella Escape</h1>
+          <div class="sub">Session 3 · Panels 1–3 (0:00–0:30)</div>
+        </div>
+        <button id="btn-debug-collapse" type="button">Debug</button>
       </div>
 
-      <label class="check">
-        <input id="chk-colliders" type="checkbox" /> Show Collider Debug View
-      </label>
+      <div class="debug-body">
+        <div class="row">
+          <button id="btn-cam-story" type="button" class="active">Story Cam</button>
+          <button id="btn-cam-free" type="button">Free Orbit</button>
+        </div>
 
-      <label class="slider">
-        <span>Carriage Scale <strong id="car-scale-val">3.80×</strong></span>
-        <input id="car-scale" type="range" min="3.5" max="4.0" step="0.05" value="3.8" />
-      </label>
+        <div class="row">
+          <button id="btn-night" type="button" class="active">Night Mood</button>
+          <button id="btn-studio" type="button">Studio</button>
+        </div>
 
-      <div class="row">
-        <button id="btn-v-overview" type="button">Overview</button>
-        <button id="btn-v-fountain" type="button">Carriage</button>
-        <button id="btn-v-stairs" type="button">Stairs</button>
-        <button id="btn-v-gate" type="button">Gate</button>
+        <label class="check">
+          <input id="chk-colliders" type="checkbox" /> Show Collider Debug View
+        </label>
+
+        <label class="slider">
+          <span>Carriage Scale <strong id="car-scale-val">3.80×</strong></span>
+          <input id="car-scale" type="range" min="3.5" max="4.0" step="0.05" value="3.8" />
+        </label>
+
+        <div class="row">
+          <button id="btn-v-overview" type="button">Overview</button>
+          <button id="btn-v-fountain" type="button">Carriage</button>
+          <button id="btn-v-stairs" type="button">Stairs</button>
+          <button id="btn-v-gate" type="button">Gate</button>
+        </div>
+
+        <div class="hint" id="timing-hint">
+          Keys: Space = Play/Pause · H = Hide UI · K/B = Cabin clip test
+        </div>
+
+        <a class="btn" href="./viewer.html">Open Model &amp; Fit-Check Viewer</a>
       </div>
-
-      <a class="btn" href="./viewer.html">Open Model &amp; Fit-Check Viewer</a>
     </div>
 
-    <div class="stats" id="stats">Loading courtyard…</div>
+    <div class="playback hideable" id="playback-bar">
+      <div class="pb-top">
+        <button id="btn-play" type="button">Play</button>
+        <button id="btn-restart" type="button">↺</button>
+        <button id="btn-ff" type="button" title="Cycle playback speed">1×</button>
+        <span class="pb-time" id="pb-time">0:00.0 / 0:30.0</span>
+        <span class="pb-panel-label" id="pb-panel-label">Panel 1 · Opening the palace</span>
+      </div>
+
+      <div class="seek-wrap">
+        <input id="seek-bar" type="range" min="0" max="30" step="0.02" value="0" />
+        <div class="seek-segments" id="seek-segments" title="Full storyboard (blue = Panels 1–3 active)"></div>
+      </div>
+
+      <div class="seek-panels" id="seek-panels"></div>
+
+      <div class="stats" id="stats">Loading courtyard…</div>
+    </div>
 
     <div class="loading" id="loading">
       <div class="spinner"></div>

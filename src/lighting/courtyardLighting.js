@@ -139,28 +139,54 @@ export function collectLampPositions(courtyardRoot) {
 }
 
 /**
+ * Ensures the white horses' PBR materials reflect diffuse & specular light cleanly
+ * at night instead of absorbing light and turning deep navy blue.
+ */
+export function tuneWhiteHorseMaterials(horseRoot) {
+  horseRoot.traverse((obj) => {
+    if (!obj.isMesh) return;
+    const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+    for (const m of mats) {
+      if (!m || !m.isMeshStandardMaterial) continue;
+      if (/Akhal_Teke|Horse_Hair/i.test(m.name || '')) {
+        m.color.setHex(0xffffff);
+        m.metalness = 0.02;
+        if (/Akhal_Teke/i.test(m.name || '')) {
+          m.roughness = 0.6;
+        }
+        // Subtle warm ivory bounce so white hair/coat doesn't collapse to blue-black
+        m.emissive.setHex(0x1b1814);
+        m.emissiveIntensity = 0.35;
+        m.needsUpdate = true;
+      }
+    }
+  });
+}
+
+/**
  * Sets up Night Palace lighting (default) and Studio inspection lighting toggle.
  */
 export function setupCourtyardLighting(scene, courtyardRoot) {
   const nightGroup = new THREE.Group();
   nightGroup.name = 'NightLights';
 
-  // Ambient + Hemisphere (cool moonlight sky, dark slate ground bounce)
-  const ambient = new THREE.AmbientLight(0x284074, 0.55);
+  // Weak ambient + cool-sky / neutral-ground hemisphere so night stays dark blue
+  // while white/ivory surfaces aren't crushed into pure navy.
+  const ambient = new THREE.AmbientLight(0x3a4e78, 0.62);
   nightGroup.add(ambient);
 
-  const hemi = new THREE.HemisphereLight(0x4c72b8, 0x1a1e2e, 0.65);
+  const hemi = new THREE.HemisphereLight(0x7898cf, 0x262428, 0.72);
   nightGroup.add(hemi);
 
-  // Moonlight directional key light with soft shadows covering fountain, stairs, gate, carriage
-  const moon = new THREE.DirectionalLight(0x9bc0ff, 1.85);
+  // Moonlight directional key light (silvery-cool rather than saturated blue)
+  const moon = new THREE.DirectionalLight(0xd2e1fa, 1.95);
   moon.position.set(-28, 52, 24);
   moon.target.position.set(0, 4, -26);
   moon.castShadow = true;
   moon.shadow.mapSize.set(2048, 2048);
   moon.shadow.camera.near = 5;
   moon.shadow.camera.far = 160;
-  const d = 48;
+  const d = 52;
   moon.shadow.camera.left = -d;
   moon.shadow.camera.right = d;
   moon.shadow.camera.top = d;
@@ -171,7 +197,7 @@ export function setupCourtyardLighting(scene, courtyardRoot) {
   nightGroup.add(moon.target);
 
   // Subtle rim light from behind castle to separate silhouettes
-  const rim = new THREE.DirectionalLight(0x6e9eff, 0.45);
+  const rim = new THREE.DirectionalLight(0x8cb4f5, 0.55);
   rim.position.set(18, 26, -85);
   nightGroup.add(rim);
 
@@ -179,15 +205,49 @@ export function setupCourtyardLighting(scene, courtyardRoot) {
   const lampPositions = collectLampPositions(courtyardRoot);
   const torchLights = [];
   for (const { name, pos } of lampPositions) {
-    const intensity = /fountain|arch/i.test(name) ? 26 : 16;
-    const distance = /fountain|arch/i.test(name) ? 22 : 16;
-    const pt = new THREE.PointLight(0xffa94d, intensity, distance, 1.7);
+    const intensity = /fountain|arch/i.test(name) ? 30 : 18;
+    const distance = /fountain|arch/i.test(name) ? 24 : 18;
+    const pt = new THREE.PointLight(0xffb563, intensity, distance, 1.6);
     pt.position.set(pos.x, pos.y + 0.25, pos.z);
     pt.userData.baseIntensity = intensity;
     pt.userData.phase = torchLights.length * 1.37;
     nightGroup.add(pt);
     torchLights.push(pt);
   }
+
+  // Dedicated warm practical fill around the waiting carriage & white horses
+  // positioned in front of the grand staircase (x = 1..5, z = -21.7)
+  const carriageWarmFill = new THREE.PointLight(0xffedd4, 38, 22, 1.3);
+  carriageWarmFill.position.set(1.2, 3.8, -19.2);
+  carriageWarmFill.userData.baseIntensity = 38;
+  carriageWarmFill.userData.phase = 4.2;
+  nightGroup.add(carriageWarmFill);
+  torchLights.push(carriageWarmFill);
+
+  const carriageSideFill = new THREE.PointLight(0xfff3e0, 26, 18, 1.35);
+  carriageSideFill.position.set(4.8, 3.4, -19.0);
+  carriageSideFill.userData.baseIntensity = 26;
+  carriageSideFill.userData.phase = 5.9;
+  nightGroup.add(carriageSideFill);
+  torchLights.push(carriageSideFill);
+
+  // Small warm sparkle light that follows the glass slipper during its stair close-up
+  const slipperLight = new THREE.PointLight(0xffe9c2, 0, 5.5, 1.5);
+  slipperLight.position.set(0, 7, -52);
+  nightGroup.add(slipperLight);
+
+  // Warm palace doorway glow behind z = -125.97 (ramps up when doors open in Panel 2)
+  const doorwayGlow = new THREE.PointLight(0xffcf86, 0, 28, 1.3);
+  doorwayGlow.position.set(0, 14.0, -124.2);
+  nightGroup.add(doorwayGlow);
+
+  // Subtle moonlight highlight near the upper stairs/forecourt to sculpt Cinderella's shadow
+  const stairKey = new THREE.PointLight(0xffcc88, 22, 34, 1.4);
+  stairKey.position.set(5.5, 13.5, -71.0);
+  stairKey.userData.baseIntensity = 22;
+  stairKey.userData.phase = 2.5;
+  nightGroup.add(stairKey);
+  torchLights.push(stairKey);
 
   scene.add(nightGroup);
 
@@ -210,7 +270,7 @@ export function setupCourtyardLighting(scene, courtyardRoot) {
 
   // Subtle dark blue night background + fog
   const nightBg = new THREE.Color(0x0a1326);
-  const nightFog = new THREE.FogExp2(0x0b152b, 0.0045);
+  const nightFog = new THREE.FogExp2(0x0b152b, 0.0042);
   const studioBg = new THREE.Color(0x1e2636);
 
   function setMood(mood = 'night') {
@@ -221,17 +281,36 @@ export function setupCourtyardLighting(scene, courtyardRoot) {
     scene.fog = isNight ? nightFog : null;
   }
 
-  function updateFlicker(timeSec) {
+  /**
+   * Pure-time light animation (flicker + doorway glow + clock strike pulse + slipper sparkle).
+   * Safe for seeking because it depends only on `timeSec` and input state.
+   */
+  function updateAtTime(timeSec, { doorOpen = 0, clockPulse = 0, slipperActive = false, slipperPos = null } = {}) {
     if (!nightGroup.visible) return;
     for (const pt of torchLights) {
       const f =
         1 +
-        0.08 * Math.sin(timeSec * 5.2 + pt.userData.phase) +
-        0.05 * Math.sin(timeSec * 11.7 + pt.userData.phase * 2.1);
+        0.07 * Math.sin(timeSec * 5.2 + pt.userData.phase) +
+        0.04 * Math.sin(timeSec * 11.7 + pt.userData.phase * 2.1);
       pt.intensity = pt.userData.baseIntensity * f;
+    }
+    doorwayGlow.intensity = 6 + doorOpen * 62 + clockPulse * 24;
+    if (slipperActive && slipperPos) {
+      slipperLight.position.set(slipperPos.x + 0.35, slipperPos.y + 0.45, slipperPos.z + 0.25);
+      slipperLight.intensity = 6.5;
+    } else {
+      slipperLight.intensity = 0;
     }
   }
 
   setMood('night');
-  return { setMood, updateFlicker, lampCount: torchLights.length, moon, torchLights };
+  return {
+    setMood,
+    updateFlicker: (t) => updateAtTime(t),
+    updateAtTime,
+    lampCount: torchLights.length,
+    moon,
+    torchLights,
+    doorwayGlow,
+  };
 }
