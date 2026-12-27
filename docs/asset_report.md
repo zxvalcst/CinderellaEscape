@@ -139,3 +139,13 @@ All assets live in **3 incompatible unit systems** and MUST be normalized into a
 - `prince/anims/kneel.fbx` is present and working (`54/54`) even though omitted from `docs/asset_list.pdf`.
 - `horse_white_v2.glb` includes an extra `Chewing` clip (`9.40s`, `112/112`).
 - `carriage_driving.glb` has 4K textures (`4096px`), contributing to its 10.75 MB size; total `public/models/` is 109.33 MB.
+
+---
+
+## 9. Session 2 update (supersedes sections 2 and 3 where they differ)
+
+- **Scale:** 1 unit = 1 m, set in `src/core/scales.js` (Cinderella 1.65 m, prince 1.80 m, slipper 0.28 m, carriage 3.5-4.0x, horses 1x).
+- **Retargeting:** `edge_slip`, `run_look_back`, `running_to_turn` and `walking_turn_180` now bind `53/53` through `src/actors/retarget.js`. FBX files are unchanged.
+- **Materials:** 73 courtyard materials converted to lit ones.
+- **Carriage:** `carriage_door.glb` with the `Drive` clip merged from `carriage_driving.glb`.
+- **Dress:** the `tuck` morph narrows the skirt but does not stop it passing through the floor. `src/actors/cabinClip.js` was added for this and is not yet verified in the browser.

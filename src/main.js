@@ -12,6 +12,8 @@ import {
   createColliderDebugGroup,
 } from './camera/colliders.js';
 import { loadUnifiedCarriage } from './actors/carriage.js';
+import { createCabinClip } from './actors/cabinClip.js';
+import { addSkirtTuckMorph, setSkirtTuck } from './actors/cinderellaDress.js';
 import { glassMaterial } from './effects/slipper.js';
 
 const canvas = document.getElementById('canvas');
@@ -28,6 +30,7 @@ const carScaleVal = document.getElementById('car-scale-val');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
+renderer.localClippingEnabled = true; // needed by cabinClip.js
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -51,6 +54,8 @@ let lighting = null;
 let colliderGroup = null;
 let carriageRoot = null;
 let colliders = null;
+let cabinClip = null;
+let toggleSeated = null;
 
 function setCameraPreset(pos, target) {
   camera.position.set(pos[0], pos[1], pos[2]);
@@ -162,7 +167,32 @@ async function init() {
     cind.position.set(0.4, 0, -34.8);
     groundObject(cind, colliders.sampleGroundY(cind.position.x, cind.position.z));
     scene.add(cind);
+    addSkirtTuckMorph(cind);
     playIdleClip(cind, cindData.animations, ['holding_idle']);
+
+    // TEST ONLY: K seats her in the carriage, B shows the cabin outline
+    const cindMixer = mixers[mixers.length - 1];
+    const standing = { pos: cind.position.clone(), rot: cind.rotation.y };
+    cabinClip = createCabinClip(carriageRoot, cind);
+    let seated = false;
+    toggleSeated = () => {
+      seated = !seated;
+      const name = seated ? 'sitting' : 'holding_idle';
+      cindMixer.stopAllAction();
+      cindMixer.clipAction(cindData.animations.find((c) => c.name === name)).play();
+      if (seated) {
+        carriageRoot.updateMatrixWorld(true);
+        // seat position in carriage units (from the Fit Check offsets)
+        cind.position.copy(carriageRoot.localToWorld(new THREE.Vector3(0, 0.274, -0.071)));
+        cind.rotation.y = carriageRoot.rotation.y;
+        setCameraPreset([18, 4.2, -4], [carX, 1.8, carZ]);
+      } else {
+        cind.position.copy(standing.pos);
+        cind.rotation.y = standing.rot;
+      }
+      setSkirtTuck(cind, seated ? 1 : 0);
+      cabinClip.setEnabled(seated);
+    };
 
     // Prince Charming normalized to 1.80 m (at top of stairs / Path_To_Stairs)
     loadingText.textContent = 'Loading Prince Charming (1.80 m)…';
@@ -254,6 +284,11 @@ document.getElementById('btn-v-gate').addEventListener('click', () =>
   setCameraPreset([14, 5, 22], [0, 2.5, -8])
 );
 
+window.addEventListener('keydown', (e) => {
+  if (e.code === 'KeyK') toggleSeated?.();
+  if (e.code === 'KeyB' && cabinClip) cabinClip.outline.visible = !cabinClip.outline.visible;
+});
+
 window.addEventListener('resize', () => {
   camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();
@@ -274,6 +309,7 @@ function animate() {
   const dt = Math.min(clock.getDelta(), 0.05);
   for (const m of mixers) m.update(dt);
   lighting?.updateFlicker(clock.elapsedTime);
+  cabinClip?.update();
   controls.update();
   renderer.render(scene, camera);
 }
