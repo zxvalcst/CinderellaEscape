@@ -33,8 +33,21 @@
     - Panel 6: cut to front view of Cinderella reaching (`edge_slip` → `walking_turn_180`) with carriage framed behind her, cut to Prince descending with `180°` swing around his `+X` side into an over-the-shoulder view.
   - Verified `npm run build` passes cleanly (`dist/index.html` and `dist/viewer.html`).
 
+- **Session 5 (Panel 4 built, awaiting browser visual check; Panels 1–3 & 5–6 content untouched):**
+  - Created `src/lighting/passageScene.js`: measured `castle_passage.glb` at `scale = 1.0` (`1 u = 1 m`, West Leg `X:[-2.80, 4.33] Z:[-3.22, 6.11]`, Long Hall `X:[-2.80, 28.11] Z:[-3.22, 1.48]`, carpet `X:[3.14, 23.36] Z:[-2.63, 0.94]`), upgraded all 66 unlit materials to lit PBR, added warm flickering candlelight + directional shadow key, and isolated passage collision helpers.
+  - Updated `src/timeline/panels.js`: Panel 3 ends at `29.2s` (mid-air slipper tumble peak `+0.21 m`), Panel 4 `29.2–35.2s` (`6.0s`, `implemented: true`), Panels 5–12 shifted `+1.2s` (`ACTIVE_DURATION = 54.0s`, `TOTAL_DURATION = 109.0s`).
+  - Loaded `castle_passage.glb` in `src/main.js` with clean courtyard↔passage visibility/lighting/fog switching for Panel 4.
+  - Added Panel 4 Prince choreography in `src/actors/timelineActors.js`: West Leg `standard_run` → `running_right_turn` (`90°` right onto red carpet `Z = -0.85`) → `standard_run` east down carpet (`4.09 m/s`), clamped inside L-shaped corridor via `resolvePassageXZ()`, and shifted Panels 5–6 timings by `+1.2s` (Panel 5 picks up mid-air `+0.21 m` slipper tumble).
+  - Added Panel 4 camera in `src/camera/shots.js`: follows behind Prince into the right turn (`0–2.95s`), then cuts in front going backward down the candlelit corridor with subtle pure-time handheld shake (`2.95–6.0s`), clamped via `resolvePassageCamera()`.
+  - Verified `npm run build` passes cleanly (`dist/index.html` and `dist/viewer.html`).
+
 ## Next
-- Browser visual check of Panels 5–6 (`P5` and `P6` jump buttons), then Session 5 for Panel 4 (`castle_passage.glb`).
+- **Panel 4 revisions (requested, to do later):**
+  - Camera starts inside the Prince's model — violates collision rule; push the starting camera further back.
+  - Ensure Prince is already running right when Panel 4 starts, and start `running_right_turn` earlier so its frames align smoothly with `standard_run`.
+  - Immediately after `running_right_turn` ends, cut/switch the camera to in front of the Prince (moving backward) during `standard_run` so the closed far end (no open door) isn't shown.
+  - Passage lighting is too white / too bright — make it noticeably warmer / more golden-yellow candlelight.
+- Browser visual check of Panel 4 (`P4`) and P3→P4→P5 mid-air slipper cut; then proceed to Panels 7–12.
 
 ## Known problems
 - Cinderella's tucked skirt still passes through the carriage floor without the cabin clip (`cabinClip.js` added, not yet browser-checked).

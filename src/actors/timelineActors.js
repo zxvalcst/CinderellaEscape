@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { resolveActorXZ } from '../camera/colliders.js';
+import { PASSAGE_OFFSET, resolvePassageXZ } from '../lighting/passageScene.js';
 
 function smoothstep(e0, e1, x) {
   const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
@@ -349,12 +350,13 @@ export function createTimelineDirector({
   slipperFall,
   colliders,
   lighting,
+  passage = null,
 }) {
   const cindEntry = makeMixerEntry(cinderella, cinderellaClips, ['slow_run']);
-  // Strip baked horizontal travel from Prince's run/stop so loops stay seamlessly in-place.
+  // Strip baked horizontal travel from Prince's run/turn/stop clips so loops and curves stay cleanly in-place.
   // (Measured descending_stairs slope is ~47° vs Stairs_Flight4 17.66°, so standard_run avoids clipping/sliding.)
   const princeProcessedClips = princeClips.map((c) => {
-    if (c.name === 'standard_run' || c.name === 'walk_to_stop') {
+    if (c.name === 'standard_run' || c.name === 'walk_to_stop' || c.name === 'running_right_turn') {
       return stripHipsXZ(c, 'mixamorigHips') ?? c;
     }
     return c;
@@ -396,27 +398,41 @@ export function createTimelineDirector({
   const p3WorldSpeed = path.p3RunLength / p3Duration;
   const p3TimeScale = p3WorldSpeed / strideInfo.strideSpeed;
 
-  // --- Panel 5 & 6 timing constants (Panel 4 placeholder 30–34s, Panels 1–3 untouched) ---
-  const p5Start = 34.0;
-  const p5SlipperSettleDur = 1.25;  // 34.0 → 35.25s: finishes rolling onto flat Landing_2
-  const p5CloseUpEnd = 40.0;        // 34.0 → 40.0s: close-up zoom 50→20, hold, 20→50
-  const p5GlanceStart = 40.0;       // 40.0 → 42.0s: running_to_turn (0.32s start trimmed)
+  // --- Panel 4 timing constants (castle_passage.glb: 29.2–35.2s, 6.0s) ---
+  const p4Start = 29.2;             // Panel 3 hard-cuts mid-air at bounce1 peak (+0.21 m)
+  const p4TurnStart = 1.30;         // 0.00 → 1.30s: standard_run north along West Leg
+  const p4TurnDur = 0.767;          // 1.30 → 2.067s: running_right_turn around corner onto carpet
+  const p4RunStart = p4TurnStart + p4TurnDur; // 2.067 → 6.00s: standard_run east down red carpet
+  const p4End = 35.2;
+
+  // Exact quarter-turn curve around the corner onto center of red carpet (Z = -0.85)
+  const p4TurnCurve = new THREE.QuadraticBezierCurve3(
+    new THREE.Vector3(0.76, 0, 1.05),
+    new THREE.Vector3(0.76, 0, -0.85),
+    new THREE.Vector3(3.55, 0, -0.85)
+  );
+
+  // --- Panel 5 & 6 timing constants (shifted +1.2s; exact same content!) ---
+  const p5Start = p4End;            // 35.2s
+  const p5SlipperSettleDur = 1.25;  // 35.2 → 36.45s: picks up mid-air tumble & lands flat on Landing_2
+  const p5CloseUpEnd = p5Start + 6.0;    // 41.2s
+  const p5GlanceStart = p5CloseUpEnd;    // 41.2s
   const p5GlanceTrim = 0.32;
   const p5GlanceDur = 2.0;
-  const p5GlanceEnd = p5GlanceStart + p5GlanceDur; // 42.0s
-  const p5PovStart = 42.0;          // 42.0 → 44.8s: Prince arrives at top of stairs (Cinderella POV)
-  const p5PovRunEnd = 43.4;         // standard_run → walk_to_stop
-  const p5End = 44.8;
+  const p5GlanceEnd = p5GlanceStart + p5GlanceDur; // 43.2s
+  const p5PovStart = p5GlanceEnd;        // 43.2s
+  const p5PovRunEnd = p5PovStart + 1.4;  // 44.6s
+  const p5End = p5PovStart + 2.8;        // 46.0s
 
-  const p6Start = 44.8;
+  const p6Start = p5End;                 // 46.0s
   const p6EdgeSlipTrimStart = 0.38; // cut dead standing lead-in so she's already lunging/tripping
   const p6EdgeSlipTrimEnd = 1.88;   // cut slow trailing rise so turn follows immediately
   const p6EdgeSlipDur = p6EdgeSlipTrimEnd - p6EdgeSlipTrimStart; // 1.50s
-  const p6TurnStart = p6Start + p6EdgeSlipDur; // 46.30s
-  const p6TurnDur = 0.733;          // 46.30 → 47.033s: walking_turn_180
-  const p6RunStart = p6TurnStart + p6TurnDur;  // 47.033s
-  const p6FrontEnd = 47.6;          // 47.6s: cut to Prince descending + 180° swing to OTS
-  const p6End = 52.8;
+  const p6TurnStart = p6Start + p6EdgeSlipDur; // 47.50s
+  const p6TurnDur = 0.733;          // 47.50 → 48.233s: walking_turn_180
+  const p6RunStart = p6TurnStart + p6TurnDur;  // 48.233s
+  const p6FrontEnd = p6Start + 2.8; // 48.80s: cut to Prince descending + 180° swing to OTS
+  const p6End = p6FrontEnd + 5.2;   // 54.0s
 
   // Slipper configs:
   //  - Panel 3 (untouched!): tumbles behind her on Stairs_Flight3, hard-cuts mid-tumble at 30s
@@ -432,8 +448,8 @@ export function createTimelineDirector({
     },
   };
 
-  //  - Panels 5–6: finishes rolling onto flat Landing_2 (z=-49.75..-45.25, y=5.015), resting FLAT ON ITS SIDE
-  const p5SlipFrom = new THREE.Vector3(0.06, colliders.sampleStairY(0.06, -50.15, 14) + 0.16, -50.15);
+  //  - Panels 5–6: picks up Panel 3's mid-air bounce (+0.21 m) & lands flat on its side on Landing_2 (z=-49.75..-45.25, y=5.015)
+  const p5SlipFrom = new THREE.Vector3(0.05, colliders.sampleStairY(0.05, -50.20, 14) + 0.21, -50.20);
   const p5SlipTo = new THREE.Vector3(0.12, colliders.sampleStairY(0.12, -48.10, 14), -48.10);
   const p5SlipperCfg = {
     from: p5SlipFrom,
@@ -465,8 +481,10 @@ export function createTimelineDirector({
     cindPos: new THREE.Vector3(0, 10.13, -110.0),
     cindYaw: 0,
     princePos: new THREE.Vector3(0, 10.03, -74.6),
+    princeLocalPos: new THREE.Vector3(0.76, 0, 5.2),
     princeYaw: 0,
     princeVisible: false,
+    inPassage: false,
     doorOpen: 0,
     clockPulse: 0,
     slipFactor: 0,
@@ -523,8 +541,15 @@ export function createTimelineDirector({
     state.clockPulse = clockPulse;
 
     // 3. Slipper state (evaluated before lighting so sparkle light tracks it accurately)
+    const inPassage = t >= p4Start && t < p4End;
+    state.inPassage = inPassage;
     let slipperIntensity = 6.5;
-    if (t >= p5Start) {
+    if (inPassage) {
+      slipperFall.setVisible(false);
+      state.slipperActive = false;
+      state.slipperLocalTime = 0;
+      state.p5SlipperSettled = false;
+    } else if (t >= p5Start) {
       ensureSlipperConfig('p5');
       const localSlipperT = Math.min(p5SlipperSettleDur, t - p5Start);
       slipperFall.setVisible(true);
@@ -570,6 +595,77 @@ export function createTimelineDirector({
     });
 
     if (seatedTestOverride) return state;
+
+    // 4a. Panel 4 inside castle_passage.glb (29.2–35.2s): Prince runs & turns right onto the carpet!
+    if (inPassage) {
+      cinderella.visible = false;
+      if (prince && princeEntry) {
+        prince.visible = true;
+        state.princeVisible = true;
+        const local = t - p4Start; // 0..6.0s
+        let lx = 0.76;
+        let lz = 5.20;
+        let pYaw = Math.PI; // running north (-Z) in West Leg
+
+        if (local < p4TurnStart) {
+          const u = Math.max(0, local / p4TurnStart);
+          lx = 0.76;
+          lz = THREE.MathUtils.lerp(5.20, 1.05, u);
+          pYaw = Math.PI;
+          const dist = 5.20 - lz;
+          const pAnimT = (dist / princeStrideLength) * Math.max(0.1, princeRunCycleDur - 0.10);
+          setMixerSmoothLoop(princeEntry, 'standard_run', pAnimT, 0.10);
+        } else if (local < p4RunStart) {
+          const tTurn = local - p4TurnStart;
+          const u = Math.min(1, tTurn / p4TurnDur);
+          p4TurnCurve.getPoint(u, pTmp);
+          lx = pTmp.x;
+          lz = pTmp.z;
+          // running_right_turn pelvis turns +1.1° -> -34.6° inside the clip:
+          // lerp root yaw so world facing rotates smoothly 180° (-Z) -> 90° (+X)!
+          pYaw = THREE.MathUtils.lerp(
+            THREE.MathUtils.degToRad(180 - 1.1),
+            THREE.MathUtils.degToRad(90 + 34.6),
+            smoothstep(0, 1, u)
+          );
+          if (tTurn < 0.12) {
+            const dPrev = 4.15 + (tTurn / p4TurnDur) * 1.8;
+            setMixerBlend(
+              princeEntry,
+              'standard_run',
+              (dPrev / princeStrideLength) * Math.max(0.1, princeRunCycleDur - 0.10),
+              'running_right_turn',
+              tTurn,
+              tTurn / 0.12,
+              { loopA: true, loopB: false }
+            );
+          } else {
+            setMixerClipTime(princeEntry, 'running_right_turn', tTurn, { loop: false });
+          }
+        } else {
+          const tRun = local - p4RunStart;
+          const u = Math.min(1, tRun / (6.0 - p4RunStart));
+          lx = THREE.MathUtils.lerp(3.55, 19.65, u);
+          lz = -0.85; // dead-center on red carpet (Z: -2.63 .. +0.94)
+          pYaw = Math.PI * 0.5;
+          const dist = 4.15 + 3.4 + (lx - 3.55);
+          const pAnimT = (dist / princeStrideLength) * Math.max(0.1, princeRunCycleDur - 0.10);
+          setMixerSmoothLoop(princeEntry, 'standard_run', pAnimT, 0.10);
+        }
+
+        const safe = resolvePassageXZ(lx, lz, 0.45);
+        lx = safe.x;
+        lz = safe.z;
+        prince.rotation.y = pYaw;
+        prince.position.set(PASSAGE_OFFSET.x + lx, PASSAGE_OFFSET.y, PASSAGE_OFFSET.z + lz);
+        groundByToes(prince, princeToeL, princeToeR, PASSAGE_OFFSET.y, princeRestToeOffset, { preventFloat: false });
+        state.princeLocalPos.set(lx, prince.position.y - PASSAGE_OFFSET.y, lz);
+        state.princePos.copy(prince.position);
+        state.princeYaw = pYaw;
+        passage?.updateAtTime(t, state.princeLocalPos);
+      }
+      return state;
+    }
 
     // 4. Cinderella (Panels 1–3 untouched; Panels 5–6 zero-snap chain!)
     let cx = 0;
@@ -818,6 +914,10 @@ export function createTimelineDirector({
     path,
     strideInfo,
     timings: {
+      p4Start,
+      p4TurnStart,
+      p4RunStart,
+      p4End,
       p5Start,
       p5SlipperSettleDur,
       p5CloseUpEnd,

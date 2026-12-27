@@ -8,6 +8,7 @@ import {
   setupCourtyardLighting,
   tuneWhiteHorseMaterials,
 } from './lighting/courtyardLighting.js';
+import { setupCastlePassage } from './lighting/passageScene.js';
 import {
   buildCourtyardColliders,
   createColliderDebugGroup,
@@ -83,6 +84,10 @@ const SPEEDS = [1, 2, 4];
 let speedIdx = 0;
 
 let lighting = null;
+let passage = null;
+let courtyardObj = null;
+let activeMood = 'night';
+let lastInPassage = false;
 let colliderGroup = null;
 let carriageRoot = null;
 let colliders = null;
@@ -187,12 +192,19 @@ async function init() {
     loadingText.textContent = 'Loading castle_courtyard.glb…';
     const courtyardData = await loadModel(ASSET_MAP.get('castle_courtyard'));
     const courtyard = courtyardData.root;
+    courtyardObj = courtyard;
     courtyard.scale.setScalar(MODEL_SCALES.castle_courtyard);
     scene.add(courtyard);
 
     // Upgrade unlit MeshBasicMaterials → lit MeshStandardMaterials & shadows
     const { convertedCount } = upgradeCourtyardMaterials(courtyard);
     lighting = setupCourtyardLighting(scene, courtyard);
+
+    // Load castle_passage.glb (Panel 4 interior, isolated & lit with warm candlelight)
+    loadingText.textContent = 'Loading castle_passage.glb…';
+    const passageData = await loadModel(ASSET_MAP.get('castle_passage'));
+    passageData.root.scale.setScalar(MODEL_SCALES.castle_passage);
+    passage = setupCastlePassage(scene, passageData.root);
 
     // Hinge real palace double doors (z = -125.97) + iron gate helper
     const doors = setupCourtyardDoors(courtyard);
@@ -276,7 +288,7 @@ async function init() {
       MODEL_SCALES.glass_slipper * 1.903 // 0.28 m
     );
 
-    // Pure-time director for Panels 1–3 & 5–6 (Panel 4 placeholder)
+    // Pure-time director for Panels 1–6
     director = createTimelineDirector({
       cinderella: cind,
       cinderellaClips: cindData.animations,
@@ -293,12 +305,34 @@ async function init() {
       slipperFall,
       colliders,
       lighting,
+      passage,
     });
 
-    // Camera choreography controller for Panels 1–3 & 5–6
+    // Camera choreography controller for Panels 1–6
     shotCam = createShotCameraController(camera, colliders);
 
+    const nightLightsObj = scene.getObjectByName('NightLights');
+    const studioLightsObj = scene.getObjectByName('StudioLights');
+
     timeline.addEvaluator((ctx) => {
+      const inPassage = ctx.panel.id === 4;
+      if (inPassage !== lastInPassage) {
+        lastInPassage = inPassage;
+        passage?.setVisible(inPassage);
+        if (courtyardObj) courtyardObj.visible = !inPassage;
+        if (carriageRoot) carriageRoot.visible = !inPassage;
+        horseA.visible = !inPassage;
+        horseB.visible = !inPassage;
+        soldier.visible = !inPassage;
+        if (inPassage) {
+          if (nightLightsObj) nightLightsObj.visible = false;
+          if (studioLightsObj) studioLightsObj.visible = false;
+          scene.background = passage.passageBg;
+          scene.fog = passage.passageFog;
+        } else {
+          lighting?.setMood(activeMood);
+        }
+      }
       const actorState = director.update(ctx);
       shotCam.update(ctx, actorState);
     });
@@ -399,14 +433,16 @@ seekBar.addEventListener('change', () => {
 });
 
 btnNight.addEventListener('click', () => {
-  lighting?.setMood('night');
+  activeMood = 'night';
+  if (!lastInPassage) lighting?.setMood('night');
   btnNight.classList.add('active');
   btnStudio.classList.remove('active');
   timeline.evaluate(timeline.time);
 });
 
 btnStudio.addEventListener('click', () => {
-  lighting?.setMood('studio');
+  activeMood = 'studio';
+  if (!lastInPassage) lighting?.setMood('studio');
   btnStudio.classList.add('active');
   btnNight.classList.remove('active');
 });
