@@ -286,6 +286,7 @@ export function auditClipBinding(root, clip) {
     name: clip.name,
     originalName: clip.userData?.originalName ?? clip.name,
     embedded: Boolean(clip.userData?.embedded),
+    retargeted: Boolean(clip.userData?.retargeted),
     sourceUrl: clip.userData?.sourceUrl ?? null,
     duration: round(clip.duration, 4),
     totalTracks,

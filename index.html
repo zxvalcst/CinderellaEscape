@@ -3,66 +3,177 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cinderella Escape — Three.js</title>
+    <title>Cinderella Escape — Courtyard Assembly (Session 2)</title>
     <style>
       :root {
         color-scheme: dark;
         font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        font-size: 13px;
       }
-      body {
+      html, body {
         margin: 0;
-        min-height: 100vh;
-        display: grid;
-        place-items: center;
-        background: radial-gradient(circle at top, #1b2848 0%, #090d1a 70%);
-        color: #eef3ff;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #080d1b;
+        color: #ebf2ff;
       }
-      main {
-        max-width: 520px;
-        padding: 2rem 2.25rem;
-        border: 1px solid rgba(164, 198, 255, 0.22);
-        border-radius: 14px;
-        background: rgba(12, 18, 34, 0.82);
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      #canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
       }
-      h1 {
-        margin: 0 0 0.5rem;
-        font-size: 1.65rem;
+      .hud {
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        width: 265px;
+        padding: 12px 14px;
+        border-radius: 10px;
+        background: rgba(10, 16, 32, 0.84);
+        border: 1px solid rgba(148, 180, 238, 0.2);
+        backdrop-filter: blur(6px);
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+      .hud h1 {
+        margin: 0;
+        font-size: 14px;
         letter-spacing: 0.02em;
       }
-      p {
-        margin: 0 0 1.4rem;
-        color: #b7c6e4;
-        line-height: 1.5;
+      .sub {
+        font-size: 11px;
+        color: #96aacc;
+        margin-top: -5px;
       }
-      a {
-        display: inline-block;
-        padding: 0.7rem 1.2rem;
-        border-radius: 8px;
-        background: #4e8dff;
-        color: #071124;
-        font-weight: 600;
+      .row {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .row > button {
+        flex: 1;
+        min-width: 72px;
+      }
+      button, a.btn {
+        background: #14203b;
+        color: #ebf2ff;
+        border: 1px solid rgba(148, 180, 238, 0.25);
+        border-radius: 6px;
+        padding: 5px 8px;
+        font-size: 11.5px;
+        cursor: pointer;
         text-decoration: none;
+        text-align: center;
       }
-      a:hover {
-        background: #73a6ff;
+      button:hover, a.btn:hover {
+        background: #1e2f56;
       }
-      code {
-        background: rgba(255, 255, 255, 0.08);
-        padding: 0.12rem 0.35rem;
-        border-radius: 4px;
+      button.active {
+        background: rgba(91, 152, 255, 0.22);
+        border-color: #5b98ff;
+        color: #d6e6ff;
+      }
+      label.check {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        cursor: pointer;
+        font-size: 12px;
+      }
+      label.slider {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        font-size: 11.5px;
+        color: #a8bad8;
+      }
+      label.slider span {
+        display: flex;
+        justify-content: space-between;
+      }
+      input[type='range'] {
+        width: 100%;
+        accent-color: #5b98ff;
+      }
+      .stats {
+        position: fixed;
+        left: 12px;
+        bottom: 12px;
+        padding: 6px 10px;
+        border-radius: 6px;
+        background: rgba(10, 16, 32, 0.78);
+        border: 1px solid rgba(148, 180, 238, 0.16);
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 11px;
+        color: #a8bad8;
+      }
+      .loading {
+        position: fixed;
+        inset: 0;
+        background: rgba(6, 10, 20, 0.85);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        z-index: 20;
+      }
+      .loading.hidden {
+        display: none;
+      }
+      .spinner {
+        width: 30px;
+        height: 30px;
+        border: 3px solid rgba(148, 180, 238, 0.25);
+        border-top-color: #5b98ff;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+      @keyframes spin {
+        to { transform: rotate(360deg); }
       }
     </style>
   </head>
   <body>
-    <main>
+    <canvas id="canvas"></canvas>
+
+    <div class="hud">
       <h1>Cinderella Escape</h1>
-      <p>
-        Session 1 setup complete. Storyboard scenes are not built yet. Use the
-        model &amp; animation viewer to inspect every asset in
-        <code>public/models/</code>.
-      </p>
-      <a href="./viewer.html">Open Model &amp; Animation Viewer</a>
-    </main>
+      <div class="sub">Session 2 · Lit Courtyard (1 unit = 1 m)</div>
+
+      <div class="row">
+        <button id="btn-night" type="button" class="active">Night Mood</button>
+        <button id="btn-studio" type="button">Studio</button>
+      </div>
+
+      <label class="check">
+        <input id="chk-colliders" type="checkbox" /> Show Collider Debug View
+      </label>
+
+      <label class="slider">
+        <span>Carriage Scale <strong id="car-scale-val">3.80×</strong></span>
+        <input id="car-scale" type="range" min="3.5" max="4.0" step="0.05" value="3.8" />
+      </label>
+
+      <div class="row">
+        <button id="btn-v-overview" type="button">Overview</button>
+        <button id="btn-v-fountain" type="button">Carriage</button>
+        <button id="btn-v-stairs" type="button">Stairs</button>
+        <button id="btn-v-gate" type="button">Gate</button>
+      </div>
+
+      <a class="btn" href="./viewer.html">Open Model &amp; Fit-Check Viewer</a>
+    </div>
+
+    <div class="stats" id="stats">Loading courtyard…</div>
+
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <div id="loading-text">Loading courtyard &amp; actors…</div>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
   </body>
 </html>

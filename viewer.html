@@ -80,14 +80,14 @@
         </section>
 
         <section class="section">
-          <span class="section-title">Fit Check (Dress × Carriage)</span>
-          <p class="muted">Overlay Cinderella inside a carriage to inspect dress clearance.</p>
+          <span class="section-title">Fit Check (Dress × Carriage · 1u = 1m)</span>
+          <p class="muted">Cinderella normalized to 1.65 m. Test carriage 3.5–4.0×, Skirt_Dress tuck morph, and hide skirt.</p>
           <div class="fit-row">
             <label class="inline-check">
               <input id="chk-fit-mode" type="checkbox" /> Enable Fit-Check
             </label>
             <select id="fit-carriage-select">
-              <option value="carriage_door">carriage_door.glb</option>
+              <option value="carriage_door">carriage_door.glb (+ merged Drive)</option>
               <option value="carriage_driving">carriage_driving.glb</option>
               <option value="gold_pumpkin">gold_pumpkin.glb</option>
             </select>
@@ -98,20 +98,27 @@
               <option value="bind">Bind Pose</option>
             </select>
             <label class="slider-label">
-              <span>Cinderella Scale <strong id="fit-scale-val">0.003</strong></span>
-              <input id="fit-scale" type="range" min="0.001" max="0.02" step="0.0005" value="0.003" />
+              <span>Carriage Scale <strong id="fit-car-scale-val">3.80×</strong></span>
+              <input id="fit-car-scale" type="range" min="3.5" max="4.0" step="0.05" value="3.8" />
             </label>
             <label class="slider-label">
-              <span>Cinderella Y Offset <strong id="fit-y-val">0.00</strong></span>
-              <input id="fit-y" type="range" min="-2" max="5" step="0.02" value="0" />
+              <span>Skirt_Dress Tuck Morph <strong id="fit-tuck-val">0.00</strong></span>
+              <input id="fit-tuck" type="range" min="0" max="1" step="0.02" value="0" />
+            </label>
+            <label class="inline-check">
+              <input id="chk-fit-hide-skirt" type="checkbox" /> Hide Skirt_Dress
             </label>
             <label class="slider-label">
-              <span>Cinderella X Offset <strong id="fit-x-val">0.00</strong></span>
-              <input id="fit-x" type="range" min="-3" max="3" step="0.02" value="0" />
+              <span>Cinderella Y Offset (m) <strong id="fit-y-val">0.85</strong></span>
+              <input id="fit-y" type="range" min="0" max="2.5" step="0.02" value="0.85" />
             </label>
             <label class="slider-label">
-              <span>Cinderella Z Offset <strong id="fit-z-val">0.00</strong></span>
-              <input id="fit-z" type="range" min="-3" max="3" step="0.02" value="0" />
+              <span>Cinderella X Offset (m) <strong id="fit-x-val">0.00</strong></span>
+              <input id="fit-x" type="range" min="-2" max="2" step="0.02" value="0" />
+            </label>
+            <label class="slider-label">
+              <span>Cinderella Z Offset (m) <strong id="fit-z-val">0.00</strong></span>
+              <input id="fit-z" type="range" min="-2" max="2" step="0.02" value="0" />
             </label>
             <label class="inline-check">
               <input id="chk-fit-open-door" type="checkbox" checked /> Open carriage door
@@ -119,6 +126,12 @@
             <label class="inline-check">
               <input id="chk-fit-xray" type="checkbox" /> Semi-transparent carriage
             </label>
+            <div class="btn-row" style="margin-top: 4px">
+              <button id="btn-fit-front" type="button">Front</button>
+              <button id="btn-fit-side" type="button">Side</button>
+              <button id="btn-fit-back" type="button">Back</button>
+              <button id="btn-fit-34" type="button">3/4</button>
+            </div>
           </div>
         </section>
       </aside>

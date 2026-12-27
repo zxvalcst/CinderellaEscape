@@ -2,6 +2,13 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { ASSET_MANIFEST, ASSET_MAP } from '../core/assetManifest.js';
 import { loadModel } from '../core/loaders.js';
+import { MODEL_SCALES } from '../core/scales.js';
+import { loadUnifiedCarriage } from '../actors/carriage.js';
+import {
+  addSkirtTuckMorph,
+  setSkirtTuck,
+  setSkirtVisible,
+} from '../actors/cinderellaDress.js';
 import {
   computePosedBox,
   inspectLoadedModel,
@@ -46,8 +53,11 @@ const btnDownloadMd = el('btn-download-md');
 const chkFitMode = el('chk-fit-mode');
 const fitCarriageSelect = el('fit-carriage-select');
 const fitAnimSelect = el('fit-anim-select');
-const fitScale = el('fit-scale');
-const fitScaleVal = el('fit-scale-val');
+const fitCarScale = el('fit-car-scale');
+const fitCarScaleVal = el('fit-car-scale-val');
+const fitTuck = el('fit-tuck');
+const fitTuckVal = el('fit-tuck-val');
+const chkFitHideSkirt = el('chk-fit-hide-skirt');
 const fitY = el('fit-y');
 const fitYVal = el('fit-y-val');
 const fitX = el('fit-x');
@@ -56,6 +66,10 @@ const fitZ = el('fit-z');
 const fitZVal = el('fit-z-val');
 const chkFitOpenDoor = el('chk-fit-open-door');
 const chkFitXray = el('chk-fit-xray');
+const btnFitFront = el('btn-fit-front');
+const btnFitSide = el('btn-fit-side');
+const btnFitBack = el('btn-fit-back');
+const btnFit34 = el('btn-fit-34');
 
 // ---------- Scene / Renderer / Camera ----------
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
@@ -340,13 +354,14 @@ function renderInspector(audit) {
             : '';
           const origInfo =
             c.originalName !== c.name ? ` · orig: ${c.originalName}` : '';
+          const retargetBadge = c.retargeted ? ' · retargeted' : '';
           return `
             <div class="clip-audit-card ${hasUnmatched ? 'has-warn' : ''}">
               <div class="clip-head">
-                <span>${c.name}${c.embedded ? ' (emb)' : ''}</span>
+                <span>${c.name}${c.embedded ? ' (emb)' : ''}${c.retargeted ? ' ⇄' : ''}</span>
                 <span class="${hasUnmatched ? 'warn' : 'ok'}">${c.boundTracks}/${c.totalTracks}</span>
               </div>
-              <div class="clip-sub">${c.duration.toFixed(2)}s${origInfo}${rm}</div>
+              <div class="clip-sub">${c.duration.toFixed(2)}s${retargetBadge}${origInfo}${rm}</div>
               ${
                 hasUnmatched
                   ? `<details><summary>${c.unmatchedCount} unmatched tracks</summary><div class="bone-list">${c.unmatchedTracks.join('<br>')}</div></details>`
@@ -488,19 +503,65 @@ async function selectModel(id) {
   }
 }
 
-// ---------- Fit Check Mode ----------
+// ---------- Fit Check Mode (1 unit = 1 m) ----------
+function updateFitBanner() {
+  if (!fitCarriageData || !fitCindData) return;
+  const cs = Number(fitCarScale.value);
+  const carBox = computePosedBox(fitCarriageData.root);
+  const cinBox = computePosedBox(fitCindData.root);
+  const carSz = carBox.getSize(new THREE.Vector3());
+  const cinSz = cinBox.getSize(new THREE.Vector3());
+  const tuck = Number(fitTuck.value);
+  const skirtState = chkFitHideSkirt.checked ? 'HIDDEN' : `tuck=${tuck.toFixed(2)}`;
+  showBanner(
+    `Fit check (1u=1m): carriage@${cs.toFixed(2)}×=${carSz.x.toFixed(2)}×${carSz.y.toFixed(2)}×${carSz.z.toFixed(2)} m | Cinderella(1.65m)=${cinSz.x.toFixed(2)}×${cinSz.y.toFixed(2)}×${cinSz.z.toFixed(2)} m | Skirt: ${skirtState}`,
+    true
+  );
+}
+
 function updateFitTransform() {
-  if (!fitCindData) return;
-  const s = Number(fitScale.value);
+  if (!fitCindData || !fitCarriageData) return;
+  const cs = Number(fitCarScale.value);
   const x = Number(fitX.value);
   const y = Number(fitY.value);
   const z = Number(fitZ.value);
-  fitScaleVal.textContent = s.toFixed(3);
+  const tuck = Number(fitTuck.value);
+  fitCarScaleVal.textContent = `${cs.toFixed(2)}×`;
+  fitTuckVal.textContent = tuck.toFixed(2);
   fitXVal.textContent = x.toFixed(2);
   fitYVal.textContent = y.toFixed(2);
   fitZVal.textContent = z.toFixed(2);
-  fitCindData.root.scale.setScalar(s);
+  fitCarriageData.root.scale.setScalar(cs);
+  fitCindData.root.scale.setScalar(MODEL_SCALES.cinderella);
   fitCindData.root.position.set(x, y, z);
+  setSkirtTuck(fitCindData.root, tuck);
+  setSkirtVisible(fitCindData.root, !chkFitHideSkirt.checked);
+  fitCarriageData.root.updateMatrixWorld(true);
+  fitCindData.root.updateMatrixWorld(true);
+  updateFitBanner();
+}
+
+function setFitCameraView(view = '34') {
+  if (!fitCarriageData) return;
+  const box = computePosedBox(fitCarriageData.root);
+  const center = box.getCenter(new THREE.Vector3());
+  const size = box.getSize(new THREE.Vector3());
+  const dist = Math.max(size.x, size.y, size.z) * 1.45;
+  controls.target.set(center.x, center.y * 0.95, center.z);
+  camera.near = 0.05;
+  camera.far = 700;
+  camera.updateProjectionMatrix();
+  if (view === 'front') {
+    camera.position.set(center.x, center.y, center.z + dist);
+  } else if (view === 'back') {
+    camera.position.set(center.x, center.y, center.z - dist);
+  } else if (view === 'side') {
+    // +X side faces the right-side carriage door
+    camera.position.set(center.x + dist, center.y, center.z);
+  } else {
+    camera.position.set(center.x + dist * 0.72, center.y + dist * 0.3, center.z + dist * 0.72);
+  }
+  controls.update();
 }
 
 function applyFitCarriageXray() {
@@ -544,6 +605,8 @@ function applyFitCindPose() {
     fitCindData.root.traverse((o) => {
       if (o.isSkinnedMesh && o.skeleton) o.skeleton.pose();
     });
+    fitCindData.root.updateMatrixWorld(true);
+    updateFitBanner();
     return;
   }
   const clip = fitCindData.animations.find((c) => c.name === animName);
@@ -552,7 +615,9 @@ function applyFitCindPose() {
     const act = fitCindMixer.clipAction(clip);
     act.play();
     fitCindMixer.setTime(clip.duration * 0.5);
+    fitCindData.root.updateMatrixWorld(true);
   }
+  updateFitBanner();
 }
 
 async function enableFitCheck() {
@@ -566,13 +631,25 @@ async function enableFitCheck() {
   modelGroup.visible = false;
   fitGroup.visible = true;
   clearGroup(fitGroup);
-  setLoading(true, 'Loading Carriage + Cinderella for Fit Check…');
+  setLoading(true, 'Loading normalized Carriage + Cinderella (1u = 1m)…');
 
   try {
-    const carriageEntry = ASSET_MAP.get(fitCarriageSelect.value);
+    const carriageId = fitCarriageSelect.value;
     const cindEntry = ASSET_MAP.get('cinderella');
-    fitCarriageData = await loadModel(carriageEntry);
+    if (carriageId === 'carriage_door') {
+      const unified = await loadUnifiedCarriage({ scale: Number(fitCarScale.value) });
+      fitCarriageData = { root: unified.root, animations: unified.clips };
+    } else {
+      const carriageEntry = ASSET_MAP.get(carriageId);
+      fitCarriageData = await loadModel(carriageEntry);
+      fitCarriageData.root.scale.setScalar(Number(fitCarScale.value));
+    }
     fitCindData = await loadModel(cindEntry);
+    fitCindData.root.scale.setScalar(MODEL_SCALES.cinderella);
+
+    // Attach runtime tuck morph target to Skirt_Dress
+    const { info: tuckInfo } = addSkirtTuckMorph(fitCindData.root);
+    console.log('Skirt_Dress tuck morph initialized:', tuckInfo);
 
     fitCarriageMatBackup = [];
     const seen = new Set();
@@ -594,14 +671,10 @@ async function enableFitCheck() {
     fitGroup.add(fitCarriageData.root);
     fitGroup.add(fitCindData.root);
 
-    // Estimate a sensible initial scale so Cinderella matches carriage height * 0.55
+    // Place Cinderella's feet/seat roughly inside the carriage cabin floor (~0.25 * carriage height)
     const carBox = computePosedBox(fitCarriageData.root);
-    const cinBox = computePosedBox(fitCindData.root);
     const carH = carBox.getSize(new THREE.Vector3()).y;
-    const cinH = cinBox.getSize(new THREE.Vector3()).y;
-    const estScale = cinH > 0 ? Math.min(2, Math.max(0.001, (carH * 0.55) / cinH)) : 1;
-    fitScale.value = String(estScale.toFixed(4));
-    fitY.value = String(Math.max(0, carBox.min.y + carH * 0.2).toFixed(2));
+    fitY.value = String((carBox.min.y + carH * 0.27).toFixed(2));
     fitX.value = '0';
     fitZ.value = '0';
 
@@ -609,14 +682,7 @@ async function enableFitCheck() {
     applyFitCarriageXray();
     applyFitCindPose();
     updateFitTransform();
-    frameObject(fitCarriageData.root);
-
-    const carSz = carBox.getSize(new THREE.Vector3());
-    const cinSz = cinBox.getSize(new THREE.Vector3()).multiplyScalar(estScale);
-    showBanner(
-      `Fit check: carriage=${carSz.x.toFixed(2)}×${carSz.y.toFixed(2)}×${carSz.z.toFixed(2)}, Cinderella@${estScale.toFixed(3)}x=${cinSz.x.toFixed(2)}×${cinSz.y.toFixed(2)}×${cinSz.z.toFixed(2)}`,
-      true
-    );
+    setFitCameraView('34');
   } catch (err) {
     showBanner(`Fit check failed: ${err?.message ?? err}`);
   } finally {
@@ -849,12 +915,18 @@ window.addEventListener('keydown', (e) => {
 chkFitMode.addEventListener('change', enableFitCheck);
 fitCarriageSelect.addEventListener('change', () => chkFitMode.checked && enableFitCheck());
 fitAnimSelect.addEventListener('change', applyFitCindPose);
-fitScale.addEventListener('input', updateFitTransform);
+fitCarScale.addEventListener('input', updateFitTransform);
+fitTuck.addEventListener('input', updateFitTransform);
+chkFitHideSkirt.addEventListener('change', updateFitTransform);
 fitX.addEventListener('input', updateFitTransform);
 fitY.addEventListener('input', updateFitTransform);
 fitZ.addEventListener('input', updateFitTransform);
 chkFitOpenDoor.addEventListener('change', applyFitCarriageDoor);
 chkFitXray.addEventListener('change', applyFitCarriageXray);
+btnFitFront.addEventListener('click', () => setFitCameraView('front'));
+btnFitSide.addEventListener('click', () => setFitCameraView('side'));
+btnFitBack.addEventListener('click', () => setFitCameraView('back'));
+btnFit34.addEventListener('click', () => setFitCameraView('34'));
 
 // Audit events
 btnRunAudit.addEventListener('click', () => runFullAudit({ showInPanel: true }));
@@ -920,6 +992,28 @@ window.__viewer = {
   getCurrentAudit: () => currentAudit,
   setNearClose: (close) => {
     if (lastNearIsClose !== close) btnNear.click();
+  },
+  setFitView: setFitCameraView,
+  setFitState: ({ carriageScale, tuck, hideSkirt, openDoor, xray, y, x, z, anim } = {}) => {
+    if (carriageScale !== undefined) fitCarScale.value = String(carriageScale);
+    if (tuck !== undefined) fitTuck.value = String(tuck);
+    if (hideSkirt !== undefined) chkFitHideSkirt.checked = Boolean(hideSkirt);
+    if (openDoor !== undefined) {
+      chkFitOpenDoor.checked = Boolean(openDoor);
+      applyFitCarriageDoor();
+    }
+    if (xray !== undefined) {
+      chkFitXray.checked = Boolean(xray);
+      applyFitCarriageXray();
+    }
+    if (y !== undefined) fitY.value = String(y);
+    if (x !== undefined) fitX.value = String(x);
+    if (z !== undefined) fitZ.value = String(z);
+    if (anim !== undefined) {
+      fitAnimSelect.value = anim;
+      applyFitCindPose();
+    }
+    updateFitTransform();
   },
 };
 
