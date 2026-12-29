@@ -292,7 +292,7 @@ export function setupCourtyardLighting(scene, courtyardRoot) {
    */
   function updateAtTime(
     timeSec,
-    { doorOpen = 0, clockPulse = 0, slipperActive = false, slipperPos = null, slipperIntensity = 6.5, princeArchKey = 0 } = {}
+    { doorOpen = 0, clockPulse = 0, slipperActive = false, slipperPos = null, slipperIntensity = 6.5, princeArchKey = 0, carriagePos = null } = {}
   ) {
     if (!nightGroup.visible) return;
     for (const pt of torchLights) {
@@ -301,6 +301,10 @@ export function setupCourtyardLighting(scene, courtyardRoot) {
         0.07 * Math.sin(timeSec * 5.2 + pt.userData.phase) +
         0.04 * Math.sin(timeSec * 11.7 + pt.userData.phase * 2.1);
       pt.intensity = pt.userData.baseIntensity * f;
+    }
+    if (carriagePos) {
+      carriageWarmFill.position.set(carriagePos.x + 1.2, carriagePos.y + 3.8, carriagePos.z + 2.5);
+      carriageSideFill.position.set(carriagePos.x + 4.8, carriagePos.y + 3.4, carriagePos.z + 2.7);
     }
     doorwayGlow.intensity = 6 + doorOpen * 62 + clockPulse * 24;
     archPrinceKey.intensity = princeArchKey;

@@ -50,3 +50,13 @@ new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 1, 700)
 - Check real model scale, clip names and skeletons before writing animation code. Do not guess.
 - Include a debug mode: free OrbitControls, time scrubber, jump to panel.
 - End each session by updating docs/progress.md and suggesting a commit message.
+
+## Panel work rules
+- Work only on the panels named in the prompt. Do not change other panels unless the prompt says so.
+- Everything is a pure function of timeline time, so seeking forwards and backwards works.
+- Take panel start/end from src/timeline/panels.js. Replace hardcoded times in the panels you touch.
+- When a panel is done, set implemented: true and update ACTIVE_DURATION.
+- Where camera moves continue from the previous panel, start at its exact final position, target and FOV. Cut only where the prompt says CUT.
+- Keep feet grounded, match run speed to stride (no sliding), and keep camera and actors out of geometry.
+- "Build passes" is not done. Open the app, use window.__courtyard.seek(t), take screenshots at the times in the prompt, look at them, fix what is wrong, then show them to me. If you cannot take screenshots, say so.
+- Propose a short plan first and wait for my OK.

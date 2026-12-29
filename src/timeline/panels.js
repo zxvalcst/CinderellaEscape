@@ -7,8 +7,8 @@
  * architecture and seek bar match the complete 1:40 sequence.
  */
 
-export const TOTAL_DURATION = 109.0; // ~1:49.0 (Panel 4 = 6.0s; P3 cuts mid-air at 29.2s)
-export const ACTIVE_DURATION = 54.0; // Panels 1–6 all implemented!
+export const TOTAL_DURATION = 108.5; // ~1:48.5 (Panels 1–8 active; P8 = 10.0s)
+export const ACTIVE_DURATION = 71.5; // Panels 1–8 implemented!
 
 export const PANELS = [
   {
@@ -60,7 +60,7 @@ export const PANELS = [
     id: 6,
     title: 'Missed slipper & Prince descends',
     start: 46.0,
-    end: 54.0, // 2.8s front trimmed edge_slip + walking_turn_180 + run, then 5.2s Prince 180° OTS
+    end: 51.5, // 1.5s front trimmed edge_slip + 0.733s walking_turn_180 + 3.267s carriage-crown run
     implemented: true,
     cutAtEnd: false,
     rubric: ['yaw', 'cinematography'],
@@ -68,26 +68,26 @@ export const PANELS = [
   {
     id: 7,
     title: 'Boarding the carriage (collision)',
-    start: 54.0,
-    end: 64.0,
-    implemented: false,
+    start: 51.5,
+    end: 61.5,
+    implemented: true,
     cutAtEnd: false,
     rubric: ['collision', 'transparency (water)'],
   },
   {
     id: 8,
     title: 'The carriage leaves',
-    start: 64.0,
-    end: 72.0,
-    implemented: false,
+    start: 61.5,
+    end: 71.5, // 10.0s: pull-away from window -> wide fountain circle -> gate exit
+    implemented: true,
     cutAtEnd: false,
     rubric: ['yaw', 'zoom out', 'shadow'],
   },
   {
     id: 9,
     title: 'Orbit around the slipper',
-    start: 72.0,
-    end: 84.0,
+    start: 71.5,
+    end: 83.5,
     implemented: false,
     cutAtEnd: false,
     rubric: ['orbit', 'specular', 'transparency'],
@@ -95,8 +95,8 @@ export const PANELS = [
   {
     id: 10,
     title: 'The prince holds the slipper',
-    start: 84.0,
-    end: 92.0,
+    start: 83.5,
+    end: 91.5,
     implemented: false,
     cutAtEnd: false,
     rubric: ['zoom in', 'cinematography', 'diffuse'],
@@ -104,8 +104,8 @@ export const PANELS = [
   {
     id: 11,
     title: 'Mounted soldiers give chase',
-    start: 92.0,
-    end: 102.0,
+    start: 91.5,
+    end: 101.5,
     implemented: false,
     cutAtEnd: false,
     rubric: ['yaw', 'roll', 'shadow'],
@@ -113,8 +113,8 @@ export const PANELS = [
   {
     id: 12,
     title: 'Ending',
-    start: 102.0,
-    end: 109.0,
+    start: 101.5,
+    end: 108.5,
     implemented: false,
     cutAtEnd: false,
     rubric: ['pitch', 'zoom out', 'ambient', 'environment'],
