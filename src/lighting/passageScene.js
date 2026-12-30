@@ -29,7 +29,7 @@ export const PASSAGE_BOUNDS = {
   longHall: { minX: -2.80, maxX: 28.11, minZ: -3.22, maxZ: 1.48 },
   tableBox: { minX: 15.25, maxX: 17.11, minZ: 0.69, maxZ: 1.43 },
   pipeBox: { minX: 9.58, maxX: 9.90, minZ: -3.09, maxZ: -2.65 },
-  minCamY: 0.55,
+  minCamY: 0.28,
   maxCamY: 5.60, // stays safely under arch beam at Y = 6.41
 };
 
@@ -41,12 +41,12 @@ function convertPassageMaterial(oldMat, meshName) {
   if (isWindow) {
     return new THREE.MeshStandardMaterial({
       name: oldMat?.name || meshName,
-      color: oldMat?.color ? oldMat.color.clone() : new THREE.Color(0x283858),
-      emissive: new THREE.Color(0x1f3052),
-      emissiveIntensity: 0.45,
+      color: oldMat?.color ? oldMat.color.clone() : new THREE.Color(0x304a78),
+      emissive: new THREE.Color(0x28406e),
+      emissiveIntensity: 0.65,
       map: oldMat?.map ?? null,
-      roughness: 0.2,
-      metalness: 0.1,
+      roughness: 0.25,
+      metalness: 0.08,
       side: THREE.DoubleSide,
     });
   }
@@ -60,8 +60,8 @@ function convertPassageMaterial(oldMat, meshName) {
     alphaTest: oldMat?.alphaTest ?? 0,
     side: oldMat?.side ?? THREE.FrontSide,
     // Subtle polished marble floor vs matte velvet carpet vs warm gilded plaster walls
-    roughness: isCarpet ? 0.92 : isFloor ? 0.30 : 0.72,
-    metalness: isFloor ? 0.10 : isCarpet ? 0.0 : 0.08,
+    roughness: isCarpet ? 0.94 : isFloor ? 0.34 : 0.78,
+    metalness: isFloor ? 0.08 : isCarpet ? 0.0 : 0.06,
   });
 
   if (mat.transparent && mat.opacity < 0.95) {
@@ -109,47 +109,47 @@ export function setupCastlePassage(scene, passageRoot) {
 
   group.add(passageRoot);
 
-  // --- Warm royal candlelit interior lighting (isolated inside passage group) ---
+  // --- Warm golden-yellow candlelit interior lighting (isolated inside passage group; +20% brighter) ---
   const lightGroup = new THREE.Group();
   lightGroup.name = 'PassageLights';
 
-  const ambient = new THREE.AmbientLight(0x52371d, 0.72);
+  const ambient = new THREE.AmbientLight(0x3a2408, 0.26);
   lightGroup.add(ambient);
 
-  const hemi = new THREE.HemisphereLight(0xffcb84, 0x382012, 0.92);
+  const hemi = new THREE.HemisphereLight(0xffb838, 0x201204, 0.29);
   lightGroup.add(hemi);
 
-  // Warm shadow-casting directional key running slightly diagonally down the corridor
-  const key = new THREE.DirectionalLight(0xffd7a3, 1.45);
-  key.position.set(16, 7.2, -2.2);
+  // Soft warm golden directional key (+20%)
+  const key = new THREE.DirectionalLight(0xffb942, 0.34);
+  key.position.set(12, 8.8, -1.2);
   key.target.position.set(10, 0, -0.85);
   key.castShadow = true;
   key.shadow.mapSize.set(1024, 1024);
   key.shadow.camera.near = 1;
-  key.shadow.camera.far = 36;
-  key.shadow.camera.left = -18;
-  key.shadow.camera.right = 18;
-  key.shadow.camera.top = 10;
-  key.shadow.camera.bottom = -10;
-  key.shadow.bias = -0.0005;
+  key.shadow.camera.far = 40;
+  key.shadow.camera.left = -24;
+  key.shadow.camera.right = 24;
+  key.shadow.camera.top = 12;
+  key.shadow.camera.bottom = -12;
+  key.shadow.bias = -0.0006;
   key.shadow.normalBias = 0.03;
   lightGroup.add(key);
   lightGroup.add(key.target);
 
-  // Flickering warm candle/chandelier PointLights along West Leg and Long Hallway
+  // Flickering rich amber-yellow chandelier PointLights (+20%)
   const candleSpecs = [
-    { pos: [0.8, 3.8, 4.4], intensity: 28, distance: 16 },
-    { pos: [0.8, 4.0, 0.2], intensity: 32, distance: 18 },
-    { pos: [5.5, 4.2, -0.85], intensity: 34, distance: 18 },
-    { pos: [10.5, 4.2, -0.85], intensity: 36, distance: 18 },
-    { pos: [15.5, 4.2, -0.85], intensity: 36, distance: 18 },
-    { pos: [20.5, 4.2, -0.85], intensity: 34, distance: 18 },
-    { pos: [25.2, 4.0, -0.85], intensity: 26, distance: 16 },
+    { pos: [0.8, 3.8, 4.4], intensity: 7.2, distance: 13 },
+    { pos: [0.8, 4.0, 0.2], intensity: 6.0, distance: 13 }, // dimmer back corner so far west end recedes moodily
+    { pos: [5.5, 4.2, -0.85], intensity: 9.6, distance: 14 },
+    { pos: [10.5, 4.2, -0.85], intensity: 10.8, distance: 14 },
+    { pos: [15.5, 4.2, -0.85], intensity: 10.8, distance: 14 },
+    { pos: [20.5, 4.2, -0.85], intensity: 9.6, distance: 14 },
+    { pos: [25.2, 4.0, -0.85], intensity: 7.2, distance: 13 },
   ];
 
   const candleLights = [];
   candleSpecs.forEach((spec, idx) => {
-    const pt = new THREE.PointLight(0xffba63, spec.intensity, spec.distance, 1.35);
+    const pt = new THREE.PointLight(0xffa726, spec.intensity, spec.distance, 1.85);
     pt.position.set(spec.pos[0], spec.pos[1], spec.pos[2]);
     pt.userData.baseIntensity = spec.intensity;
     pt.userData.phase = idx * 1.43;
@@ -157,16 +157,16 @@ export function setupCastlePassage(scene, passageRoot) {
     candleLights.push(pt);
   });
 
-  // Soft follow fill just above/ahead of Prince so his face & white uniform glow cleanly
-  const princeFollowLight = new THREE.PointLight(0xffe0b0, 14, 10, 1.4);
-  princeFollowLight.position.set(1, 2.5, 4);
+  // Subtle warm golden rim/fill near Prince (+20%)
+  const princeFollowLight = new THREE.PointLight(0xffbc4a, 2.5, 7.0, 1.9);
+  princeFollowLight.position.set(1, 2.5, 3);
   lightGroup.add(princeFollowLight);
 
   group.add(lightGroup);
   scene.add(group);
 
-  const passageBg = new THREE.Color(0x1c120a);
-  const passageFog = new THREE.FogExp2(0x21150c, 0.022);
+  const passageBg = new THREE.Color(0x100902);
+  const passageFog = new THREE.FogExp2(0x140c03, 0.036);
 
   function updateAtTime(timeSec, princeLocalPos = null) {
     for (const pt of candleLights) {
@@ -177,7 +177,7 @@ export function setupCastlePassage(scene, passageRoot) {
       pt.intensity = pt.userData.baseIntensity * f;
     }
     if (princeLocalPos) {
-      princeFollowLight.position.set(princeLocalPos.x + 1.1, princeLocalPos.y + 2.3, princeLocalPos.z);
+      princeFollowLight.position.set(princeLocalPos.x + 0.9, princeLocalPos.y + 2.45, princeLocalPos.z + 0.35);
     }
   }
 

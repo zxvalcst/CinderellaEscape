@@ -288,7 +288,11 @@ async function init() {
       MODEL_SCALES.glass_slipper * 1.903 // 0.28 m
     );
 
-    // Pure-time director for Panels 1–6
+    // Keep cabinClip.js ready before building director so Panel 7 can drive it from timeline time
+    const testMixer = new THREE.AnimationMixer(cind);
+    cabinClip = createCabinClip(carriageRoot, cind);
+
+    // Pure-time director for Panels 1–7
     director = createTimelineDirector({
       cinderella: cind,
       cinderellaClips: cindData.animations,
@@ -301,6 +305,9 @@ async function init() {
       soldier,
       soldierClips: soldierData.animations,
       carriageRoot,
+      carriageClips: carriage.clips,
+      cabinClip,
+      setSkirtTuck: (v) => setSkirtTuck(cind, v),
       doors,
       slipperFall,
       colliders,
@@ -308,7 +315,7 @@ async function init() {
       passage,
     });
 
-    // Camera choreography controller for Panels 1–6
+    // Camera choreography controller for Panels 1–7
     shotCam = createShotCameraController(camera, colliders);
 
     const nightLightsObj = scene.getObjectByName('NightLights');
@@ -337,9 +344,7 @@ async function init() {
       shotCam.update(ctx, actorState);
     });
 
-    // Keep cabinClip.js test working via K (seat/unseat) and B (outline)
-    const testMixer = new THREE.AnimationMixer(cind);
-    cabinClip = createCabinClip(carriageRoot, cind);
+    // Keep cabinClip.js manual test working via K (seat/unseat) and B (outline)
     let seated = false;
     toggleSeated = () => {
       seated = !seated;
@@ -355,12 +360,12 @@ async function init() {
         carriageRoot.updateMatrixWorld(true);
         cind.position.copy(carriageRoot.localToWorld(new THREE.Vector3(0, 0.274, -0.071)));
         cind.rotation.y = carriageRoot.rotation.y;
+        setSkirtTuck(cind, 1);
+        cabinClip.setEnabled(true);
         setCameraPreset([8.5, 4.0, -14.5], [carX - 1.5, 1.8, carZ]);
       } else {
         timeline.evaluate(timeline.time);
       }
-      setSkirtTuck(cind, seated ? 1 : 0);
-      cabinClip.setEnabled(seated);
     };
 
     // Evaluate initial frame at t = 0:00
