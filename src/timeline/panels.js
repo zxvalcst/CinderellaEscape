@@ -7,8 +7,8 @@
  * architecture and seek bar match the complete 1:40 sequence.
  */
 
-export const TOTAL_DURATION = 108.5; // ~1:48.5 (Panels 1–10 active)
-export const ACTIVE_DURATION = 91.5; // Panels 1–10 implemented!
+export const TOTAL_DURATION = 102.2; // ~1:42.2 (Panels 1–10 active)
+export const ACTIVE_DURATION = 85.2; // Panels 1–10 implemented!
 
 export const PANELS = [
   {
@@ -87,16 +87,16 @@ export const PANELS = [
     id: 9,
     title: 'Orbit around the slipper',
     start: 71.5,
-    end: 83.5,
+    end: 77.2, // 4.0s 360° orbit (3s slipper, 1s Prince boots) + 1.7s unhurried pick-up cut on hand contact
     implemented: true,
-    cutAtEnd: true, // blind-spot cut from picking_up crouch to Prince standing with slipper
+    cutAtEnd: true, // cut right as hand touches slipper -> reveal Prince rising with slipper in P10
     rubric: ['orbit', 'specular', 'transparency'],
   },
   {
     id: 10,
     title: 'The prince holds the slipper',
-    start: 83.5,
-    end: 91.5,
+    start: 77.2,
+    end: 85.2,
     implemented: true,
     cutAtEnd: false,
     rubric: ['zoom in', 'cinematography', 'diffuse'],
@@ -104,8 +104,8 @@ export const PANELS = [
   {
     id: 11,
     title: 'Mounted soldiers give chase',
-    start: 91.5,
-    end: 101.5,
+    start: 85.2,
+    end: 95.2,
     implemented: false,
     cutAtEnd: false,
     rubric: ['yaw', 'roll', 'shadow'],
@@ -113,8 +113,8 @@ export const PANELS = [
   {
     id: 12,
     title: 'Ending',
-    start: 101.5,
-    end: 108.5,
+    start: 95.2,
+    end: 102.2,
     implemented: false,
     cutAtEnd: false,
     rubric: ['pitch', 'zoom out', 'ambient', 'environment'],
