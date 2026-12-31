@@ -318,18 +318,19 @@ export function createShotCameraController(camera, colliders) {
         roll = 0;
         near = 1;
       } else {
-        // revisi.mp4 44.5s: Same symmetrical wide shot from Landing_2 edge as Prince bursts into Arch!
+        // panels5-6.mp4 00:06.0–00:07.0: Symmetrical wide shot straight UP the grand staircase;
+        // Prince is ALREADY visible arriving at the archway on the exact cut frame!
         const u = easeInOutCubic(Math.min(1, (t - povStart) / Math.max(0.1, ctx.panel.end - povStart)));
         const px = actorState.princePos.x;
         const py = actorState.princePos.y;
         const pz = actorState.princePos.z;
         pos.set(0.0, 6.70, -48.60);
         target.set(
-          THREE.MathUtils.lerp(0.0, px, u),
-          THREE.MathUtils.lerp(9.65, py + 1.15, u),
-          Math.max(-71.2, THREE.MathUtils.lerp(-70.6, pz, u))
+          px,
+          THREE.MathUtils.lerp(py + 1.05, py + 1.15, u),
+          THREE.MathUtils.lerp(-70.2, Math.max(-71.2, pz), u)
         );
-        fov = THREE.MathUtils.lerp(48, 45, u);
+        fov = THREE.MathUtils.lerp(45, 42, u);
         roll = 0;
         near = 1;
       }

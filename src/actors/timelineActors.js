@@ -202,8 +202,8 @@ export function buildCinderellaPath() {
 
   const panel2Length = panel2Curve.getLength(); // ~39.9 m
 
-  const p2RunStart = 7.4;  // door cracks open at 7.0s
-  const p2RunEnd = 20.0;   // 12.6 s window -> ~3.17 m/s (matches stairs running pace!)
+  const p2RunStart = 7.0;  // starts running immediately when revealed at Panel 2 cut (zero idle)
+  const p2RunEnd = 20.0;   // 13.0 s window -> ~3.07 m/s (matches stairs running pace!)
 
   const p3Start = 20.0;
   const p3RunEndZ = -51.6; // on Stairs_Flight3 (-57.63 .. -49.75)
@@ -504,8 +504,8 @@ export function createTimelineDirector({
   const p5GlanceStart = p5HoldEnd;              // 39.8s: notices missing slipper & starts running_to_turn
   const p5GlanceTrim = 0.32;
   const p5GlanceDur = 2.0;                      // 39.8 -> 41.8s: running_to_turn
-  const p5GlanceEnd = p5GlanceStart + p5GlanceDur; // 41.8s -> 43.2s: jogs slightly back toward slipper
-  const p5PovStart = p5PullbackEnd;             // 43.2s: CUT to Prince already arriving at top of stairs
+  const p5GlanceEnd = p5GlanceStart + p5GlanceDur; // 41.8s
+  const p5PovStart = p5GlanceEnd;               // 41.8s: CUT directly to Prince already arriving (no empty wait!)
 
   const p6Start = p6Panel.start;                // 46.0s
   const p6End = p6Panel.end;                    // 51.5s
@@ -555,6 +555,7 @@ export function createTimelineDirector({
   // rim lamps reach r=7.57) staying at r >= 10.6 m, then exits dead-center through the open
   // iron gate (Gate_Left/Right inner edges at x=±4.39, z=9.46..14.1) onto Long_Road (+Z)!
   const p8Panel = getPanelById(8);
+  const p11Panel = getPanelById(11);
   const p8Start = p8Panel.start;                // 61.5s
   const p8End = p8Panel.end;                    // 71.5s
   const p8Dur = p8End - p8Start;                // 10.0s
@@ -749,7 +750,7 @@ export function createTimelineDirector({
       horseB.position.set(bx, colliders.sampleGroundY(bx, bz, 12), bz);
       horseB.rotation.y = hYaw;
 
-      const gallopT = carriageDist * 0.42;
+      const gallopT = Math.max(0, t - p8Start); // exact 1.0x original Run_Gallop clip speed
       setMixerClipTime(horseAEntry, 'Run_Gallop', gallopT, { loop: true });
       setMixerClipTime(horseBEntry, 'Run_Gallop', gallopT + 0.35, { loop: true });
     } else {
@@ -764,11 +765,13 @@ export function createTimelineDirector({
       setMixerClipTime(horseAEntry, 'Idle', t, { loop: true });
       setMixerClipTime(horseBEntry, 'Idle', t + 1.15, { loop: true });
     }
-    setMixerClipTime(soldierEntry, 'Idle', t + 0.4, { loop: true });
+    if (t >= p11Panel.start) {
+      setMixerClipTime(soldierEntry, 'Idle', t + 0.4, { loop: true });
+    }
 
     // 2. Doors & clock strike pulse
     const clockPulse = t < 7 ? Math.pow(Math.max(0, Math.sin(t * Math.PI * 0.85)), 4) : 0;
-    const doorOpen = t < 7.0 ? 0 : smoothstep(7.0, 9.0, t);
+    const doorOpen = t < 6.2 ? 0 : smoothstep(6.2, 8.4, t);
     doors.setCastleDoorsOpen(doorOpen);
     doors.setIronGateOpen(1);
 
@@ -939,11 +942,11 @@ export function createTimelineDirector({
     let slipFactor = 0;
 
     if (t < path.p2RunStart) {
-      cinderella.visible = t >= 7.0;
+      cinderella.visible = false;
       cx = 0;
       cz = -110.0;
       yaw = 0;
-      setMixerClipTime(cindEntry, 'holding_idle', t, { loop: true });
+      setMixerClipTime(cindEntry, 'slow_run', 0.25, { loop: true });
       groundCinderella(cx, cz, 18);
     } else if (t <= path.p2RunEnd) {
       // Panel 2: calm, graceful curved run across forecourt to center of big Arch
@@ -962,8 +965,8 @@ export function createTimelineDirector({
       cz = safe.z;
 
       cinderella.rotation.y = yaw;
-      // Smooth crossfaded loop locked to distance traveled (zero foot sliding + zero hitch)
-      const animTime = (distCovered / strideInfo.strideLength) * Math.max(0.1, strideInfo.duration - 0.08);
+      // Start mid-stride (0.25s offset) so she is clearly running from frame 0, locked to distance traveled
+      const animTime = 0.25 + (distCovered / strideInfo.strideLength) * Math.max(0.1, strideInfo.duration - 0.08);
       setMixerSmoothLoop(cindEntry, 'slow_run', animTime, 0.08);
       groundCinderella(cx, cz, gyEst + 4);
     } else if (t <= path.p3RunEnd) {
@@ -977,7 +980,7 @@ export function createTimelineDirector({
       const distCovered = path.panel2Length + u * path.p3RunLength;
       const gyEst = colliders.sampleGroundY(cx, cz, 16);
       cinderella.rotation.y = yaw;
-      const animTime = (distCovered / strideInfo.strideLength) * Math.max(0.1, strideInfo.duration - 0.08);
+      const animTime = 0.25 + (distCovered / strideInfo.strideLength) * Math.max(0.1, strideInfo.duration - 0.08);
       setMixerSmoothLoop(cindEntry, 'slow_run', animTime, 0.08);
       groundCinderella(cx, cz, gyEst + 4);
     } else if (t <= path.slipEnd) {
@@ -1181,48 +1184,60 @@ export function createTimelineDirector({
         prince.visible = false;
         state.princeVisible = false;
       } else if (t < p6Start) {
-        // Panel 5 Beat 5d (43.2–46.0s): arrives through arch to top of Stairs_Flight4
+        // Panel 5 Beat 5d (41.8–46.0s): Prince is ALREADY visible arriving inside the arch on the cut
+        // (matching panels5-6.mp4 00:06.0–00:07.0), decelerating cleanly to stop at the top lip (-68.6).
         prince.visible = true;
         state.princeVisible = true;
         const local = t - p5PovStart;
-        const dur = Math.max(0.1, p6Start - p5PovStart);
-        const u = Math.min(1, local / dur);
-        const pz = THREE.MathUtils.lerp(-76.8, -69.6, u);
-        const dist = pz - (-76.8);
+        const runBurstDur = 0.85;
+        const stopBlendDur = 0.25;
+        const startZ = -71.2; // right inside the visible archway mouth (zero off-screen wait!)
+        const brakeZ = -69.15;
+        const endZ = -68.6;
+        let pz;
+        if (local < runBurstDur) {
+          const uRun = local / runBurstDur;
+          pz = THREE.MathUtils.lerp(startZ, brakeZ, 1 - Math.pow(1 - uRun, 1.4));
+          const dist = pz - startZ;
+          const pAnimT = 0.30 + (dist / princeStrideLength) * pRunPeriod;
+          setMixerSmoothLoop(princeEntry, 'standard_run', pAnimT, 0.10);
+        } else {
+          const stopLocal = local - runBurstDur;
+          const stopDur = 1.35;
+          const uStop = Math.min(1, stopLocal / stopDur);
+          pz = THREE.MathUtils.lerp(brakeZ, endZ, 1 - Math.pow(1 - uStop, 2));
+          const clipT = Math.min(1.55, stopLocal);
+          if (stopLocal < stopBlendDur) {
+            const prevDist = brakeZ - startZ;
+            const pAnimT = 0.30 + (prevDist / princeStrideLength) * pRunPeriod;
+            setMixerBlend(
+              princeEntry,
+              'standard_run',
+              pAnimT,
+              'walk_to_stop',
+              clipT,
+              stopLocal / stopBlendDur,
+              { loopA: true, loopB: false }
+            );
+          } else {
+            setMixerClipTime(princeEntry, 'walk_to_stop', clipT, { loop: false });
+          }
+        }
         const py = colliders.sampleGroundY(0, pz, 16);
-        const pAnimT = (dist / princeStrideLength) * pRunPeriod;
         prince.rotation.y = 0;
         prince.position.set(0, py, pz);
-        setMixerSmoothLoop(princeEntry, 'standard_run', pAnimT, 0.10);
         groundByToes(prince, princeToeL, princeToeR, py, princeRestToeOffset, { preventFloat: false });
         state.princePos.copy(prince.position);
         state.princeYaw = 0;
       } else if (t < p6PrinceFollowStart) {
-        // Panel 6 Beats 1 & 2 (46.0–51.0s): decelerates & stops at top lip (-68.6), watches her below
+        // Panel 6 Beats 1 & 2 (46.0–50.3s): stands at top lip (-68.6) watching her below
         prince.visible = true;
         state.princeVisible = true;
-        const local = t - p6Start;
-        const stopDur = 1.45;
-        const clipT = Math.min(1.55, local);
-        const uStop = Math.min(1, local / stopDur);
-        const pz = THREE.MathUtils.lerp(-69.6, -68.6, 1 - Math.pow(1 - uStop, 2));
+        const pz = -68.6;
         const py = colliders.sampleGroundY(0, pz, 16);
         prince.rotation.y = 0;
         prince.position.set(0, py, pz);
-        if (local < 0.18) {
-          const prevDist = 7.2 + (pz - (-69.6));
-          setMixerBlend(
-            princeEntry,
-            'standard_run',
-            (prevDist / princeStrideLength) * pRunPeriod,
-            'walk_to_stop',
-            clipT,
-            local / 0.18,
-            { loopA: true, loopB: false }
-          );
-        } else {
-          setMixerClipTime(princeEntry, 'walk_to_stop', clipT, { loop: false });
-        }
+        setMixerClipTime(princeEntry, 'walk_to_stop', 1.55, { loop: false });
         groundByToes(prince, princeToeL, princeToeR, py, princeRestToeOffset);
         state.princePos.copy(prince.position);
         state.princeYaw = 0;

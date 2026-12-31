@@ -130,6 +130,13 @@
     - **Beat 8c (`68.2–71.5s`):** Tight telephoto side-profile pan on the `-X` side (`pos.x = -4.55`, `camZ = max(15.6, car.z + lerp(4.6, -1.2, u))`, `fov = 36→40`, `near = 0.5`) so horses travel left→right across the frame against the iron gate bars, panning smoothly from the front (galloping white horses, Picture 2) to the rear of the golden carriage (Cinderella seated in the oval window + ornate rear golden wheel, Picture 3).
   - Rebuilt (`npm run build` passed in `2.86s`) and visually verified 7 screenshots (`t = 64.2, 66.0, 67.5, 68.4, 69.4, 70.4, 71.4`) with zero console errors.
 
+- **Session 14 (Pre-Panel 9/10 revisions across Panels 1–2, 5–6, 8 & mounted soldier; built & visually verified):**
+  - **Panel 1 / Panel 2 start (`src/actors/timelineActors.js`):** Removed the `7.0–7.4s` `holding_idle` stand by changing `p2RunStart` from `7.4` to `7.0` and adding a `0.25s` mid-stride `slow_run` phase offset (carried seamlessly into Panel 3), with palace doors starting to open at `6.2s` (`smoothstep(6.2, 8.4, t)`). Cinderella is now already mid-stride running from the exact first frame she appears on camera.
+  - **Panel 5→6 Prince arrival (`src/actors/timelineActors.js`, `src/camera/shots.js`):** Matched `docs/refs/panels5-6.mp4` (`00:05+`) by setting `p5PovStart = p5GlanceEnd` (`41.8s`, eliminating the `1.4s` empty-staircase wait), starting the Prince right inside the visible archway mouth (`z = -71.2` instead of `-76.8`) so he is already arriving on the cut frame, braking smoothly into `walk_to_stop` (`-69.15 → -68.6`), and tightening the symmetrical staircase FOV slightly (`45→42`).
+  - **Panel 8 horse gallop speed (`src/actors/timelineActors.js`):** Replaced distance-scaled `gallopT = carriageDist * 0.42` (~3–4× fast-forward) with exact real-time `gallopT = Math.max(0, t - p8Start)` so both white horses play `Run_Gallop` at their original `1.0×` clip speed.
+  - **Mounted soldier hidden until Panel 11 (`src/main.js`, `src/actors/timelineActors.js`):** Set `soldier.visible = false` on load, changed the evaluator visibility rule to `!inPassage && ctx.panel.id >= 11`, and gated `soldierEntry` animation updates behind `t >= p11Panel.start` so the mounted soldier no longer appears in the courtyard before Panel 11.
+  - Rebuilt (`npm run build` passed in `1.56s`) and visually verified 10 screenshots (`t = 2.0, 6.5, 7.0, 7.3, 41.9, 42.6, 44.5, 46.2, 64.5, 69.5`) with zero console errors.
+
 ## Next
 - Build Panels 9–12 (orbit around slipper, Prince holds slipper, mounted soldiers chase, ending) and run a full continuous playback check (`0 → 108.5s`).
 

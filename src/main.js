@@ -249,7 +249,7 @@ async function init() {
     groundObject(horseB, colliders.sampleGroundY(horseB.position.x, horseB.position.z));
     scene.add(horseB);
 
-    // Soldier + horse at 1× scale off to the left near the foot of the stairs (clear of fountain)
+    // Soldier + horse at 1× scale (hidden until Panel 11!)
     loadingText.textContent = 'Loading mounted soldier (1×)…';
     const soldierData = await loadModel(ASSET_MAP.get('soldier_horse'));
     const soldier = soldierData.root;
@@ -258,6 +258,7 @@ async function init() {
     soldier.position.set(-7.8, 0, -21.5);
     soldier.rotation.y = Math.PI * 0.35;
     groundObject(soldier, colliders.sampleGroundY(soldier.position.x, soldier.position.z));
+    soldier.visible = false;
     scene.add(soldier);
 
     // Cinderella normalized to 1.65 m
@@ -323,6 +324,7 @@ async function init() {
 
     timeline.addEvaluator((ctx) => {
       const inPassage = ctx.panel.id === 4;
+      soldier.visible = !inPassage && ctx.panel.id >= 11;
       if (inPassage !== lastInPassage) {
         lastInPassage = inPassage;
         passage?.setVisible(inPassage);
@@ -330,7 +332,6 @@ async function init() {
         if (carriageRoot) carriageRoot.visible = !inPassage;
         horseA.visible = !inPassage;
         horseB.visible = !inPassage;
-        soldier.visible = !inPassage;
         if (inPassage) {
           if (nightLightsObj) nightLightsObj.visible = false;
           if (studioLightsObj) studioLightsObj.visible = false;
