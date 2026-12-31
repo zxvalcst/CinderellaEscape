@@ -39,14 +39,74 @@ export class SlipperFall {
     scene.add(this.object);
     this.length = length;
 
-    // Cache the 8 corners of the normalized local bounding box so setTime()
-    // doesn't rescan all 357k triangles every frame while seeking/playing.
-    const localBox = new THREE.Box3().setFromObject(this.object, true);
-    this._localCorners = [];
-    for (const x of [localBox.min.x, localBox.max.x]) {
-      for (const y of [localBox.min.y, localBox.max.y]) {
-        for (const z of [localBox.min.z, localBox.max.z]) {
-          this._localCorners.push(new THREE.Vector3(x, y, z));
+    // Build exact extremal support vertices from the real mesh geometry in `this.object`
+    // local space (Fibonacci sphere directions) so `_minWorldY()` matches the true shoe
+    // silhouette to <0.5 mm at ANY rotation — eliminating the ~3.5 cm AABB floating gap
+    // when the slipper lies flat on its side.
+    this.object.updateMatrixWorld(true);
+    const invPivot = new THREE.Matrix4().copy(this.object.matrixWorld).invert();
+    const mLocal = new THREE.Matrix4();
+    const vTmp = new THREE.Vector3();
+    const sampledPts = [];
+    model.traverse((o) => {
+      if (!o.isMesh || !o.geometry?.attributes?.position) return;
+      const pos = o.geometry.attributes.position;
+      mLocal.copy(invPivot).multiply(o.matrixWorld);
+      const step = Math.max(1, Math.floor(pos.count / 12000));
+      for (let i = 0; i < pos.count; i += step) {
+        vTmp.fromBufferAttribute(pos, i).applyMatrix4(mLocal);
+        sampledPts.push(vTmp.x, vTmp.y, vTmp.z);
+      }
+    });
+
+    const numDirs = 220;
+    const golden = Math.PI * (3 - Math.sqrt(5));
+    const bestDots = new Float64Array(numDirs).fill(-Infinity);
+    const bestIdx = new Int32Array(numDirs).fill(-1);
+    const dirX = new Float64Array(numDirs);
+    const dirY = new Float64Array(numDirs);
+    const dirZ = new Float64Array(numDirs);
+    for (let d = 0; d < numDirs; d++) {
+      const y = 1 - (d / (numDirs - 1)) * 2;
+      const r = Math.sqrt(Math.max(0, 1 - y * y));
+      const th = golden * d;
+      dirX[d] = Math.cos(th) * r;
+      dirY[d] = y;
+      dirZ[d] = Math.sin(th) * r;
+    }
+    const nPts = sampledPts.length / 3;
+    for (let i = 0; i < nPts; i++) {
+      const px = sampledPts[i * 3];
+      const py = sampledPts[i * 3 + 1];
+      const pz = sampledPts[i * 3 + 2];
+      for (let d = 0; d < numDirs; d++) {
+        const dot = px * dirX[d] + py * dirY[d] + pz * dirZ[d];
+        if (dot > bestDots[d]) {
+          bestDots[d] = dot;
+          bestIdx[d] = i;
+        }
+      }
+    }
+    const seen = new Set();
+    this._supportVerts = [];
+    for (let d = 0; d < numDirs; d++) {
+      const idx = bestIdx[d];
+      if (idx < 0 || seen.has(idx)) continue;
+      seen.add(idx);
+      this._supportVerts.push(new THREE.Vector3(
+        sampledPts[idx * 3],
+        sampledPts[idx * 3 + 1],
+        sampledPts[idx * 3 + 2]
+      ));
+    }
+    // Fallback to AABB corners only if geometry had no position attribute
+    if (this._supportVerts.length === 0) {
+      const localBox = new THREE.Box3().setFromObject(this.object, true);
+      for (const x of [localBox.min.x, localBox.max.x]) {
+        for (const y of [localBox.min.y, localBox.max.y]) {
+          for (const z of [localBox.min.z, localBox.max.z]) {
+            this._supportVerts.push(new THREE.Vector3(x, y, z));
+          }
         }
       }
     }
@@ -60,7 +120,7 @@ export class SlipperFall {
 
   _minWorldY() {
     let minY = Infinity;
-    for (const c of this._localCorners) {
+    for (const c of this._supportVerts) {
       this._tmpCorner.copy(c).applyQuaternion(this.object.quaternion).add(this.object.position);
       if (this._tmpCorner.y < minY) minY = this._tmpCorner.y;
     }
@@ -86,6 +146,7 @@ export class SlipperFall {
   configure(from, to, {
     duration = 2.6,
     restEuler = new THREE.Euler(0, 0.6, 0),
+    restQuat = null,
     startQuat = new THREE.Quaternion(),
     spins = 2,
   } = {}) {
@@ -96,7 +157,7 @@ export class SlipperFall {
     this.duration = Math.max(1e-4, duration);
     this.spins = spins;
     this.q0 = startQuat.clone();
-    this.q1 = new THREE.Quaternion().setFromEuler(restEuler);
+    this.q1 = restQuat ? restQuat.clone() : new THREE.Quaternion().setFromEuler(restEuler);
 
     // tumble forward, around the axis across the direction of travel
     this.axis = new THREE.Vector3(to.z - from.z, 0, from.x - to.x);
@@ -153,14 +214,19 @@ export class SlipperFall {
     this._tmpQuat.copy(this.q0).slerp(this.q1, left);
     this.object.quaternion.copy(this._tmpSpin.multiply(this._tmpQuat));
 
-    // keep the lowest point of the shoe on or above the step under it
+    // keep the lowest actual mesh point on or above the step under it
     this.object.position.copy(p);
     const minY = this._minWorldY();
     const bottom = p.y - minY;
     const floor = this.groundY(p.x, p.z, p.y + this.length * 2);
-    p.y += bottom * (i === 0 ? u : 1); // contact points rest on the floor
-    if (Number.isFinite(floor) && p.y - bottom < floor) {
+    if (i === 3 && Number.isFinite(floor)) {
+      // Settled resting phase: lock actual lowest mesh surface flush onto the stone
       p.y = floor + bottom;
+    } else {
+      p.y += bottom * (i === 0 ? u : 1); // contact points rest on the floor
+      if (Number.isFinite(floor) && p.y - bottom < floor) {
+        p.y = floor + bottom;
+      }
     }
     this.object.position.copy(p);
   }
@@ -168,8 +234,9 @@ export class SlipperFall {
   /**
    * Rests the slipper statically on the ground/step at (x, z).
    */
-  placeOnGround(x, z, restEuler = new THREE.Euler(0, 0.6, 0), fromY = 40) {
-    this.object.quaternion.setFromEuler(restEuler);
+  placeOnGround(x, z, restEuler = new THREE.Euler(0, 0.6, 0), fromY = 40, restQuat = null) {
+    if (restQuat) this.object.quaternion.copy(restQuat);
+    else this.object.quaternion.setFromEuler(restEuler);
     this.object.position.set(x, fromY, z);
     const minY = this._minWorldY();
     const floor = this.groundY(x, z, fromY);

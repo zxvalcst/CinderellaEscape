@@ -318,18 +318,19 @@ export function createShotCameraController(camera, colliders) {
         roll = 0;
         near = 1;
       } else {
-        // revisi.mp4 44.5s: Same symmetrical wide shot from Landing_2 edge as Prince bursts into Arch!
+        // panels5-6.mp4 00:06.0–00:07.0: Symmetrical wide shot straight UP the grand staircase;
+        // Prince is ALREADY visible arriving at the archway on the exact cut frame!
         const u = easeInOutCubic(Math.min(1, (t - povStart) / Math.max(0.1, ctx.panel.end - povStart)));
         const px = actorState.princePos.x;
         const py = actorState.princePos.y;
         const pz = actorState.princePos.z;
         pos.set(0.0, 6.70, -48.60);
         target.set(
-          THREE.MathUtils.lerp(0.0, px, u),
-          THREE.MathUtils.lerp(9.65, py + 1.15, u),
-          Math.max(-71.2, THREE.MathUtils.lerp(-70.6, pz, u))
+          px,
+          THREE.MathUtils.lerp(py + 1.05, py + 1.15, u),
+          THREE.MathUtils.lerp(-70.2, Math.max(-71.2, pz), u)
         );
-        fov = THREE.MathUtils.lerp(48, 45, u);
+        fov = THREE.MathUtils.lerp(45, 42, u);
         roll = 0;
         near = 1;
       }
@@ -492,13 +493,115 @@ export function createShotCameraController(camera, colliders) {
         roll = 0;
         near = 0.5;
       }
+    } else if (panelId === 9) {
+      // Panel 9 (71.5–76.4s):
+      //   Beat 9a (71.5–75.5s, 4.0s): 360° orbit around the crystal slipper flat on its side on Landing_2:
+      //     - First 3/4 (71.5–74.5s): steep tight focus on the crystal slipper only (no Prince boots).
+      //     - Final 1/4 (74.5–75.5s): sweeps around front (+Z looking -Z) and lowers/opens slightly so
+      //       Prince's boots & lower legs enter the frame right behind the slipper!
+      //   Beat 9b (75.5–76.4s, 0.9s): Close side/rear-3/4 shot of Prince reaching down into `picking_up`,
+      //     cutting immediately to Panel 10 as his hand touches the glass slipper!
+      const p9Start = ctx.panel.start;
+      const orbitEnd = actorState.p9OrbitEnd ?? (p9Start + 4.0);
+      const sx = actorState.slipperPos.x;
+      const sy = actorState.slipperPos.y;
+      const sz = actorState.slipperPos.z;
+
+      if (t < orbitEnd) {
+        const u = Math.max(0, Math.min(1, (t - p9Start) / Math.max(0.1, orbitEnd - p9Start)));
+        // Full 360° ending at +PI/2 (+Z looking -Z directly past slipper toward Prince behind it!)
+        // First 3/4 (u = 0..0.75, 0..3.0s): strict steep focus on the crystal slipper only.
+        // Final 1/4 (u = 0.75..1.0, 3.0..4.0s): brisk ease-out reveal so Prince's boots enter
+        // the frame cleanly right after 3.0s (~74.7s) and fill behind the slipper by 75.5s!
+        const angle = Math.PI * 0.5 + u * Math.PI * 2;
+        const revRaw = Math.max(0, Math.min(1, (u - 0.72) / 0.28));
+        const revU = 1 - Math.pow(1 - revRaw, 1.6);
+        const r = THREE.MathUtils.lerp(0.72, 1.24, revU);
+        const h = THREE.MathUtils.lerp(1.92, 0.86, revU);
+        pos.set(
+          sx + Math.cos(angle) * r,
+          sy + h,
+          sz + Math.sin(angle) * r
+        );
+        target.set(
+          sx,
+          sy + THREE.MathUtils.lerp(0.03, 0.14, revU),
+          sz - THREE.MathUtils.lerp(0.0, 0.24, revU)
+        );
+        fov = THREE.MathUtils.lerp(34, 42, revU);
+        roll = 0;
+        near = 0.20;
+      } else {
+        const u = easeInOutCubic(Math.min(1, (t - orbitEnd) / Math.max(0.1, ctx.panel.end - orbitEnd)));
+        const px = actorState.princePos.x;
+        const py = actorState.princePos.y;
+        const pz = actorState.princePos.z;
+        // Side/rear-3/4 angle keeping Prince's full silhouette (head to boots) & slipper framed
+        // cleanly, cutting right on hand contact before any empty-handed grab follow-through!
+        pos.set(
+          px + THREE.MathUtils.lerp(1.62, 1.32, u),
+          py + THREE.MathUtils.lerp(1.42, 1.16, u),
+          pz - THREE.MathUtils.lerp(2.38, 1.88, u)
+        );
+        target.set(
+          THREE.MathUtils.lerp(sx, px + 0.04, u),
+          py + THREE.MathUtils.lerp(0.68, 0.44, u),
+          THREE.MathUtils.lerp(sz, sz - 0.12, u)
+        );
+        fov = THREE.MathUtils.lerp(46, 42, u);
+        roll = 0;
+        near = 0.30;
+      }
+    } else if (panelId === 10) {
+      // Panel 10 (77.2–85.2s): Front torso-up medium shot of Prince rising from a slight kneel
+      // into goalkeeper_idle holding the glass slipper! Smooth rise + zoom to slipper, then tilt up to face.
+      // holding the glass slipper between his hands! Slow zoom to slipper, then tilt up to his face.
+      const p10Start = ctx.panel.start;
+      const slipZoomEnd = actorState.p10SlipperZoomEnd ?? (p10Start + 3.7);
+      const hold = actorState.princeHoldSlipperPos;
+      const head = actorState.princeHeadPos;
+      const px = actorState.princePos.x;
+      const pz = actorState.princePos.z;
+
+      if (t < slipZoomEnd) {
+        const u = easeInOutCubic(Math.min(1, (t - p10Start) / Math.max(0.1, slipZoomEnd - p10Start)));
+        pos.set(
+          THREE.MathUtils.lerp(px + 0.14, px + 0.08, u),
+          THREE.MathUtils.lerp(head.y - 0.14, hold.y + 0.14, u),
+          pz + THREE.MathUtils.lerp(2.42, 1.65, u)
+        );
+        target.set(
+          THREE.MathUtils.lerp(px, hold.x, u),
+          THREE.MathUtils.lerp((hold.y + head.y) * 0.5, hold.y + 0.02, u),
+          THREE.MathUtils.lerp(pz + 0.18, hold.z, u)
+        );
+        fov = THREE.MathUtils.lerp(42, 26, u);
+        roll = 0;
+        near = 0.35;
+      } else {
+        const u = easeInOutCubic(Math.min(1, (t - slipZoomEnd) / Math.max(0.1, ctx.panel.end - slipZoomEnd)));
+        pos.set(
+          THREE.MathUtils.lerp(px + 0.08, px + 0.04, u),
+          THREE.MathUtils.lerp(hold.y + 0.14, head.y - 0.04, u),
+          pz + THREE.MathUtils.lerp(1.65, 1.92, u)
+        );
+        target.set(
+          THREE.MathUtils.lerp(hold.x, head.x, u),
+          THREE.MathUtils.lerp(hold.y + 0.02, head.y - 0.08, u),
+          THREE.MathUtils.lerp(hold.z, head.z, u)
+        );
+        fov = THREE.MathUtils.lerp(26, 28, u);
+        roll = 0;
+        near = 0.35;
+      }
     } else {
-      // Panels 9–12 not implemented yet: hold final frame of Panel 8
-      pos.set(-4.55, 1.88, 36.5);
-      target.set(0.0, 1.72, 37.15);
-      fov = 40;
+      // Panels 11–12 not implemented yet: hold final frame of Panel 10
+      const head = actorState.princeHeadPos ?? { x: 0, y: 6.65, z: -48.55 };
+      pos.set(0.04, head.y - 0.04, -46.63);
+      target.set(head.x, head.y - 0.08, head.z);
+      fov = 28;
       roll = 0;
-      near = 0.5;
+      near = 0.35;
     }
 
     // Only clamp above ground with generous margin for wide shots; tight slipper close-up uses 0.12m

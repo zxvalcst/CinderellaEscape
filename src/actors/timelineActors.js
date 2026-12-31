@@ -202,8 +202,8 @@ export function buildCinderellaPath() {
 
   const panel2Length = panel2Curve.getLength(); // ~39.9 m
 
-  const p2RunStart = 7.4;  // door cracks open at 7.0s
-  const p2RunEnd = 20.0;   // 12.6 s window -> ~3.17 m/s (matches stairs running pace!)
+  const p2RunStart = 7.0;  // starts running immediately when revealed at Panel 2 cut (zero idle)
+  const p2RunEnd = 20.0;   // 13.0 s window -> ~3.07 m/s (matches stairs running pace!)
 
   const p3Start = 20.0;
   const p3RunEndZ = -51.6; // on Stairs_Flight3 (-57.63 .. -49.75)
@@ -440,10 +440,105 @@ export function createTimelineDirector({
 
   const princeToeL = prince?.getObjectByName('mixamorigLeftToeBase') ?? null;
   const princeToeR = prince?.getObjectByName('mixamorigRightToeBase') ?? null;
+  const princeHandL = prince?.getObjectByName('mixamorigLeftHand') ?? null;
+  const princeHandR = prince?.getObjectByName('mixamorigRightHand') ?? null;
+  const princeHeadBone = prince?.getObjectByName('mixamorigHead') ?? null;
+  const princeHipsBone = prince?.getObjectByName('mixamorigHips') ?? null;
   const princeRestToeOffset = prince ? 1.50 * prince.scale.y : 0.016;
 
-  // Dynamically measure Prince standard_run stride speed & cycle length (works for ANY treadmill clip!)
+  // Measure Prince hips local Z offset per clip (rotY=0, root at origin) so placing
+  // Prince's real body at any world Z (edge of stairs, behind slipper) is exact with
+  // zero baked-offset overshoot or teleport between run / stop / picking_up!
+  function samplePrinceBoneAt(bone, clip, clipT, out) {
+    if (!prince || !bone || !clip) {
+      out.set(0, 0, 0);
+      return out;
+    }
+    const prevPos = prince.position.clone();
+    const prevRot = prince.rotation.clone();
+    prince.position.set(0, 0, 0);
+    prince.rotation.set(0, 0, 0);
+    const m = new THREE.AnimationMixer(prince);
+    const a = m.clipAction(clip);
+    a.play();
+    m.setTime(Math.max(0, Math.min(clip.duration - 1e-4, clipT)));
+    prince.updateMatrixWorld(true);
+    bone.getWorldPosition(out);
+    m.stopAllAction();
+    prince.position.copy(prevPos);
+    prince.rotation.copy(prevRot);
+    prince.updateMatrixWorld(true);
+    return out;
+  }
+
   const princeRunClip = princeEntry?.clipsByName.get('standard_run') ?? null;
+  const princeStopClip = princeEntry?.clipsByName.get('walk_to_stop') ?? null;
+  const princePickClip = princeEntry?.clipsByName.get('picking_up') ?? null;
+  const princeKneelClip = princeEntry?.clipsByName.get('kneel') ?? null;
+  const princeIdleClip = princeEntry?.clipsByName.get('goalkeeper_idle') ?? null;
+  const _pSample = new THREE.Vector3();
+  const princeRunHipsZ = samplePrinceBoneAt(princeHipsBone, princeRunClip, 0.25, _pSample).z;
+  const princeStopHipsZ = samplePrinceBoneAt(princeHipsBone, princeStopClip, 1.55, _pSample).z;
+  const princePickStartHipsZ = samplePrinceBoneAt(princeHipsBone, princePickClip, 0.35, _pSample).z;
+  const princeIdleHipsZ = samplePrinceBoneAt(princeHipsBone, princeIdleClip, 0.4, _pSample).z;
+
+  // Find a natural kneeling frame inside `kneel.fbx` (lowest hips point) and measure its hips Z
+  // so Prince rises seamlessly from a slight kneel -> standing upright in Panel 10 without jumping!
+  let princeKneelPoseT = 1.0;
+  let princeKneelHipsZ = 0;
+  if (prince && princeKneelClip && princeHipsBone) {
+    let minHipsY = Infinity;
+    const scanDur = Math.max(0.2, princeKneelClip.duration - 0.05);
+    for (let i = 0; i <= 24; i++) {
+      const ct = (i / 24) * scanDur;
+      samplePrinceBoneAt(princeHipsBone, princeKneelClip, ct, _pSample);
+      if (_pSample.y < minHipsY) {
+        minHipsY = _pSample.y;
+        princeKneelPoseT = ct;
+        princeKneelHipsZ = _pSample.z;
+      }
+    }
+  }
+
+  // Also measure exact timestamp inside `picking_up` when his lowest hand reaches the floor/slipper
+  let princePickTouchT = 1.33;
+  if (prince && princePickClip && (princeHandL || princeHandR)) {
+    const prevPos = prince.position.clone();
+    const prevRot = prince.rotation.clone();
+    prince.position.set(0, 0, 0);
+    prince.rotation.set(0, 0, 0);
+    const m = new THREE.AnimationMixer(prince);
+    const a = m.clipAction(princePickClip);
+    a.play();
+    const _hl = new THREE.Vector3();
+    const _hr = new THREE.Vector3();
+    let bestY = Infinity;
+    const scanDur = Math.min(princePickClip.duration - 1e-3, 2.8);
+    for (let i = 0; i <= 56; i++) {
+      const ct = 0.2 + (i / 56) * (scanDur - 0.2);
+      m.setTime(ct);
+      prince.updateMatrixWorld(true);
+      let minHandY = Infinity;
+      if (princeHandL) { princeHandL.getWorldPosition(_hl); minHandY = Math.min(minHandY, _hl.y); }
+      if (princeHandR) { princeHandR.getWorldPosition(_hr); minHandY = Math.min(minHandY, _hr.y); }
+      if (minHandY < bestY) {
+        bestY = minHandY;
+        princePickTouchT = ct;
+      }
+    }
+    m.stopAllAction();
+    prince.position.copy(prevPos);
+    prince.rotation.copy(prevRot);
+    prince.updateMatrixWorld(true);
+  }
+  console.info('[CinderellaEscape] Prince offsets:', {
+    princeRunHipsZ: +princeRunHipsZ.toFixed(3),
+    princeStopHipsZ: +princeStopHipsZ.toFixed(3),
+    princePickStartHipsZ: +princePickStartHipsZ.toFixed(3),
+    princePickTouchT: +princePickTouchT.toFixed(3),
+  });
+
+  // Dynamically measure Prince standard_run stride speed & cycle length (works for ANY treadmill clip!)
   const princeStrideInfo = prince
     ? measureClipStrideSpeed(prince, princeRunClip, {
         toeNames: ['mixamorigLeftToeBase', 'mixamorigRightToeBase', 'mixamorigLeftFoot', 'mixamorigRightFoot'],
@@ -504,8 +599,8 @@ export function createTimelineDirector({
   const p5GlanceStart = p5HoldEnd;              // 39.8s: notices missing slipper & starts running_to_turn
   const p5GlanceTrim = 0.32;
   const p5GlanceDur = 2.0;                      // 39.8 -> 41.8s: running_to_turn
-  const p5GlanceEnd = p5GlanceStart + p5GlanceDur; // 41.8s -> 43.2s: jogs slightly back toward slipper
-  const p5PovStart = p5PullbackEnd;             // 43.2s: CUT to Prince already arriving at top of stairs
+  const p5GlanceEnd = p5GlanceStart + p5GlanceDur; // 41.8s
+  const p5PovStart = p5GlanceEnd;               // 41.8s: CUT directly to Prince already arriving (no empty wait!)
 
   const p6Start = p6Panel.start;                // 46.0s
   const p6End = p6Panel.end;                    // 51.5s
@@ -522,7 +617,9 @@ export function createTimelineDirector({
   const p6TurnDur = cindEntry.clipsByName.get('walking_turn_180')?.duration ?? 0.733; // 47.5 -> 48.233s
   const p6RunStart = p6TurnStart + p6TurnDur;   // 48.233s
   const p6PrinceFollowStart = p6End - 1.2;      // 50.3s: launches down stairs so he sprints through P7 cut!
-  const p6PrinceRunSpeed = 2.75;                // -68.6 + 1.2*2.75 = -65.3 at p7Start!
+  const p6PrinceStopBodyZ = -70.25;             // exact flat edge right before Stairs_Flight4 (-70.00)!
+  const p7PrinceStopBodyZ = -49.55;             // stops cleanly 1.45 m BEHIND the slipper (completely outside 3/4 orbit!)
+  const p6PrinceRunSpeed = 2.80;                // reaches -49.55 cleanly by slowStopEnd (58.4s)!
   const p6FrontEnd = p6TurnStart;               // alias for arch key fade compatibility
 
   // --- Panel 7 timing constants (from src/timeline/panels.js, 54.0–64.0s) ---
@@ -544,8 +641,8 @@ export function createTimelineDirector({
   const p7DoorCloseDur = carriageEntry?.clipsByName.get('DoorsClose')?.duration ?? 1.20;
   const p7DoorOpenStart = Math.max(p7Start + 1.5, p7AtDoorT - 1.15); // opens cleanly right before she reaches -23.05
   const p7DoorCloseStart = p7CrouchEndT + 0.25; // closes right after she settles inside!
-  const p7PrinceEndAt54 = -68.6 + (p7Start - p6PrinceFollowStart) * p6PrinceRunSpeed; // -65.3
-  const p7PrinceStopT = p7Start + 5.7;          // 59.7s: still sprinting across the stairs cut (57.9–59.1s), then stops above slipper!
+  const p7PrinceEndAt54 = p6PrinceStopBodyZ + (p7Start - p6PrinceFollowStart) * p6PrinceRunSpeed; // -66.83
+  const p7PrinceStopT = p7Start + 5.7;          // 57.2s: still sprinting across stairs cut (55.4–56.6s), then slows to -49.25 behind slipper!
   const p7PrinceCutStart = p7Start + 3.9;       // 55.4s: CUT to Prince chasing her down the stairs
   const p7PrinceCutEnd = p7Start + 5.1;         // 56.6s: CUT to oval window POV as she sits
 
@@ -555,7 +652,19 @@ export function createTimelineDirector({
   // rim lamps reach r=7.57) staying at r >= 10.6 m, then exits dead-center through the open
   // iron gate (Gate_Left/Right inner edges at x=±4.39, z=9.46..14.1) onto Long_Road (+Z)!
   const p8Panel = getPanelById(8);
+  const p9Panel = getPanelById(9);
+  const p10Panel = getPanelById(10);
+  const p11Panel = getPanelById(11);
   const p8Start = p8Panel.start;                // 61.5s
+  const p9Start = p9Panel.start;                // 71.5s
+  const p9End = p9Panel.end;                    // 77.2s
+  const p9OrbitDur = 4.0;                       // 4.0s 360° orbit (3/4 slipper only, 1/4 Prince boots appear!)
+  const p9OrbitEnd = p9Start + p9OrbitDur;      // 75.5s
+  const p9FootRevealStart = p9Start + p9OrbitDur * 0.75; // 74.5s (last 1/4 of the 4s orbit)
+  const p10Start = p10Panel.start;              // 77.2s
+  const p10End = p10Panel.end;                  // 85.2s
+  const p10RiseDur = 1.45;                      // 77.2 -> 78.65s: smooth rise from slight kneel to standing!
+  const p10SlipperZoomEnd = p10Start + 4.0;     // 81.2s: slow zoom onto held slipper -> tilt up to face
   const p8End = p8Panel.end;                    // 71.5s
   const p8Dur = p8End - p8Start;                // 10.0s
   const p8WindowCutEnd = p8Start + 2.4;         // 63.9s: carriage pulls away from oval window camera
@@ -590,16 +699,24 @@ export function createTimelineDirector({
     },
   };
 
-  //  - Panels 5–6: picks up Panel 3's mid-air bounce (+0.21 m) & lands flat on its side on Landing_2 (z=-49.75..-45.25, y=5.015)
+  //  - Panels 5–6 & 9: picks up Panel 3's mid-air bounce (+0.21 m) & lands completely FLAT on its side
+  //    on Landing_2 (z=-49.75..-45.25, y=5.015). Composed cleanly in world space (not XYZ Euler!) so
+  //    ball (0.00cm), heel cup (0.07cm), and heel tip (0.16cm) all rest flush on the stone floor.
   const p5SlipFrom = new THREE.Vector3(0.05, colliders.sampleStairY(0.05, -50.20, 14) + 0.21, -50.20);
   const p5SlipTo = new THREE.Vector3(0.12, colliders.sampleStairY(0.12, -48.10, 14), -48.10);
+  const p5SideQ = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI * 0.5);
+  const p5TiltQ = new THREE.Quaternion().setFromEuler(
+    new THREE.Euler(THREE.MathUtils.degToRad(-6), 0, THREE.MathUtils.degToRad(-12), 'XYZ')
+  );
+  const p5YawQ = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), 0.55);
+  const p5RestQuat = p5YawQ.multiply(p5TiltQ).multiply(p5SideQ);
   const p5SlipperCfg = {
     from: p5SlipFrom,
     to: p5SlipTo,
     opts: {
       duration: p5SlipperSettleDur,
       startQuat: new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI * 0.28, 0.65, 0.45)),
-      restEuler: new THREE.Euler(Math.PI * 0.5, 0.55, 0), // narrow Z axis upright => flat on its side!
+      restQuat: p5RestQuat,
       spins: 1,
     },
   };
@@ -650,6 +767,15 @@ export function createTimelineDirector({
     p8End,
     p8WindowCutEnd,
     p8WideCutEnd,
+    p9Start,
+    p9FootRevealStart,
+    p9OrbitEnd,
+    p9End,
+    p10Start,
+    p10SlipperZoomEnd,
+    p10End,
+    princeHeadPos: new THREE.Vector3(0, 6.65, -48.95),
+    princeHoldSlipperPos: new THREE.Vector3(0, 6.2, -48.55),
     carriagePos: carriageHomePos.clone(),
     carriageYaw: carriageHomeYaw,
     doorOpen: 0,
@@ -663,6 +789,18 @@ export function createTimelineDirector({
 
   const pTmp = new THREE.Vector3();
   const tanTmp = new THREE.Vector3();
+  const handLTmp = new THREE.Vector3();
+  const handRTmp = new THREE.Vector3();
+  const heldQuatTmp = new THREE.Quaternion();
+  // Compose in world space from the verified upright pose (opening +Z, heel +Y, toe -Y):
+  //   1) rotate +90° around world Y so the iconic side profile faces the camera (+Z)
+  //   2) tilt +0.68π (~122°) CCW around world Z so heel sits left (9 o'clock) & toe right (3 o'clock),
+  //      resting horizontally across both gloved hands!
+  const heldQuatBase = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.18, Math.PI * 0.48, Math.PI * 0.44));
+  const heldQuatSide = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI * 0.5);
+  const heldQuatTilt = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), Math.PI * 0.68);
+  const heldQuatFinal = heldQuatTilt.clone().multiply(heldQuatSide).multiply(heldQuatBase);
+  const slipperLightOffsetTmp = new THREE.Vector3();
 
   // Exact world-facing offsets measured from retargeted FBX pelvis quaternions:
   //   running_to_turn ends at yaw +165.9°
@@ -749,7 +887,7 @@ export function createTimelineDirector({
       horseB.position.set(bx, colliders.sampleGroundY(bx, bz, 12), bz);
       horseB.rotation.y = hYaw;
 
-      const gallopT = carriageDist * 0.42;
+      const gallopT = Math.max(0, t - p8Start); // exact 1.0x original Run_Gallop clip speed
       setMixerClipTime(horseAEntry, 'Run_Gallop', gallopT, { loop: true });
       setMixerClipTime(horseBEntry, 'Run_Gallop', gallopT + 0.35, { loop: true });
     } else {
@@ -764,11 +902,13 @@ export function createTimelineDirector({
       setMixerClipTime(horseAEntry, 'Idle', t, { loop: true });
       setMixerClipTime(horseBEntry, 'Idle', t + 1.15, { loop: true });
     }
-    setMixerClipTime(soldierEntry, 'Idle', t + 0.4, { loop: true });
+    if (t >= p11Panel.start) {
+      setMixerClipTime(soldierEntry, 'Idle', t + 0.4, { loop: true });
+    }
 
     // 2. Doors & clock strike pulse
     const clockPulse = t < 7 ? Math.pow(Math.max(0, Math.sin(t * Math.PI * 0.85)), 4) : 0;
-    const doorOpen = t < 7.0 ? 0 : smoothstep(7.0, 9.0, t);
+    const doorOpen = t < 6.2 ? 0 : smoothstep(6.2, 8.4, t);
     doors.setCastleDoorsOpen(doorOpen);
     doors.setIronGateOpen(1);
 
@@ -779,12 +919,13 @@ export function createTimelineDirector({
     const inPassage = t >= p4Start && t < p4End;
     state.inPassage = inPassage;
     let slipperIntensity = 6.5;
+    let slipperLightOffset = null;
     if (inPassage) {
       slipperFall.setVisible(false);
       state.slipperActive = false;
       state.slipperLocalTime = 0;
       state.p5SlipperSettled = false;
-    } else if (t >= p5Start) {
+    } else if (t >= p5Start && t < p10Start) {
       ensureSlipperConfig('p5');
       const localSlipperT = Math.min(p5SlipperSettleDur, t - p5Start);
       slipperFall.setVisible(true);
@@ -793,7 +934,28 @@ export function createTimelineDirector({
       state.slipperLocalTime = localSlipperT;
       state.p5SlipperSettled = t >= p5Start + p5SlipperSettleDur;
       state.slipperPos.copy(slipperFall.object.position);
-      slipperIntensity = t < p5HoldEnd ? 2.6 : t < p5PullbackEnd ? 3.2 : 4.5;
+      if (t >= p9Start) {
+        if (t < p9OrbitEnd) {
+          // Orbit a subtle specular highlight around the crystal slipper during the 360° orbit
+          const uOrb = (t - p9Start) / Math.max(0.1, p9OrbitEnd - p9Start);
+          const ang = Math.PI * 0.35 + uOrb * Math.PI * 2 + 0.65;
+          slipperLightOffsetTmp.set(Math.cos(ang) * 0.55, 0.52, Math.sin(ang) * 0.55);
+          slipperLightOffset = slipperLightOffsetTmp;
+          slipperIntensity = 1.8; // crisp specular glints without bleaching the floor behind the glass
+        } else {
+          slipperIntensity = 2.2;
+        }
+      } else {
+        slipperIntensity = t < p5HoldEnd ? 2.6 : t < p5PullbackEnd ? 3.2 : 4.5;
+      }
+    } else if (t >= p10Start) {
+      // Positioned in world space directly between Prince's hands after mixer evaluation below
+      slipperFall.setVisible(true);
+      state.slipperActive = true;
+      state.p5SlipperSettled = true;
+      slipperLightOffsetTmp.set(0.28, 0.38, 0.58);
+      slipperLightOffset = slipperLightOffsetTmp;
+      slipperIntensity = 3.8;
     } else if (t >= path.slipperDetachT) {
       ensureSlipperConfig('p3');
       const localSlipperT = t - path.slipperDetachT;
@@ -839,6 +1001,7 @@ export function createTimelineDirector({
       slipperActive: state.slipperActive,
       slipperPos: state.slipperPos,
       slipperIntensity,
+      slipperLightOffset,
       princeArchKey,
       carriagePos: state.carriagePos,
     });
@@ -939,11 +1102,11 @@ export function createTimelineDirector({
     let slipFactor = 0;
 
     if (t < path.p2RunStart) {
-      cinderella.visible = t >= 7.0;
+      cinderella.visible = false;
       cx = 0;
       cz = -110.0;
       yaw = 0;
-      setMixerClipTime(cindEntry, 'holding_idle', t, { loop: true });
+      setMixerClipTime(cindEntry, 'slow_run', 0.25, { loop: true });
       groundCinderella(cx, cz, 18);
     } else if (t <= path.p2RunEnd) {
       // Panel 2: calm, graceful curved run across forecourt to center of big Arch
@@ -962,8 +1125,8 @@ export function createTimelineDirector({
       cz = safe.z;
 
       cinderella.rotation.y = yaw;
-      // Smooth crossfaded loop locked to distance traveled (zero foot sliding + zero hitch)
-      const animTime = (distCovered / strideInfo.strideLength) * Math.max(0.1, strideInfo.duration - 0.08);
+      // Start mid-stride (0.25s offset) so she is clearly running from frame 0, locked to distance traveled
+      const animTime = 0.25 + (distCovered / strideInfo.strideLength) * Math.max(0.1, strideInfo.duration - 0.08);
       setMixerSmoothLoop(cindEntry, 'slow_run', animTime, 0.08);
       groundCinderella(cx, cz, gyEst + 4);
     } else if (t <= path.p3RunEnd) {
@@ -977,7 +1140,7 @@ export function createTimelineDirector({
       const distCovered = path.panel2Length + u * path.p3RunLength;
       const gyEst = colliders.sampleGroundY(cx, cz, 16);
       cinderella.rotation.y = yaw;
-      const animTime = (distCovered / strideInfo.strideLength) * Math.max(0.1, strideInfo.duration - 0.08);
+      const animTime = 0.25 + (distCovered / strideInfo.strideLength) * Math.max(0.1, strideInfo.duration - 0.08);
       setMixerSmoothLoop(cindEntry, 'slow_run', animTime, 0.08);
       groundCinderella(cx, cz, gyEst + 4);
     } else if (t <= path.slipEnd) {
@@ -1181,111 +1344,259 @@ export function createTimelineDirector({
         prince.visible = false;
         state.princeVisible = false;
       } else if (t < p6Start) {
-        // Panel 5 Beat 5d (43.2–46.0s): arrives through arch to top of Stairs_Flight4
+        // Panel 5 Beat 5d (41.8–46.0s): Prince is ALREADY visible arriving inside the arch on the cut
+        // (matching panels5-6.mp4 00:06.0–00:07.0), decelerating cleanly to stop right at the flat
+        // edge before the first stair flight (bodyZ = -70.25, compensating hips offset!).
         prince.visible = true;
         state.princeVisible = true;
         const local = t - p5PovStart;
-        const dur = Math.max(0.1, p6Start - p5PovStart);
-        const u = Math.min(1, local / dur);
-        const pz = THREE.MathUtils.lerp(-76.8, -69.6, u);
-        const dist = pz - (-76.8);
-        const py = colliders.sampleGroundY(0, pz, 16);
-        const pAnimT = (dist / princeStrideLength) * pRunPeriod;
+        const runBurstDur = 0.85;
+        const stopBlendDur = 0.25;
+        const startBodyZ = -72.0; // right inside the visible archway mouth
+        const brakeBodyZ = -70.85;
+        const endBodyZ = p6PrinceStopBodyZ; // -70.25 (just behind Stairs_Flight4 lip -70.00!)
+        let pz;
+        if (local < runBurstDur) {
+          const uRun = local / runBurstDur;
+          const bodyZ = THREE.MathUtils.lerp(startBodyZ, brakeBodyZ, 1 - Math.pow(1 - uRun, 1.4));
+          pz = bodyZ - princeRunHipsZ;
+          const dist = bodyZ - startBodyZ;
+          const pAnimT = 0.30 + (dist / princeStrideLength) * pRunPeriod;
+          setMixerSmoothLoop(princeEntry, 'standard_run', pAnimT, 0.10);
+        } else {
+          const stopLocal = local - runBurstDur;
+          const stopDur = 1.35;
+          const uStop = Math.min(1, stopLocal / stopDur);
+          const bodyZ = THREE.MathUtils.lerp(brakeBodyZ, endBodyZ, 1 - Math.pow(1 - uStop, 2));
+          const clipT = Math.min(1.55, stopLocal);
+          if (stopLocal < stopBlendDur) {
+            const alpha = stopLocal / stopBlendDur;
+            pz = bodyZ - THREE.MathUtils.lerp(princeRunHipsZ, princeStopHipsZ, smoothstep(0, 1, alpha));
+            const prevDist = brakeBodyZ - startBodyZ;
+            const pAnimT = 0.30 + (prevDist / princeStrideLength) * pRunPeriod;
+            setMixerBlend(
+              princeEntry,
+              'standard_run',
+              pAnimT,
+              'walk_to_stop',
+              clipT,
+              alpha,
+              { loopA: true, loopB: false }
+            );
+          } else {
+            pz = bodyZ - princeStopHipsZ;
+            setMixerClipTime(princeEntry, 'walk_to_stop', clipT, { loop: false });
+          }
+        }
+        const py = colliders.sampleGroundY(0, p6PrinceStopBodyZ, 16);
         prince.rotation.y = 0;
         prince.position.set(0, py, pz);
-        setMixerSmoothLoop(princeEntry, 'standard_run', pAnimT, 0.10);
         groundByToes(prince, princeToeL, princeToeR, py, princeRestToeOffset, { preventFloat: false });
-        state.princePos.copy(prince.position);
+        state.princePos.set(0, py, Math.min(p6PrinceStopBodyZ, pz + princeStopHipsZ));
         state.princeYaw = 0;
       } else if (t < p6PrinceFollowStart) {
-        // Panel 6 Beats 1 & 2 (46.0–51.0s): decelerates & stops at top lip (-68.6), watches her below
+        // Panel 6 Beats 1 & 2 (46.0–50.3s): stands right at flat edge before Stairs_Flight4 (-70.25)
         prince.visible = true;
         state.princeVisible = true;
-        const local = t - p6Start;
-        const stopDur = 1.45;
-        const clipT = Math.min(1.55, local);
-        const uStop = Math.min(1, local / stopDur);
-        const pz = THREE.MathUtils.lerp(-69.6, -68.6, 1 - Math.pow(1 - uStop, 2));
-        const py = colliders.sampleGroundY(0, pz, 16);
+        const bodyZ = p6PrinceStopBodyZ;
+        const pz = bodyZ - princeStopHipsZ;
+        const py = colliders.sampleGroundY(0, bodyZ, 16);
         prince.rotation.y = 0;
         prince.position.set(0, py, pz);
-        if (local < 0.18) {
-          const prevDist = 7.2 + (pz - (-69.6));
-          setMixerBlend(
-            princeEntry,
-            'standard_run',
-            (prevDist / princeStrideLength) * pRunPeriod,
-            'walk_to_stop',
-            clipT,
-            local / 0.18,
-            { loopA: true, loopB: false }
-          );
-        } else {
-          setMixerClipTime(princeEntry, 'walk_to_stop', clipT, { loop: false });
-        }
+        setMixerClipTime(princeEntry, 'walk_to_stop', 1.55, { loop: false });
         groundByToes(prince, princeToeL, princeToeR, py, princeRestToeOffset);
-        state.princePos.copy(prince.position);
+        state.princePos.set(0, py, bodyZ);
         state.princeYaw = 0;
       } else if (t < p7Start) {
-        // Panel 6 Beat 4 (51.0–54.0s): follows ~1 s after Cinderella! At 54.0s reaches z = -59.0
+        // Panel 6 Beat 4 (50.3–51.5s): follows ~1.2 s before P7 cut!
         prince.visible = true;
         state.princeVisible = true;
         const local = t - p6PrinceFollowStart;
         const dist = local * p6PrinceRunSpeed;
-        const pz = -68.6 + dist;
-        const py = colliders.sampleStairY(0, pz, 16);
+        const bodyZ = p6PrinceStopBodyZ + dist;
+        const py = colliders.sampleStairY(0, bodyZ, 16);
         const pAnimT = (dist / princeStrideLength) * pRunPeriod;
+        const blendIn = 0.18;
+        const alpha = Math.min(1, local / blendIn);
+        const pz = bodyZ - THREE.MathUtils.lerp(princeStopHipsZ, princeRunHipsZ, smoothstep(0, 1, alpha));
         prince.rotation.y = 0;
         prince.position.set(0, py, pz);
-        if (local < 0.18) {
-          setMixerBlend(princeEntry, 'walk_to_stop', 1.55, 'standard_run', pAnimT, local / 0.18, { loopB: true });
+        if (local < blendIn) {
+          setMixerBlend(princeEntry, 'walk_to_stop', 1.55, 'standard_run', pAnimT, alpha, { loopB: true });
         } else {
           setMixerSmoothLoop(princeEntry, 'standard_run', pAnimT, 0.10);
         }
         groundByToes(prince, princeToeL, princeToeR, py, princeRestToeOffset, { preventFloat: false });
-        state.princePos.copy(prince.position);
+        state.princePos.set(0, py, bodyZ);
         state.princeYaw = 0;
-      } else {
-        // Panel 7 (54.0–64.0s): keeps coming down but slows & pauses ABOVE the slipper (-48.10)!
+      } else if (t < p9Start) {
+        // Panel 7–8 (51.5–71.5s): chases down the stairs and stops cleanly BEHIND the slipper (-49.25)!
         prince.visible = true;
         state.princeVisible = true;
         const local = t - p7Start;
         const runDur = p7PrinceStopT - p7Start; // 5.7s
-        const slowStopEnd = p7PrinceStopT + 1.2; // 60.9s
-        let pz;
+        const slowStopEnd = p7PrinceStopT + 1.2; // 58.4s
+        let bodyZ;
+        let py;
         if (t < p7PrinceStopT) {
-          const runDist = local * p6PrinceRunSpeed; // continues briskly -65.3 -> -49.62 across 58.6–59.7s cut!
-          pz = p7PrinceEndAt54 + runDist;
+          const runDist = local * p6PrinceRunSpeed;
+          bodyZ = p7PrinceEndAt54 + runDist;
           const totalDist = (p7Start - p6PrinceFollowStart) * p6PrinceRunSpeed + runDist;
-          const py = colliders.sampleStairY(0, pz, 16);
+          py = colliders.sampleStairY(0, bodyZ, 16);
           prince.rotation.y = 0;
-          prince.position.set(0, py, pz);
+          prince.position.set(0, py, bodyZ - princeRunHipsZ);
           setMixerSmoothLoop(princeEntry, 'standard_run', (totalDist / princeStrideLength) * pRunPeriod, 0.10);
         } else {
           const stopLocal = t - p7PrinceStopT;
           const uStop = Math.min(1, stopLocal / (slowStopEnd - p7PrinceStopT));
-          pz = THREE.MathUtils.lerp(p7PrinceEndAt54 + runDur * p6PrinceRunSpeed, -48.95, 1 - Math.pow(1 - uStop, 2)); // stops 0.85 m above slipper!
-          const py = colliders.sampleStairY(0, pz, 16);
+          bodyZ = THREE.MathUtils.lerp(
+            p7PrinceEndAt54 + runDur * p6PrinceRunSpeed,
+            p7PrinceStopBodyZ,
+            1 - Math.pow(1 - uStop, 2)
+          );
+          py = colliders.sampleStairY(0, bodyZ, 16);
+          const totalDist = (p7Start - p6PrinceFollowStart) * p6PrinceRunSpeed + runDur * p6PrinceRunSpeed;
+          const blendIn = 0.20;
+          const alpha = Math.min(1, stopLocal / blendIn);
+          const pz = bodyZ - THREE.MathUtils.lerp(princeRunHipsZ, princeStopHipsZ, smoothstep(0, 1, alpha));
           prince.rotation.y = 0;
           prince.position.set(0, py, pz);
-          const totalDist = (p7Start - p6PrinceFollowStart) * p6PrinceRunSpeed + runDur * p6PrinceRunSpeed;
-          if (stopLocal < 0.20) {
+          if (stopLocal < blendIn) {
             setMixerBlend(
               princeEntry,
               'standard_run',
               (totalDist / princeStrideLength) * pRunPeriod,
               'walk_to_stop',
               stopLocal,
-              stopLocal / 0.20,
+              alpha,
               { loopA: true, loopB: false }
             );
           } else {
             setMixerClipTime(princeEntry, 'walk_to_stop', Math.min(1.6, stopLocal), { loop: false });
           }
         }
-        groundByToes(prince, princeToeL, princeToeR, prince.position.y, princeRestToeOffset, { preventFloat: false });
-        state.princePos.copy(prince.position);
+        groundByToes(prince, princeToeL, princeToeR, py, princeRestToeOffset, { preventFloat: false });
+        state.princePos.set(0, py, bodyZ);
         state.princeYaw = 0;
+      } else if (t < p9OrbitEnd) {
+        // Panel 9a (71.5–75.5s): ZERO teleport from Panel 8!
+        // First ~3/4 (71.5–74.38s): stays at -49.55 (1.45 m behind slipper — completely outside camera frame!).
+        // Final ~1/4 (74.38–75.5s): plays live `walk_to_stop` stepping forward one foot at a time
+        // (`-49.55 -> -48.85`, 0.70 m) so his boots enter the frame one by one right before P9b picks it up!
+        prince.visible = true;
+        state.princeVisible = true;
+        const stepStart = p9Start + p9OrbitDur * 0.72; // 74.38s
+        const stepRaw = t < stepStart
+          ? 0
+          : Math.max(0, Math.min(1, (t - stepStart) / Math.max(0.1, p9OrbitEnd - stepStart)));
+        const stepU = smoothstep(0, 1, stepRaw);
+        const bodyZ = THREE.MathUtils.lerp(p7PrinceStopBodyZ, -48.85, stepU);
+        const py = colliders.sampleStairY(0, bodyZ, 16);
+        // Play walk_to_stop live during the final step so feet visibly step in one by one!
+        // (stripHipsXZ keeps hips XZ constant, so princeStopHipsZ stays exact with zero per-frame allocation)
+        const walkClipT = stepRaw <= 0 ? 1.6 : THREE.MathUtils.lerp(0.35, 1.6, stepRaw);
+        prince.rotation.y = 0;
+        prince.position.set(0, py, bodyZ - princeStopHipsZ);
+        setMixerClipTime(princeEntry, 'walk_to_stop', walkClipT, { loop: false });
+        groundByToes(prince, princeToeL, princeToeR, py, princeRestToeOffset);
+        state.princePos.set(0, py, bodyZ);
+        state.princeYaw = 0;
+      } else if (t < p10Start) {
+        // Panel 9b (75.5–77.2s, 1.7s): unhurried `picking_up` reach from Prince's exact end position
+        // behind the slipper (bodyZ = -48.85), easing gently into hand contact before cutting to P10!
+        prince.visible = true;
+        state.princeVisible = true;
+        const local = t - p9OrbitEnd;
+        const dur = Math.max(0.1, p10Start - p9OrbitEnd);
+        const uRaw = Math.min(1, local / dur);
+        // Gentle ease-in-out so Prince bends down at natural weight rather than snapping fast
+        const u = smoothstep(0, 1, uRaw * 0.85 + Math.pow(uRaw, 0.85) * 0.15);
+        const bodyZ = THREE.MathUtils.lerp(-48.85, -48.72, smoothstep(0, 0.75, uRaw));
+        const px = 0.06;
+        const py = colliders.sampleStairY(px, bodyZ, 16);
+        const blendIn = 0.30;
+        const alpha = Math.min(1, local / blendIn);
+        const pz = bodyZ - THREE.MathUtils.lerp(princeStopHipsZ, princePickStartHipsZ, smoothstep(0, 1, alpha));
+        prince.rotation.y = 0;
+        prince.position.set(px, py, pz);
+        // Play picking_up up to exact hand-touches-slipper moment (no empty-handed follow-through!)
+        const pickEndT = Math.max(0.9, Math.min(1.45, princePickTouchT));
+        const pickTime = THREE.MathUtils.lerp(0.35, pickEndT, u);
+        if (local < blendIn) {
+          setMixerBlend(princeEntry, 'walk_to_stop', 1.6, 'picking_up', pickTime, alpha, { loopA: false, loopB: false });
+        } else {
+          setMixerClipTime(princeEntry, 'picking_up', pickTime, { loop: false });
+        }
+        groundByToes(prince, princeToeL, princeToeR, py, princeRestToeOffset, { preventFloat: false });
+        state.princePos.set(px, py, bodyZ);
+        state.princeYaw = 0;
+      } else {
+        // Panel 10+ (77.2s+): Smooth reveal! Starts rising from a slight kneel/crouch (blending
+        // `kneel` -> `goalkeeper_idle` over 1.45s while keeping the slipper cradled between both
+        // hands), settling upright into gentle breathing motion for the close-up & portrait tilt!
+        prince.visible = true;
+        state.princeVisible = true;
+        const local = t - p10Start;
+        const riseU = smoothstep(0, 1, Math.min(1, local / p10RiseDur));
+        // Start at partial kneel-crouch blend (0.42 -> 1.0) so legs/torso visibly rise while hands
+        // stay cleanly close together holding the glass slipper from the very first frame!
+        const kneelBlend = princeKneelClip ? THREE.MathUtils.lerp(0.42, 1.0, riseU) : 1.0;
+        const px = 0.0;
+        const bodyZ = -48.55;
+        const pz = bodyZ - THREE.MathUtils.lerp(princeKneelHipsZ, princeIdleHipsZ, kneelBlend);
+        const py = colliders.sampleStairY(px, bodyZ, 16);
+        prince.rotation.y = 0;
+        prince.position.set(px, py, pz);
+
+        const idleTime = 0.4 + local * 0.65;
+        if (princeKneelClip && riseU < 1) {
+          setMixerBlend(princeEntry, 'kneel', princeKneelPoseT, 'goalkeeper_idle', idleTime, kneelBlend, {
+            loopA: false,
+            loopB: true,
+          });
+        } else {
+          setMixerClipTime(princeEntry, 'goalkeeper_idle', idleTime, { loop: true });
+        }
+        groundByToes(prince, princeToeL, princeToeR, py, princeRestToeOffset);
+        prince.updateMatrixWorld(true);
+
+        if (princeHandL && princeHandR) {
+          princeHandL.getWorldPosition(handLTmp);
+          princeHandR.getWorldPosition(handRTmp);
+          state.princeHoldSlipperPos.copy(handLTmp).add(handRTmp).multiplyScalar(0.5);
+          state.princeHoldSlipperPos.x += 0.01;
+          state.princeHoldSlipperPos.y += 0.045;
+          state.princeHoldSlipperPos.z += 0.055;
+        } else {
+          state.princeHoldSlipperPos.set(px, py + 1.18, bodyZ + 0.38);
+        }
+
+        if (princeHeadBone) {
+          princeHeadBone.getWorldPosition(state.princeHeadPos);
+          state.princeHeadPos.y += 0.08;
+        } else {
+          state.princeHeadPos.set(px, py + 1.62, bodyZ);
+        }
+
+        slipperFall.object.position.copy(state.princeHoldSlipperPos);
+        slipperFall.object.quaternion.copy(heldQuatFinal);
+        slipperFall.object.updateMatrixWorld(true);
+
+        state.slipperPos.copy(state.princeHoldSlipperPos);
+        state.princePos.set(px, py, bodyZ);
+        state.princeYaw = 0;
+
+        // Refresh sparkle light immediately onto held slipper world position for this frame!
+        lighting?.updateAtTime(t, {
+          doorOpen,
+          clockPulse,
+          slipperActive: true,
+          slipperPos: state.slipperPos,
+          slipperIntensity,
+          slipperLightOffset,
+          princeArchKey: 18,
+          carriagePos: state.carriagePos,
+        });
       }
     }
 
