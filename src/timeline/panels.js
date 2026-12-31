@@ -7,8 +7,8 @@
  * architecture and seek bar match the complete 1:40 sequence.
  */
 
-export const TOTAL_DURATION = 108.5; // ~1:48.5 (Panels 1–8 active; P8 = 10.0s)
-export const ACTIVE_DURATION = 71.5; // Panels 1–8 implemented!
+export const TOTAL_DURATION = 108.5; // ~1:48.5 (Panels 1–10 active)
+export const ACTIVE_DURATION = 91.5; // Panels 1–10 implemented!
 
 export const PANELS = [
   {
@@ -88,8 +88,8 @@ export const PANELS = [
     title: 'Orbit around the slipper',
     start: 71.5,
     end: 83.5,
-    implemented: false,
-    cutAtEnd: false,
+    implemented: true,
+    cutAtEnd: true, // blind-spot cut from picking_up crouch to Prince standing with slipper
     rubric: ['orbit', 'specular', 'transparency'],
   },
   {
@@ -97,7 +97,7 @@ export const PANELS = [
     title: 'The prince holds the slipper',
     start: 83.5,
     end: 91.5,
-    implemented: false,
+    implemented: true,
     cutAtEnd: false,
     rubric: ['zoom in', 'cinematography', 'diffuse'],
   },

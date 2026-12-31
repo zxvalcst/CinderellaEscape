@@ -292,7 +292,16 @@ export function setupCourtyardLighting(scene, courtyardRoot) {
    */
   function updateAtTime(
     timeSec,
-    { doorOpen = 0, clockPulse = 0, slipperActive = false, slipperPos = null, slipperIntensity = 6.5, princeArchKey = 0, carriagePos = null } = {}
+    {
+      doorOpen = 0,
+      clockPulse = 0,
+      slipperActive = false,
+      slipperPos = null,
+      slipperIntensity = 6.5,
+      slipperLightOffset = null,
+      princeArchKey = 0,
+      carriagePos = null,
+    } = {}
   ) {
     if (!nightGroup.visible) return;
     for (const pt of torchLights) {
@@ -309,7 +318,15 @@ export function setupCourtyardLighting(scene, courtyardRoot) {
     doorwayGlow.intensity = 6 + doorOpen * 62 + clockPulse * 24;
     archPrinceKey.intensity = princeArchKey;
     if (slipperActive && slipperPos) {
-      slipperLight.position.set(slipperPos.x + 0.35, slipperPos.y + 0.45, slipperPos.z + 0.25);
+      if (slipperLightOffset) {
+        slipperLight.position.set(
+          slipperPos.x + slipperLightOffset.x,
+          slipperPos.y + slipperLightOffset.y,
+          slipperPos.z + slipperLightOffset.z
+        );
+      } else {
+        slipperLight.position.set(slipperPos.x + 0.35, slipperPos.y + 0.45, slipperPos.z + 0.25);
+      }
       slipperLight.intensity = slipperIntensity;
     } else {
       slipperLight.intensity = 0;

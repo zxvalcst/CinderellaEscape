@@ -137,6 +137,19 @@
   - **Mounted soldier hidden until Panel 11 (`src/main.js`, `src/actors/timelineActors.js`):** Set `soldier.visible = false` on load, changed the evaluator visibility rule to `!inPassage && ctx.panel.id >= 11`, and gated `soldierEntry` animation updates behind `t >= p11Panel.start` so the mounted soldier no longer appears in the courtyard before Panel 11.
   - Rebuilt (`npm run build` passed in `1.56s`) and visually verified 10 screenshots (`t = 2.0, 6.5, 7.0, 7.3, 41.9, 42.6, 44.5, 46.2, 64.5, 69.5`) with zero console errors.
 
+- **Session 15 (Panels 9 & 10 built & visually verified; Panels 1–8 untouched):**
+  - `src/timeline/panels.js`: set `implemented: true` on Panels 9 (`71.5–83.5s`, `cutAtEnd: true`) and 10 (`83.5–91.5s`); updated `ACTIVE_DURATION = 91.5s`.
+  - `src/lighting/courtyardLighting.js`: added optional `slipperLightOffset` param to `updateAtTime()` so Panel 9's specular sparkle gently orbits around the crystal slipper and Panel 10 illuminates the held slipper cleanly.
+  - `src/actors/timelineActors.js`:
+    - **Panel 9a (`71.5–81.2s`):** Slipper stays settled on `Landing_2` (`0.12, 5.015, -48.10`); orbiting `slipperLight` lowered to `1.8` so crystal glints pop cleanly against the stone without bleaching it; Prince placed at `z = -51.35` to compensate for `walk_to_stop`'s baked `+1.45 m` local Y hips offset (left untouched for P1–P8) so his body stays completely clear of the entire 360° orbit.
+    - **Panel 9b (`81.2–83.5s`):** Plays `picking_up` into its lowest crouch (`0.35 → 2.85s`) from a rear-3/4 blind spot right before the Panel 10 cut.
+    - **Panel 10 (`83.5–91.5s`):** Blind-spot reveal with Prince standing upright in `goalkeeper_idle` (`z = -48.55`), holding the glass slipper horizontally in world space (composed quaternion from `mixamorigLeftHand`/`mixamorigRightHand` midpoint + `(0.01, 0.045, 0.055)`) with full side-profile bridging cleanly across both gloved hands (zero permanent reparenting so backward seeking restores it to `Landing_2`).
+  - `src/camera/shots.js`:
+    - **Panel 9a (`71.5–81.2s`):** Steep overhead 360° orbit (`r = 0.90 m, h = 2.08 m, fov = 40°, near = 0.25`, distance `~2.27 m` matching `docs/refs/panel09_slippers_orbit_scene.png`).
+    - **Panel 9b (`81.2–83.5s`):** Rear-3/4 blind-spot shot framing the full `picking_up` crouch silhouette cleanly clear of the HUD.
+    - **Panel 10 (`83.5–91.5s`):** Front torso-up medium shot (`fov = 38 → 26`) zooming slowly onto the held glass slipper (`83.5–87.2s`), then tilting upward to Prince's chest/shoulders-up portrait looking toward the departed carriage (`87.2–91.5s`, `fov = 26 → 28`, generous headroom). Hold pose updated for Panels 11–12 placeholder.
+  - Rebuilt (`npm run build` passed in `1.70s`) and visually verified Panel 8 regression (`71.4`), Panel 9 orbit (`71.8, 74.2, 76.5, 78.8`), Panel 9b `picking_up` (`81.8, 83.2`), Panel 10 (`83.8, 86.8, 89.0, 91.2`), and backward seek (`91.2 → 75.0`) with zero console errors.
+
 ## Next
 - Build Panels 9–12 (orbit around slipper, Prince holds slipper, mounted soldiers chase, ending) and run a full continuous playback check (`0 → 108.5s`).
 

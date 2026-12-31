@@ -440,6 +440,9 @@ export function createTimelineDirector({
 
   const princeToeL = prince?.getObjectByName('mixamorigLeftToeBase') ?? null;
   const princeToeR = prince?.getObjectByName('mixamorigRightToeBase') ?? null;
+  const princeHandL = prince?.getObjectByName('mixamorigLeftHand') ?? null;
+  const princeHandR = prince?.getObjectByName('mixamorigRightHand') ?? null;
+  const princeHeadBone = prince?.getObjectByName('mixamorigHead') ?? null;
   const princeRestToeOffset = prince ? 1.50 * prince.scale.y : 0.016;
 
   // Dynamically measure Prince standard_run stride speed & cycle length (works for ANY treadmill clip!)
@@ -555,8 +558,16 @@ export function createTimelineDirector({
   // rim lamps reach r=7.57) staying at r >= 10.6 m, then exits dead-center through the open
   // iron gate (Gate_Left/Right inner edges at x=±4.39, z=9.46..14.1) onto Long_Road (+Z)!
   const p8Panel = getPanelById(8);
+  const p9Panel = getPanelById(9);
+  const p10Panel = getPanelById(10);
   const p11Panel = getPanelById(11);
   const p8Start = p8Panel.start;                // 61.5s
+  const p9Start = p9Panel.start;                // 71.5s
+  const p9End = p9Panel.end;                    // 83.5s
+  const p9OrbitEnd = p9Start + 9.7;             // 81.2s: 360° steep overhead orbit -> blind-spot picking_up
+  const p10Start = p10Panel.start;              // 83.5s
+  const p10End = p10Panel.end;                  // 91.5s
+  const p10SlipperZoomEnd = p10Start + 3.7;     // 87.2s: slow zoom onto held slipper -> tilt up to face
   const p8End = p8Panel.end;                    // 71.5s
   const p8Dur = p8End - p8Start;                // 10.0s
   const p8WindowCutEnd = p8Start + 2.4;         // 63.9s: carriage pulls away from oval window camera
@@ -651,6 +662,14 @@ export function createTimelineDirector({
     p8End,
     p8WindowCutEnd,
     p8WideCutEnd,
+    p9Start,
+    p9OrbitEnd,
+    p9End,
+    p10Start,
+    p10SlipperZoomEnd,
+    p10End,
+    princeHeadPos: new THREE.Vector3(0, 6.65, -48.95),
+    princeHoldSlipperPos: new THREE.Vector3(0, 6.2, -48.55),
     carriagePos: carriageHomePos.clone(),
     carriageYaw: carriageHomeYaw,
     doorOpen: 0,
@@ -664,6 +683,18 @@ export function createTimelineDirector({
 
   const pTmp = new THREE.Vector3();
   const tanTmp = new THREE.Vector3();
+  const handLTmp = new THREE.Vector3();
+  const handRTmp = new THREE.Vector3();
+  const heldQuatTmp = new THREE.Quaternion();
+  // Compose in world space from the verified upright pose (opening +Z, heel +Y, toe -Y):
+  //   1) rotate +90° around world Y so the iconic side profile faces the camera (+Z)
+  //   2) tilt +0.68π (~122°) CCW around world Z so heel sits left (9 o'clock) & toe right (3 o'clock),
+  //      resting horizontally across both gloved hands!
+  const heldQuatBase = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.18, Math.PI * 0.48, Math.PI * 0.44));
+  const heldQuatSide = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI * 0.5);
+  const heldQuatTilt = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), Math.PI * 0.68);
+  const heldQuatFinal = heldQuatTilt.clone().multiply(heldQuatSide).multiply(heldQuatBase);
+  const slipperLightOffsetTmp = new THREE.Vector3();
 
   // Exact world-facing offsets measured from retargeted FBX pelvis quaternions:
   //   running_to_turn ends at yaw +165.9°
@@ -782,12 +813,13 @@ export function createTimelineDirector({
     const inPassage = t >= p4Start && t < p4End;
     state.inPassage = inPassage;
     let slipperIntensity = 6.5;
+    let slipperLightOffset = null;
     if (inPassage) {
       slipperFall.setVisible(false);
       state.slipperActive = false;
       state.slipperLocalTime = 0;
       state.p5SlipperSettled = false;
-    } else if (t >= p5Start) {
+    } else if (t >= p5Start && t < p10Start) {
       ensureSlipperConfig('p5');
       const localSlipperT = Math.min(p5SlipperSettleDur, t - p5Start);
       slipperFall.setVisible(true);
@@ -796,7 +828,28 @@ export function createTimelineDirector({
       state.slipperLocalTime = localSlipperT;
       state.p5SlipperSettled = t >= p5Start + p5SlipperSettleDur;
       state.slipperPos.copy(slipperFall.object.position);
-      slipperIntensity = t < p5HoldEnd ? 2.6 : t < p5PullbackEnd ? 3.2 : 4.5;
+      if (t >= p9Start) {
+        if (t < p9OrbitEnd) {
+          // Orbit a subtle specular highlight around the crystal slipper during the 360° orbit
+          const uOrb = (t - p9Start) / Math.max(0.1, p9OrbitEnd - p9Start);
+          const ang = Math.PI * 0.35 + uOrb * Math.PI * 2 + 0.65;
+          slipperLightOffsetTmp.set(Math.cos(ang) * 0.55, 0.52, Math.sin(ang) * 0.55);
+          slipperLightOffset = slipperLightOffsetTmp;
+          slipperIntensity = 1.8; // crisp specular glints without bleaching the floor behind the glass
+        } else {
+          slipperIntensity = 2.2;
+        }
+      } else {
+        slipperIntensity = t < p5HoldEnd ? 2.6 : t < p5PullbackEnd ? 3.2 : 4.5;
+      }
+    } else if (t >= p10Start) {
+      // Positioned in world space directly between Prince's hands after mixer evaluation below
+      slipperFall.setVisible(true);
+      state.slipperActive = true;
+      state.p5SlipperSettled = true;
+      slipperLightOffsetTmp.set(0.28, 0.38, 0.58);
+      slipperLightOffset = slipperLightOffsetTmp;
+      slipperIntensity = 3.8;
     } else if (t >= path.slipperDetachT) {
       ensureSlipperConfig('p3');
       const localSlipperT = t - path.slipperDetachT;
@@ -842,6 +895,7 @@ export function createTimelineDirector({
       slipperActive: state.slipperActive,
       slipperPos: state.slipperPos,
       slipperIntensity,
+      slipperLightOffset,
       princeArchKey,
       carriagePos: state.carriagePos,
     });
@@ -1260,8 +1314,8 @@ export function createTimelineDirector({
         groundByToes(prince, princeToeL, princeToeR, py, princeRestToeOffset, { preventFloat: false });
         state.princePos.copy(prince.position);
         state.princeYaw = 0;
-      } else {
-        // Panel 7 (54.0–64.0s): keeps coming down but slows & pauses ABOVE the slipper (-48.10)!
+      } else if (t < p9Start) {
+        // Panel 7–8 (51.5–71.5s): keeps coming down but slows & pauses ABOVE the slipper (-48.10)!
         prince.visible = true;
         state.princeVisible = true;
         const local = t - p7Start;
@@ -1301,6 +1355,95 @@ export function createTimelineDirector({
         groundByToes(prince, princeToeL, princeToeR, prince.position.y, princeRestToeOffset, { preventFloat: false });
         state.princePos.copy(prince.position);
         state.princeYaw = 0;
+      } else if (t < p9OrbitEnd) {
+        // Panel 9a (71.5–81.2s): walk_to_stop retains ~1.45 m baked forward hips offset (untouched for P1–P8!),
+        // so placing root at z = -51.35 keeps Prince's actual body near z = -49.90 — completely clear of the
+        // entire 360° overhead orbit around the slipper at -48.10!
+        prince.visible = true;
+        state.princeVisible = true;
+        const pz = -51.35;
+        const py = colliders.sampleStairY(0, pz, 16);
+        prince.rotation.y = 0;
+        prince.position.set(0, py, pz);
+        setMixerClipTime(princeEntry, 'walk_to_stop', 1.6, { loop: false });
+        groundByToes(prince, princeToeL, princeToeR, py, princeRestToeOffset);
+        state.princePos.copy(prince.position);
+        state.princeYaw = 0;
+      } else if (t < p10Start) {
+        // Panel 9b (81.2–83.5s): blind-spot picking_up crouch down over the slipper on Landing_2
+        prince.visible = true;
+        state.princeVisible = true;
+        const local = t - p9OrbitEnd;
+        const dur = Math.max(0.1, p10Start - p9OrbitEnd);
+        const u = Math.min(1, local / dur);
+        const pz = THREE.MathUtils.lerp(-49.05, -48.68, smoothstep(0, 0.45, u));
+        const px = 0.08;
+        const py = colliders.sampleStairY(px, pz, 16);
+        prince.rotation.y = 0;
+        prince.position.set(px, py, pz);
+        // Play picking_up into its lowest crouch/reach phase (blind spot right before Panel 10 cut!)
+        const pickTime = Math.min(2.85, 0.35 + u * 2.5);
+        if (local < 0.22) {
+          setMixerBlend(princeEntry, 'walk_to_stop', 1.6, 'picking_up', pickTime, local / 0.22, { loopA: false, loopB: false });
+        } else {
+          setMixerClipTime(princeEntry, 'picking_up', pickTime, { loop: false });
+        }
+        groundByToes(prince, princeToeL, princeToeR, py, princeRestToeOffset, { preventFloat: false });
+        state.princePos.copy(prince.position);
+        state.princeYaw = 0;
+      } else {
+        // Panel 10+ (83.5s+): blind-spot reveal! Prince stands upright on Landing_2 holding the
+        // glass slipper between both hands using goalkeeper_idle (pure-time world attachment).
+        prince.visible = true;
+        state.princeVisible = true;
+        const local = t - p10Start;
+        const px = 0.0;
+        const pz = -48.55;
+        const py = colliders.sampleStairY(px, pz, 16);
+        prince.rotation.y = 0;
+        prince.position.set(px, py, pz);
+        // Start mid-pose in goalkeeper_idle with subtle breathing motion
+        setMixerClipTime(princeEntry, 'goalkeeper_idle', 0.4 + local * 0.65, { loop: true });
+        groundByToes(prince, princeToeL, princeToeR, py, princeRestToeOffset);
+        prince.updateMatrixWorld(true);
+
+        if (princeHandL && princeHandR) {
+          princeHandL.getWorldPosition(handLTmp);
+          princeHandR.getWorldPosition(handRTmp);
+          state.princeHoldSlipperPos.copy(handLTmp).add(handRTmp).multiplyScalar(0.5);
+          state.princeHoldSlipperPos.x += 0.01;
+          state.princeHoldSlipperPos.y += 0.045;
+          state.princeHoldSlipperPos.z += 0.055;
+        } else {
+          state.princeHoldSlipperPos.set(px, py + 1.18, pz + 0.38);
+        }
+
+        if (princeHeadBone) {
+          princeHeadBone.getWorldPosition(state.princeHeadPos);
+          state.princeHeadPos.y += 0.08;
+        } else {
+          state.princeHeadPos.set(px, py + 1.62, pz);
+        }
+
+        slipperFall.object.position.copy(state.princeHoldSlipperPos);
+        slipperFall.object.quaternion.copy(heldQuatFinal);
+        slipperFall.object.updateMatrixWorld(true);
+
+        state.slipperPos.copy(state.princeHoldSlipperPos);
+        state.princePos.copy(prince.position);
+        state.princeYaw = 0;
+
+        // Refresh sparkle light immediately onto held slipper world position for this frame!
+        lighting?.updateAtTime(t, {
+          doorOpen,
+          clockPulse,
+          slipperActive: true,
+          slipperPos: state.slipperPos,
+          slipperIntensity,
+          slipperLightOffset,
+          princeArchKey: 18,
+          carriagePos: state.carriagePos,
+        });
       }
     }
 
