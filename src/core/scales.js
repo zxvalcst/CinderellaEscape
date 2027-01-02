@@ -29,7 +29,7 @@ export const MODEL_SCALES = {
   castle_courtyard: 1.0,
   castle_passage: 1.0, // to be refined when assembling Panel 4 interior
   horse_white: 1.0,
-  soldier_horse: 1.0,
+  soldier_horse: 1.85, // matches white horse (~1.81 m ears, ~2.50 m rider head, ~3.68 m spear tip < 6.45 m gate)
   carriage_door: TARGET_METRICS.carriageScale,
   carriage_driving: TARGET_METRICS.carriageScale,
   gold_pumpkin: TARGET_METRICS.carriageScale,
@@ -42,7 +42,7 @@ export const MODEL_SCALE_NOTES = {
   castle_courtyard: 'Already ~1 m units (fountain Ø13.8 m, stairs 9 m wide)',
   castle_passage: 'Raw 67.5×38.3×72.4 (refine interior scale in Panel 4)',
   horse_white: 'Native meters (1.85 m tall)',
-  soldier_horse: 'Native meters (1.86 m tall)',
+  soldier_horse: 'Scaled 1.85× to match white horses & rider height (~2.5 m)',
   carriage_door: 'Default 3.8× (test 3.5–4.0×)',
   carriage_driving: 'Default 3.8× (Drive clip merged onto carriage_door)',
   gold_pumpkin: 'Default 3.8× (left+right doors, no wheels)',

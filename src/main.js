@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { ASSET_MAP } from './core/assetManifest.js';
 import { loadModel } from './core/loaders.js';
 import { MODEL_SCALES } from './core/scales.js';
@@ -31,6 +32,7 @@ import { TimelineEngine } from './timeline/engine.js';
 const canvas = document.getElementById('canvas');
 const loadingEl = document.getElementById('loading');
 const loadingText = document.getElementById('loading-text');
+const fadeOverlay = document.getElementById('fade-overlay');
 const statsEl = document.getElementById('stats');
 const btnPlay = document.getElementById('btn-play');
 const btnRestart = document.getElementById('btn-restart');
@@ -249,17 +251,49 @@ async function init() {
     groundObject(horseB, colliders.sampleGroundY(horseB.position.x, horseB.position.z));
     scene.add(horseB);
 
-    // Soldier + horse at 1× scale (hidden until Panel 11!)
-    loadingText.textContent = 'Loading mounted soldier (1×)…';
+    // Mounted soldiers (9 SkeletonUtils clones matching panel11_soldiers_chasing.png; hidden until P11!)
+    loadingText.textContent = 'Loading mounted soldiers (1.85×, 9 riders)…';
     const soldierData = await loadModel(ASSET_MAP.get('soldier_horse'));
-    const soldier = soldierData.root;
-    soldier.scale.setScalar(MODEL_SCALES.soldier_horse);
-    enableShadows(soldier);
-    soldier.position.set(-7.8, 0, -21.5);
-    soldier.rotation.y = Math.PI * 0.35;
-    groundObject(soldier, colliders.sampleGroundY(soldier.position.x, soldier.position.z));
-    soldier.visible = false;
-    scene.add(soldier);
+    const SOLDIER_COUNT = 9;
+    const soldiers = [];
+    for (let i = 0; i < SOLDIER_COUNT; i++) {
+      const clone = i === 0 ? soldierData.root : SkeletonUtils.clone(soldierData.root);
+      clone.scale.setScalar(MODEL_SCALES.soldier_horse);
+      enableShadows(clone);
+      clone.visible = false;
+      scene.add(clone);
+      soldiers.push(clone);
+    }
+
+    // Soft pale-blue glow sprite + subtle point light marking the fleeing carriage in Panel 12
+    const glowCanvas = document.createElement('canvas');
+    glowCanvas.width = 128;
+    glowCanvas.height = 128;
+    const gctx = glowCanvas.getContext('2d');
+    const grad = gctx.createRadialGradient(64, 64, 2, 64, 64, 62);
+    grad.addColorStop(0.0, 'rgba(220, 242, 255, 1.0)');
+    grad.addColorStop(0.28, 'rgba(116, 185, 255, 0.85)');
+    grad.addColorStop(0.65, 'rgba(64, 138, 255, 0.25)');
+    grad.addColorStop(1.0, 'rgba(32, 90, 255, 0.0)');
+    gctx.fillStyle = grad;
+    gctx.fillRect(0, 0, 128, 128);
+    const blueGlowTex = new THREE.CanvasTexture(glowCanvas);
+    const blueGlowMat = new THREE.SpriteMaterial({
+      map: blueGlowTex,
+      color: 0xa8d8ff,
+      transparent: true,
+      opacity: 0,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    const carriageBlueGlow = new THREE.Sprite(blueGlowMat);
+    carriageBlueGlow.scale.set(9.5, 9.5, 1);
+    carriageBlueGlow.visible = false;
+    scene.add(carriageBlueGlow);
+
+    const carriageBlueLight = new THREE.PointLight(0x74b9ff, 0, 32, 1.2);
+    carriageBlueLight.visible = false;
+    scene.add(carriageBlueLight);
 
     // Cinderella normalized to 1.65 m
     loadingText.textContent = 'Loading Cinderella (1.65 m) & retargeted clips…';
@@ -303,8 +337,10 @@ async function init() {
       horseAClips: horseData.animations,
       horseB,
       horseBClips: horseDataB.animations,
-      soldier,
+      soldiers,
       soldierClips: soldierData.animations,
+      carriageBlueGlow,
+      carriageBlueLight,
       carriageRoot,
       carriageClips: carriage.clips,
       cabinClip,
@@ -324,7 +360,8 @@ async function init() {
 
     timeline.addEvaluator((ctx) => {
       const inPassage = ctx.panel.id === 4;
-      soldier.visible = !inPassage && ctx.panel.id >= 11;
+      const showSoldiers = !inPassage && ctx.panel.id >= 11;
+      for (const s of soldiers) s.visible = showSoldiers;
       if (inPassage !== lastInPassage) {
         lastInPassage = inPassage;
         passage?.setVisible(inPassage);
@@ -343,6 +380,9 @@ async function init() {
       }
       const actorState = director.update(ctx);
       shotCam.update(ctx, actorState);
+      if (fadeOverlay) {
+        fadeOverlay.style.opacity = String(actorState.fadeOpacity ?? 0);
+      }
     });
 
     // Keep cabinClip.js manual test working via K (seat/unseat) and B (outline)

@@ -254,6 +254,12 @@ export function setupCourtyardLighting(scene, courtyardRoot) {
   archPrinceKey.position.set(-2.2, 13.6, -68.2);
   nightGroup.add(archPrinceKey);
 
+  // Subtle warm-silver gate chase fill active only during Panels 11–12 so dark
+  // soldier uniforms/horses read clearly charging out past the glowing fountain
+  const gateChaseFill = new THREE.PointLight(0xffdfb0, 0, 36, 1.3);
+  gateChaseFill.position.set(0, 5.2, 12.2);
+  nightGroup.add(gateChaseFill);
+
   scene.add(nightGroup);
 
   // Studio inspection group (bright neutral lights)
@@ -301,6 +307,7 @@ export function setupCourtyardLighting(scene, courtyardRoot) {
       slipperLightOffset = null,
       princeArchKey = 0,
       carriagePos = null,
+      gateChaseIntensity = 0,
     } = {}
   ) {
     if (!nightGroup.visible) return;
@@ -317,6 +324,7 @@ export function setupCourtyardLighting(scene, courtyardRoot) {
     }
     doorwayGlow.intensity = 6 + doorOpen * 62 + clockPulse * 24;
     archPrinceKey.intensity = princeArchKey;
+    gateChaseFill.intensity = gateChaseIntensity;
     if (slipperActive && slipperPos) {
       if (slipperLightOffset) {
         slipperLight.position.set(

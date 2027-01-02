@@ -160,8 +160,15 @@
     - **Panel 10 rise transition (`77.2–78.65s`):** Blended `kneel` (`0.42 → 1.0`, lowest hips pose sampled dynamically) into `goalkeeper_idle` over `1.45s` while keeping the slipper cradled between both gloved hands, so the cut reveals Prince rising smoothly from a slight kneel to standing upright (`pos.z` widened slightly to `2.42`, `fov 42 → 26`).
   - Rebuilt (`npm run build` passed in `2.14s`) and visually verified screenshots across `t = 37.2, 38.5, 44.0, 45.8, 56.0, 71.4, 71.8, 73.0, 74.2, 74.4, 74.9, 75.4, 75.8, 76.5, 77.16, 77.24, 77.6, 78.0, 78.6` with zero console errors.
 
+- **Session 17 (Panels 11 & 12 implemented; all 12/12 panels active; build passed, browser subagent skipped per user instruction):**
+  - Verified `soldier_horse.glb` joints/bounds: forward axis is `+Z` (`rotation.y = 0` charges south through gate), `Run` duration `0.433s`, horse ears raw `~0.98 m` / rider head `~1.35 m` / spear `~1.99 m`, so set `MODEL_SCALES.soldier_horse = 1.85` (`~1.81 m` horse height matching `horse_white_v2.glb`, `~2.50 m` rider head, `< 6.45 m` gate).
+  - Updated `src/timeline/panels.js` (`implemented: true` on P11–P12, `ACTIVE_DURATION = 102.2s`), `src/core/scales.js`, and added `#fade-overlay` in `index.html` (title/subtitle updated to Panels 1–12).
+  - Cloned 9 independent mounted soldiers via `SkeletonUtils.clone()` in `src/main.js`, added `gateChaseFill` in `src/lighting/courtyardLighting.js`, added distant pale-blue carriage glow sprite/light & pure-time `#fade-overlay` opacity, and wired V-wedge cavalry formation (matching `docs/refs/panel11_soldiers_chasing.png`) + exact `1.0×` native `Run` clip speed + 4-hoof grounding (`groundHorseByHooves`) in `src/actors/timelineActors.js`.
+  - Implemented Panel 11 (`85.2–95.2s`, low gate framing → west clear-lane yaw pan with decaying hoofbeat roll shake) and Panel 12 (`95.2–102.2s`, exact handoff from P11 end → fast-lift wide crane-up, pitch-down, zoom-out framing palace, receding soldiers, and distant blue carriage light) in `src/camera/shots.js`.
+  - Rebuilt (`npm run build` passed in `1.92s`) and verified all geometric clearances mathematically (`minRiderCenterDist = 1.54 m`, `gateClearance = 0.80 m`, `lampClearance = 1.89 m`, `fountainRimClearance = 2.28 m`, `roadEndMargin = 5.20 m`). Browser screenshot check was skipped per user instruction.
+
 ## Next
-- Build Panels 11 & 12 (mounted soldiers chase, ending) and run a full continuous playback check (`0 → 102.2s`).
+- Visually review Panels 11 & 12 live in the browser (`0:00 → 1:42.2`) to fine-tune framing, horse brightness, blue carriage glow size, and Panel 11/12 continuous playback.
 
 ## Known problems
 - Panel 7 has no scripted camera collision since the fountain shot was removed. `AGENTS.md` and the rubric still require a visible collision.

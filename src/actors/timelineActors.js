@@ -345,8 +345,11 @@ export function createTimelineDirector({
   horseAClips,
   horseB,
   horseBClips,
-  soldier,
-  soldierClips,
+  soldier = null,
+  soldiers = null,
+  soldierClips = [],
+  carriageBlueGlow = null,
+  carriageBlueLight = null,
   carriageRoot,
   carriageClips = [],
   cabinClip = null,
@@ -369,7 +372,55 @@ export function createTimelineDirector({
   const princeEntry = prince ? makeMixerEntry(prince, princeProcessedClips, ['standard_run']) : null;
   const horseAEntry = makeMixerEntry(horseA, horseAClips);
   const horseBEntry = makeMixerEntry(horseB, horseBClips);
-  const soldierEntry = makeMixerEntry(soldier, soldierClips);
+  const soldierList = Array.isArray(soldiers) && soldiers.length > 0
+    ? soldiers
+    : (soldier ? [soldier] : []);
+  const soldierEntries = soldierList.map((s) => ({
+    entry: makeMixerEntry(s, soldierClips),
+    root: s,
+    hooves: [
+      s.getObjectByName('front_leg_leaf_l'),
+      s.getObjectByName('front_leg_leaf_r'),
+      s.getObjectByName('back_leg_leaf_l'),
+      s.getObjectByName('back_leg_leaf_r'),
+    ].filter(Boolean),
+  }));
+  // V-wedge cavalry formation matching docs/refs/panel11_soldiers_chasing.png:
+  //   - All 9 riders fit comfortably through the open gate (±4.39 m) & road lamps (±5.48 m)
+  //   - Rear row starts cleanly south of Fountain_Basin (maxZ = -4.55)
+  //   - Minimum center-to-center spacing >= 1.85 m (> 2x width 0.88 m, zero clipping!)
+  const SOLDIER_FORMATION = [
+    { x: 0.00,  dz: 0.00,  phase: 0.00 }, // 0: lead center
+    { x: -1.60, dz: -1.05, phase: 0.17 }, // 1: front inner left
+    { x: 1.60,  dz: -1.10, phase: 0.31 }, // 2: front inner right
+    { x: -3.15, dz: -2.05, phase: 0.09 }, // 3: front outer left
+    { x: 3.15,  dz: -2.15, phase: 0.24 }, // 4: front outer right
+    { x: -2.30, dz: -3.45, phase: 0.36 }, // 5: rear left
+    { x: -0.78, dz: -3.80, phase: 0.12 }, // 6: rear mid-left
+    { x: 0.78,  dz: -3.75, phase: 0.29 }, // 7: rear mid-right
+    { x: 2.30,  dz: -3.50, phase: 0.05 }, // 8: rear right
+  ];
+  const _hoofTmp = new THREE.Vector3();
+  function groundHorseByHooves(root, hooves, groundY) {
+    root.position.y = groundY;
+    root.updateMatrixWorld(true);
+    if (!hooves || hooves.length === 0) return;
+    let minY = Infinity;
+    for (const h of hooves) {
+      h.getWorldPosition(_hoofTmp);
+      if (_hoofTmp.y < minY) minY = _hoofTmp.y;
+    }
+    if (!Number.isFinite(minY)) return;
+    const delta = groundY - minY;
+    // Never let any hoof sink below ground; softly clamp mid-air gallop suspension so nobody floats
+    if (delta > 0) {
+      root.position.y += Math.min(0.45, delta);
+      root.updateMatrixWorld(true);
+    } else if (delta < -0.18) {
+      root.position.y += Math.max(-0.22, delta + 0.10);
+      root.updateMatrixWorld(true);
+    }
+  }
   const carriageEntry = carriageRoot && carriageClips.length > 0
     ? makeMixerEntry(carriageRoot, carriageClips.filter((c) => c.name !== 'Drive'))
     : null;
@@ -655,6 +706,13 @@ export function createTimelineDirector({
   const p9Panel = getPanelById(9);
   const p10Panel = getPanelById(10);
   const p11Panel = getPanelById(11);
+  const p12Panel = getPanelById(12);
+  const p11Start = p11Panel.start;              // 85.2s
+  const p11End = p11Panel.end;                  // 95.2s
+  const p12Start = p12Panel.start;              // 95.2s
+  const p12End = p12Panel.end;                  // 102.2s
+  const p11LeadStartZ = 1.5;                    // rear row starts at z=-2.3 (>2.2m clear of Fountain_Basin -4.55)
+  const p11SoldierSpeed = 7.8;                  // m/s: reaches +79.5m (P11) -> +134.1m (P12, inside Long_Road maxZ=165)
   const p8Start = p8Panel.start;                // 61.5s
   const p9Start = p9Panel.start;                // 71.5s
   const p9End = p9Panel.end;                    // 77.2s
@@ -774,6 +832,14 @@ export function createTimelineDirector({
     p10Start,
     p10SlipperZoomEnd,
     p10End,
+    p11Start,
+    p11End,
+    p12Start,
+    p12End,
+    soldierLeadPos: new THREE.Vector3(0, 0, p11LeadStartZ),
+    soldierCenterPos: new THREE.Vector3(0, 0, p11LeadStartZ - 1.9),
+    carriageBlueGlow: 0,
+    fadeOpacity: 0,
     princeHeadPos: new THREE.Vector3(0, 6.65, -48.95),
     princeHoldSlipperPos: new THREE.Vector3(0, 6.2, -48.55),
     carriagePos: carriageHomePos.clone(),
@@ -829,22 +895,33 @@ export function createTimelineDirector({
   function update(ctx) {
     const t = ctx.time;
 
-    // 1. Carriage & horses position (stationary in P1–P7; galloping around fountain & out gate in P8)
+    // 1. Carriage & horses position:
+    //    - P1–P7: stationary at home in front of stairs
+    //    - P8–P10: sweeps counter-clockwise around fountain & exits gate onto Long_Road
+    //    - P11–P12: continues far down Long_Road (z = 112 -> 156 m) ahead of chasing soldiers,
+    //      glowing as a small pale-blue point of light in Panel 12!
     let carriageDist = 0;
     let horsesGalloping = false;
-    if (t >= p8Start) {
+    const inChaseEnding = t >= p11Start;
+    if (inChaseEnding) {
+      horsesGalloping = true;
+    } else if (t >= p8Start) {
       const localP8 = Math.min(p8Dur, t - p8Start);
       const u = Math.max(0, Math.min(1, localP8 / p8Dur));
-      // Smooth ease-in launch from standstill, then brisk gallop straight out the gate
-      const easeU = u < 0.18 ? (u * u) / (0.18 * 1.82) : (0.18 + (u - 0.18) * 1.0) / 1.0;
       const travelU = Math.min(1, Math.pow(u, 1.32));
-      void easeU;
       carriageDist = travelU * p8MaxCarDist;
       horsesGalloping = localP8 > 0.05;
     }
 
     if (carriageRoot) {
-      if (t >= p8Start) {
+      if (inChaseEnding) {
+        const chaseU = Math.max(0, Math.min(1, (t - p11Start) / Math.max(0.1, p12End - p11Start)));
+        const farZ = THREE.MathUtils.lerp(112.0, 156.0, chaseU); // white horses 3.8m ahead <= 159.8 < 165!
+        const carY = colliders.sampleGroundY(0.0, farZ, 12);
+        carriageRoot.position.set(0.0, carY, farZ);
+        carriageRoot.rotation.y = 0.0; // straight south (+Z) down Long_Road
+        carriageDist = panel8CurveLen + (farZ - 42.0);
+      } else if (t >= p8Start) {
         const sCar = Math.max(0, Math.min(0.999, carriageDist / panel8CurveLen));
         panel8Curve.getPointAt(sCar, pTmp);
         panel8Curve.getTangentAt(sCar, tanTmp);
@@ -867,8 +944,20 @@ export function createTimelineDirector({
       carriageDriveMixer.setTime(wheelTime);
     }
 
-    // Horses: idle beside carriage in P1–P7; galloping 3.8 m ahead along spline in P8
-    if (t >= p8Start && horsesGalloping) {
+    // Horses: idle beside carriage in P1–P7; galloping 3.8 m ahead along spline in P8+;
+    // straight ahead on Long_Road in P11–P12 (exact 1.0x native Run_Gallop speed!)
+    if (inChaseEnding) {
+      const horseZ = state.carriagePos.z + horseHomeOffset;
+      const ax = -horseLatOffset;
+      const bx = horseLatOffset;
+      horseA.position.set(ax, colliders.sampleGroundY(ax, horseZ, 12), horseZ);
+      horseA.rotation.y = 0.0;
+      horseB.position.set(bx, colliders.sampleGroundY(bx, horseZ, 12), horseZ);
+      horseB.rotation.y = 0.0;
+      const gallopT = Math.max(0, t - p8Start);
+      setMixerClipTime(horseAEntry, 'Run_Gallop', gallopT, { loop: true });
+      setMixerClipTime(horseBEntry, 'Run_Gallop', gallopT + 0.35, { loop: true });
+    } else if (t >= p8Start && horsesGalloping) {
       const sHorse = Math.max(0, Math.min(0.999, (carriageDist + horseHomeOffset) / panel8CurveLen));
       panel8Curve.getPointAt(sHorse, pTmp);
       panel8Curve.getTangentAt(sHorse, tanTmp);
@@ -902,9 +991,43 @@ export function createTimelineDirector({
       setMixerClipTime(horseAEntry, 'Idle', t, { loop: true });
       setMixerClipTime(horseBEntry, 'Idle', t + 1.15, { loop: true });
     }
-    if (t >= p11Panel.start) {
-      setMixerClipTime(soldierEntry, 'Idle', t + 0.4, { loop: true });
+
+    // Mounted soldiers (Panels 11–12): exact 1.0x native `Run` clip speed (0.433s loop)
+    // Gallop in V-wedge formation south (+Z) through open iron gate down Long_Road
+    if (inChaseEnding) {
+      const localChase = Math.max(0, t - p11Start);
+      const leadZ = p11LeadStartZ + localChase * p11SoldierSpeed;
+      for (let i = 0; i < soldierEntries.length; i++) {
+        const sObj = soldierEntries[i];
+        const cfg = SOLDIER_FORMATION[i % SOLDIER_FORMATION.length];
+        const sx = cfg.x;
+        const sz = leadZ + cfg.dz;
+        const gy = colliders.sampleGroundY(sx, sz, 12);
+        sObj.root.position.set(sx, gy, sz);
+        sObj.root.rotation.y = 0.0; // verified +Z forward axis in soldier_horse.glb!
+        setMixerClipTime(sObj.entry, 'Run', localChase + cfg.phase, { loop: true });
+        groundHorseByHooves(sObj.root, sObj.hooves, gy);
+      }
+      state.soldierLeadPos.set(0.0, colliders.sampleGroundY(0.0, leadZ, 12), leadZ);
+      state.soldierCenterPos.set(0.0, colliders.sampleGroundY(0.0, leadZ - 1.9, 12), leadZ - 1.9);
     }
+
+    // Distant blue carriage point-of-light glow (Panel 12 only) & pure-time ending fade-out
+    const blueGlow = t < p12Start - 0.3 ? 0 : smoothstep(p12Start - 0.3, p12Start + 0.6, t);
+    state.carriageBlueGlow = blueGlow;
+    if (carriageBlueGlow) {
+      carriageBlueGlow.visible = blueGlow > 1e-3;
+      carriageBlueGlow.position.set(state.carriagePos.x, state.carriagePos.y + 2.4, state.carriagePos.z);
+      carriageBlueGlow.material.opacity = blueGlow * 0.95;
+      const pulse = 1 + 0.08 * Math.sin(t * 4.5);
+      carriageBlueGlow.scale.set(10.5 * pulse, 10.5 * pulse, 1);
+    }
+    if (carriageBlueLight) {
+      carriageBlueLight.visible = blueGlow > 1e-3;
+      carriageBlueLight.position.set(state.carriagePos.x, state.carriagePos.y + 2.8, state.carriagePos.z);
+      carriageBlueLight.intensity = blueGlow * 36;
+    }
+    state.fadeOpacity = t < p12End - 1.8 ? 0 : smoothstep(p12End - 1.8, p12End, t);
 
     // 2. Doors & clock strike pulse
     const clockPulse = t < 7 ? Math.pow(Math.max(0, Math.sin(t * Math.PI * 0.85)), 4) : 0;
@@ -1004,6 +1127,7 @@ export function createTimelineDirector({
       slipperLightOffset,
       princeArchKey,
       carriagePos: state.carriagePos,
+      gateChaseIntensity: inChaseEnding ? 32 : 0,
     });
 
     if (seatedTestOverride) return state;
@@ -1596,6 +1720,7 @@ export function createTimelineDirector({
           slipperLightOffset,
           princeArchKey: 18,
           carriagePos: state.carriagePos,
+          gateChaseIntensity: inChaseEnding ? 32 : 0,
         });
       }
     }

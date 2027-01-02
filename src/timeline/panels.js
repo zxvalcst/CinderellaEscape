@@ -8,7 +8,7 @@
  */
 
 export const TOTAL_DURATION = 102.2; // ~1:42.2 (Panels 1–10 active)
-export const ACTIVE_DURATION = 85.2; // Panels 1–10 implemented!
+export const ACTIVE_DURATION = 102.2; // All 12/12 panels implemented!
 
 export const PANELS = [
   {
@@ -106,7 +106,7 @@ export const PANELS = [
     title: 'Mounted soldiers give chase',
     start: 85.2,
     end: 95.2,
-    implemented: false,
+    implemented: true,
     cutAtEnd: false,
     rubric: ['yaw', 'roll', 'shadow'],
   },
@@ -115,7 +115,7 @@ export const PANELS = [
     title: 'Ending',
     start: 95.2,
     end: 102.2,
-    implemented: false,
+    implemented: true,
     cutAtEnd: false,
     rubric: ['pitch', 'zoom out', 'ambient', 'environment'],
   },

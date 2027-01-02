@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cinderella Escape — Palace Escape (Panels 1–6)</title>
+    <title>Cinderella Escape — Palace Escape (Panels 1–12)</title>
     <style>
       :root {
         color-scheme: dark;
@@ -234,6 +234,15 @@
         gap: 10px;
         z-index: 30;
       }
+      /* Pure-time Panel 12 ending fade-out overlay (below HUD so seek bar remains usable) */
+      #fade-overlay {
+        position: fixed;
+        inset: 0;
+        background: #04070f;
+        opacity: 0;
+        pointer-events: none;
+        z-index: 5;
+      }
       .loading.hidden {
         display: none;
       }
@@ -252,6 +261,7 @@
   </head>
   <body>
     <canvas id="canvas"></canvas>
+    <div id="fade-overlay"></div>
 
     <button id="btn-toggle-ui" class="btn-show-ui" type="button" title="Toggle UI (H)">Hide UI</button>
 
@@ -259,7 +269,7 @@
       <div class="hud-head">
         <div>
           <h1>Cinderella Escape</h1>
-          <div class="sub">Panels 1–6 (0:00–0:54.0)</div>
+          <div class="sub">Panels 1–12 (0:00–1:42.2)</div>
         </div>
         <button id="btn-debug-collapse" type="button">Debug</button>
       </div>
