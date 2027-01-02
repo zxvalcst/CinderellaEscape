@@ -167,6 +167,18 @@
   - Implemented Panel 11 (`85.2–95.2s`, low gate framing → west clear-lane yaw pan with decaying hoofbeat roll shake) and Panel 12 (`95.2–102.2s`, exact handoff from P11 end → fast-lift wide crane-up, pitch-down, zoom-out framing palace, receding soldiers, and distant blue carriage light) in `src/camera/shots.js`.
   - Rebuilt (`npm run build` passed in `1.92s`) and verified all geometric clearances mathematically (`minRiderCenterDist = 1.54 m`, `gateClearance = 0.80 m`, `lampClearance = 1.89 m`, `fountainRimClearance = 2.28 m`, `roadEndMargin = 5.20 m`). Browser screenshot check was skipped per user instruction.
 
+- **Session 18 (Panels 11 & 12 revised to match `docs/refs/panel11-12.mp4`; Panels 1–10 untouched; build passed, browser subagent skipped per user instruction):**
+  - Inspected `docs/refs/panel11-12.mp4` (`00:00–00:09`): fountain-side right→left chase (`00:00–00:01`), low gate-front charge (`00:02–00:03`), symmetrical rear gate departure looking down `Long_Road` (`00:04–00:05`), vertical crane-up into high aerial along the lantern-lined road (`00:06–00:08`), and wide side sweep showing the palace & receding blue carriage glow (`00:09`).
+  - `src/actors/timelineActors.js`:
+    - Replaced the straight `z = 1.5` soldier spawn with `p11FountainCurve` (`CatmullRomCurve3`, `39.83 m`) sweeping cleanly around the east (`+X`) side of `Fountain_Basin`, straightening onto `x = 0` before `Gate_Left/Right`, and charging straight south (`+Z`) down `Long_Road` at `6.5 m/s` (`p11LeadStartDist = 6.5`, max `z = 84.17 < 165`).
+    - Tightened formation slightly around the fountain curve (`0.78×`) before opening to the full V-wedge for the gate (`minFountainRimClearance = 2.37 m`, `minFountainLampClearance = 1.84 m`, `minGateClearance = 1.00 m`, `minRoadLampClearance = 2.09 m`, `minRiderCenterDist = 1.05 m`).
+    - Kept `groundHorseByHooves()` grounding the hooves while computing `soldierLeadPos` and `soldierCenterPos` strictly from flat `colliders.sampleGroundY(...)` so the camera never bobs with horse running/trotting.
+    - Started `carriageBlueGlow` fading in smoothly right before Beat 11c (`~91.9s`) so the distant pale-blue carriage dot is already visible down `Long_Road`.
+  - `src/camera/shots.js`:
+    - **Panel 11 (`85.2–95.2s`):** Beat 11a (`85.2–88.8s`) outer east (`+X`) smooth side-tracking past the glowing fountain (riders move right→left, constant target `y = 1.85`); Beat 11b (`88.8–92.0s`) cut to low dead-center gate-front charge (`z = 23.2→25.0`, `minBeat11bLeadGap = 7.13 m`) with a single gentle smooth roll wave (`≤ 0.55°`, rapid hoofbeat shake removed); Beat 11c (`92.0–95.2s`) cut behind the riders looking straight south (`+Z`) through the open gate down the lantern-lined road.
+    - **Panel 12 (`95.2–102.2s`):** Exact continuous handoff from Beat 11c (`(0, 7.6, 5.0)`, target `(0, 2.0, 62.0)`, `fov = 50`); Phase 12a (`95.2–98.8s`) smooth vertical crane-up above the gate along the symmetrical lantern avenue; Phase 12b (`98.8–102.2s`) high wide aerial sweep to `(-96, 58, 16)` framing the palace, receding soldiers, and distant blue carriage light before fade-out.
+  - Verified mathematical clearances and exact P11→P12 handoff (`true`); `npm run build` passed (`✓ built in 3.19s`).
+
 ## Next
 - Visually review Panels 11 & 12 live in the browser (`0:00 → 1:42.2`) to fine-tune framing, horse brightness, blue carriage glow size, and Panel 11/12 continuous playback.
 

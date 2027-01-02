@@ -595,72 +595,116 @@ export function createShotCameraController(camera, colliders) {
         near = 0.35;
       }
     } else if (panelId === 11) {
-      // Panel 11 (85.2–95.2s): Low gate-side shot matching docs/refs/panel11_soldiers_chasing.png!
-      //   - Starts centered outside the open iron gate looking north (-Z) toward the glowing
-      //     fountain & grand staircase as the 9-rider V-wedge charges through.
-      //   - Glides cleanly into the west clear lane (x = -4.55, between outer rider -3.59 and
-      //     LampPost_road-1_* at -5.48) and yaws smoothly south (+Z) tracking them down Long_Road.
-      //   - Pure-time hoofbeat roll shake peaks as the cavalry thunders past, decaying to 0 at end
-      //     for an exact seamless handoff into Panel 12.
+      // Panel 11 (85.2–95.2s): Matches docs/refs/panel11-12.mp4 (00:00–00:05) with smooth motion
+      // (zero horse gallop bounce, zero rapid hoofbeat shake):
+      //   - Beat 11a (85.2–88.8s): Outer east (+X) side-tracking shot beside the glowing fountain;
+      //     riders sweep RIGHT -> LEFT around the fountain water jets toward the gate.
+      //   - Beat 11b (88.8–92.0s): CUT to low dead-center shot outside the open iron gate looking
+      //     north (-Z) back at the fountain as the 9-rider V-wedge charges straight out.
+      //   - Beat 11c (92.0–95.2s): CUT behind the riders centered on the gate axis looking straight
+      //     south (+Z) down the lantern-lined Long_Road toward Cinderella's distant blue glow.
       const p11Start = ctx.panel.start;
-      const p11Dur = Math.max(0.1, ctx.panel.end - p11Start);
-      const local = Math.max(0, t - p11Start);
-      const u = Math.min(1, local / p11Dur);
-      const center = actorState.soldierCenterPos ?? { x: 0, y: 0, z: 1.5 };
+      const p11End = ctx.panel.end;
+      const gateCutT = actorState.p11GateCutTime ?? (p11Start + 3.6);
+      const rearCutT = actorState.p11RearCutTime ?? (p11Start + 6.8);
+      const center = actorState.soldierCenterPos ?? { x: 8.35, y: 0, z: -20.9 };
 
-      const shiftU = easeInOutCubic(smoothstep(0.06, 0.24, u));
-      const panU = easeInOutCubic(smoothstep(0.10, 0.42, u));
-      const postPassU = easeInOutCubic(smoothstep(0.42, 1.0, u));
-
-      // Clear lane z=18.8..20.8 stays between LampPost_road-1_0 (15.0) and LampPost_road-1_1 (24.0)
-      pos.set(
-        THREE.MathUtils.lerp(0.0, -4.55, shiftU),
-        THREE.MathUtils.lerp(2.15, 2.55, postPassU),
-        THREE.MathUtils.lerp(18.8, 20.8, postPassU)
-      );
-
-      const aimX = THREE.MathUtils.lerp(0.0, center.x, panU);
-      const aimY = THREE.MathUtils.lerp(2.05, 1.55, panU);
-      const aimZ = THREE.MathUtils.lerp(-1.2, center.z, panU);
-      target.set(aimX, aimY, aimZ);
-
-      fov = THREE.MathUtils.lerp(44, 44, u);
-      // Hoofbeat roll shake strongest as horses pass gate/camera (~1.8–4.0s), smoothly 0 at t=p11End
-      const shakeEnv = Math.sin(Math.min(1, local / 6.5) * Math.PI) * (1 - smoothstep(0.70, 1.0, u));
-      roll = THREE.MathUtils.degToRad(
-        shakeEnv * (1.45 * Math.sin(local * 14.5) + 0.65 * Math.sin(local * 27.3 + 0.7))
-      );
-      near = 0.8;
+      if (t < gateCutT) {
+        const u = Math.min(1, Math.max(0, (t - p11Start) / Math.max(0.1, gateCutT - p11Start)));
+        const su = easeInOutCubic(u);
+        pos.set(
+          THREE.MathUtils.lerp(18.6, 17.8, su),
+          THREE.MathUtils.lerp(2.35, 2.50, su),
+          THREE.MathUtils.lerp(-18.2, -2.5, su)
+        );
+        // Smooth flat-ground target blending riders with fountain center (zero horse vertical bounce)
+        const aimX = THREE.MathUtils.lerp(center.x * 0.45, center.x * 0.55, su);
+        const aimZ = THREE.MathUtils.lerp(center.z - 0.5, center.z + 0.5, su);
+        target.set(aimX, 1.85, aimZ);
+        fov = THREE.MathUtils.lerp(46, 44, su);
+        roll = 0;
+        near = 0.8;
+      } else if (t < rearCutT) {
+        const u = Math.min(1, Math.max(0, (t - gateCutT) / Math.max(0.1, rearCutT - gateCutT)));
+        const su = easeInOutCubic(u);
+        pos.set(
+          0.0,
+          THREE.MathUtils.lerp(2.05, 2.35, su),
+          THREE.MathUtils.lerp(23.2, 25.0, su)
+        );
+        target.set(
+          0.0,
+          THREE.MathUtils.lerp(2.00, 1.75, su),
+          THREE.MathUtils.lerp(-3.5, 4.5, su)
+        );
+        fov = THREE.MathUtils.lerp(42, 46, su);
+        // Gentle single smooth roll wave (keeps rubric roll subtle & completely smooth)
+        roll = THREE.MathUtils.degToRad(0.55 * Math.sin(u * Math.PI));
+        near = 0.8;
+      } else {
+        const u = Math.min(1, Math.max(0, (t - rearCutT) / Math.max(0.1, p11End - rearCutT)));
+        const su = easeInOutCubic(u);
+        pos.set(
+          0.0,
+          THREE.MathUtils.lerp(4.6, 7.6, su),
+          THREE.MathUtils.lerp(6.8, 5.0, su)
+        );
+        target.set(
+          0.0,
+          THREE.MathUtils.lerp(2.2, 2.0, su),
+          THREE.MathUtils.lerp(48.0, 62.0, su)
+        );
+        fov = THREE.MathUtils.lerp(48, 50, su);
+        roll = 0;
+        near = 0.8;
+      }
     } else if (panelId === 12) {
-      // Panel 12 (95.2–102.2s): Continuous crane-up, pitch-down & zoom-out (exact handoff from P11!).
-      //   - Starts at exact Panel 11 end pose: pos(-4.55, 2.55, 20.8), target(0, 1.55, 77.6), fov 44, near 0.8.
-      //   - Lifts quickly above road lamps & gate, swings wide to the west (-X) so the entire moonlit
-      //     palace (left, z=-126), fountain, open gate, receding 9 soldiers, and the distant blue glow
-      //     of Cinderella's carriage far along Long_Road (right, z=156) are ALL framed simultaneously!
+      // Panel 12 (95.2–102.2s): Matches docs/refs/panel11-12.mp4 (00:06–00:09).
+      //   - Exact continuous handoff from Panel 11c end pose: pos(0, 7.6, 5.0), target(0, 2.0, 62.0), fov 50.
+      //   - Phase 12a (95.2–98.8s): Smooth vertical crane-up above the gate/courtyard looking
+      //     symmetrically down the twin lantern-lined Long_Road.
+      //   - Phase 12b (98.8–102.2s): High wide aerial sweep west (-X) revealing palace, receding
+      //     soldiers, and distant pale-blue carriage point of light before fade-out.
       const p12Start = ctx.panel.start;
-      const p12Dur = Math.max(0.1, ctx.panel.end - p12Start);
-      const u = easeInOutCubic(Math.min(1, Math.max(0, (t - p12Start) / p12Dur)));
-      const liftU = Math.pow(u, 0.68); // lifts above lamps/trees early before sweeping wide
-      const endCenterZ = 1.5 + (p12Start - (actorState.p11Start ?? 85.2)) * 7.8 - 1.9; // 77.6
+      const p12End = ctx.panel.end;
+      const p12Mid = p12Start + (p12End - p12Start) * 0.514; // ~98.8s (3.6s crane + 3.4s wide sweep)
 
-      pos.set(
-        THREE.MathUtils.lerp(-4.55, -148.0, u),
-        THREE.MathUtils.lerp(2.55, 78.0, liftU),
-        THREE.MathUtils.lerp(20.8, 44.0, u)
-      );
-      target.set(
-        THREE.MathUtils.lerp(0.0, 0.0, u),
-        THREE.MathUtils.lerp(1.55, 5.0, u),
-        THREE.MathUtils.lerp(endCenterZ, 20.0, u)
-      );
-      fov = THREE.MathUtils.lerp(44, 58, u);
-      roll = 0;
-      near = THREE.MathUtils.lerp(0.8, 1.0, Math.min(1, u * 4));
+      if (t < p12Mid) {
+        const u = easeInOutCubic(Math.min(1, Math.max(0, (t - p12Start) / Math.max(0.1, p12Mid - p12Start))));
+        pos.set(
+          0.0,
+          THREE.MathUtils.lerp(7.6, 38.0, u),
+          THREE.MathUtils.lerp(5.0, -4.0, u)
+        );
+        target.set(
+          0.0,
+          THREE.MathUtils.lerp(2.0, 3.0, u),
+          THREE.MathUtils.lerp(62.0, 72.0, u)
+        );
+        fov = THREE.MathUtils.lerp(50, 52, u);
+        roll = 0;
+        near = THREE.MathUtils.lerp(0.8, 1.0, Math.min(1, u * 3));
+      } else {
+        const u = easeInOutCubic(Math.min(1, Math.max(0, (t - p12Mid) / Math.max(0.1, p12End - p12Mid))));
+        pos.set(
+          THREE.MathUtils.lerp(0.0, -96.0, u),
+          THREE.MathUtils.lerp(38.0, 58.0, u),
+          THREE.MathUtils.lerp(-4.0, 16.0, u)
+        );
+        target.set(
+          0.0,
+          THREE.MathUtils.lerp(3.0, 4.0, u),
+          THREE.MathUtils.lerp(72.0, 42.0, u)
+        );
+        fov = THREE.MathUtils.lerp(52, 56, u);
+        roll = 0;
+        near = 1.0;
+      }
     } else {
       // Fallback safety pose (holds final Panel 12 frame)
-      pos.set(-148.0, 78.0, 44.0);
-      target.set(0.0, 5.0, 20.0);
-      fov = 58;
+      pos.set(-96.0, 58.0, 16.0);
+      target.set(0.0, 4.0, 42.0);
+      fov = 56;
       roll = 0;
       near = 1.0;
     }

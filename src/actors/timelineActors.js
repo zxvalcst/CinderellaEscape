@@ -386,19 +386,20 @@ export function createTimelineDirector({
     ].filter(Boolean),
   }));
   // V-wedge cavalry formation matching docs/refs/panel11_soldiers_chasing.png:
-  //   - All 9 riders fit comfortably through the open gate (±4.39 m) & road lamps (±5.48 m)
-  //   - Rear row starts cleanly south of Fountain_Basin (maxZ = -4.55)
-  //   - Minimum center-to-center spacing >= 1.85 m (> 2x width 0.88 m, zero clipping!)
+  //   - Used as (lat = lateral offset, dz = longitudinal offset behind lead rider)
+  //   - Narrows slightly around the fountain curve (latScale) so inner riders clear
+  //     LampPost_fountain* (r <= 7.57 m) with generous room, then opens cleanly into
+  //     the full V-wedge fitting comfortably through Gate_Left/Right (±4.39 m)!
   const SOLDIER_FORMATION = [
     { x: 0.00,  dz: 0.00,  phase: 0.00 }, // 0: lead center
-    { x: -1.60, dz: -1.05, phase: 0.17 }, // 1: front inner left
-    { x: 1.60,  dz: -1.10, phase: 0.31 }, // 2: front inner right
-    { x: -3.15, dz: -2.05, phase: 0.09 }, // 3: front outer left
-    { x: 3.15,  dz: -2.15, phase: 0.24 }, // 4: front outer right
-    { x: -2.30, dz: -3.45, phase: 0.36 }, // 5: rear left
-    { x: -0.78, dz: -3.80, phase: 0.12 }, // 6: rear mid-left
-    { x: 0.78,  dz: -3.75, phase: 0.29 }, // 7: rear mid-right
-    { x: 2.30,  dz: -3.50, phase: 0.05 }, // 8: rear right
+    { x: -1.55, dz: -1.65, phase: 0.17 }, // 1: front inner left
+    { x: 1.55,  dz: -1.70, phase: 0.31 }, // 2: front inner right
+    { x: -2.95, dz: -3.20, phase: 0.09 }, // 3: front outer left
+    { x: 2.95,  dz: -3.30, phase: 0.24 }, // 4: front outer right
+    { x: -2.20, dz: -5.85, phase: 0.36 }, // 5: rear left
+    { x: -0.86, dz: -6.10, phase: 0.12 }, // 6: rear mid-left
+    { x: 0.86,  dz: -6.05, phase: 0.29 }, // 7: rear mid-right
+    { x: 2.20,  dz: -5.90, phase: 0.05 }, // 8: rear right
   ];
   const _hoofTmp = new THREE.Vector3();
   function groundHorseByHooves(root, hooves, groundY) {
@@ -711,8 +712,44 @@ export function createTimelineDirector({
   const p11End = p11Panel.end;                  // 95.2s
   const p12Start = p12Panel.start;              // 95.2s
   const p12End = p12Panel.end;                  // 102.2s
-  const p11LeadStartZ = 1.5;                    // rear row starts at z=-2.3 (>2.2m clear of Fountain_Basin -4.55)
-  const p11SoldierSpeed = 7.8;                  // m/s: reaches +79.5m (P11) -> +134.1m (P12, inside Long_Road maxZ=165)
+  // Panel 11 cavalry path matching docs/refs/panel11-12.mp4:
+  //   1) Sweeps cleanly around the EAST (+X) side of Fountain_Basin (0, -11.45, r=6.9; lamps r<=7.57)
+  //      so a camera on the outer +X side sees riders moving RIGHT->LEFT with glowing fountain behind!
+  //   2) Straightens onto x=0 well before Gate_Left/Right (z=9.46..14.1, x=±4.39)
+  //   3) Charges straight south (+Z) down Long_Road (maxZ=165) toward Cinderella's carriage glow.
+  const p11FountainCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(2.8, 0, -24.2),   // behind fountain near stairs foot
+    new THREE.Vector3(7.4, 0, -21.8),   // north-east sweep entering frame right
+    new THREE.Vector3(11.3, 0, -16.8),  // clearing LampPost_fountain5 (3.62,-17.73)
+    new THREE.Vector3(12.2, 0, -11.45), // broadside east of glowing fountain (4.6m clear of lamp0)
+    new THREE.Vector3(10.6, 0, -5.6),   // clearing LampPost_fountain1 (3.62,-5.17)
+    new THREE.Vector3(6.2, 0, -0.6),    // turning toward the gate axis
+    new THREE.Vector3(2.2, 0, 3.0),     // aligning cleanly onto center line
+    new THREE.Vector3(0.0, 0, 7.0),     // dead-center before open gate
+  ], false, 'centripetal', 0.5);
+  const p11CurveLen = p11FountainCurve.getLength();
+  const p11CurveEndZ = 7.0;
+  const p11LeadStartDist = 6.5;                 // lead rider begins already visible NE of fountain
+  const p11SoldierSpeed = 6.5;                  // m/s: smooth energetic gallop, clears gate & camera cleanly
+  const p11GateCutTime = p11Start + 3.6;        // 88.8s: CUT to low front-on gate charge
+  const p11RearCutTime = p11Start + 6.8;        // 92.0s: CUT behind soldiers looking down Long_Road
+  function sampleSoldierPath(s, outPos, outTan) {
+    if (s <= p11CurveLen) {
+      const u = Math.max(0, Math.min(1, s / p11CurveLen));
+      p11FountainCurve.getPointAt(u, outPos);
+      p11FountainCurve.getTangentAt(u, outTan);
+      return u;
+    }
+    const extra = s - p11CurveLen;
+    outPos.set(0.0, 0.0, p11CurveEndZ + extra);
+    outTan.set(0.0, 0.0, 1.0);
+    return 1.0;
+  }
+  const p11StartCenterPos = new THREE.Vector3();
+  const p11StartLeadPos = new THREE.Vector3();
+  const _sInitTan = new THREE.Vector3();
+  sampleSoldierPath(p11LeadStartDist, p11StartLeadPos, _sInitTan);
+  sampleSoldierPath(Math.max(0, p11LeadStartDist - 1.9), p11StartCenterPos, _sInitTan);
   const p8Start = p8Panel.start;                // 61.5s
   const p9Start = p9Panel.start;                // 71.5s
   const p9End = p9Panel.end;                    // 77.2s
@@ -834,10 +871,15 @@ export function createTimelineDirector({
     p10End,
     p11Start,
     p11End,
+    p11GateCutTime,
+    p11RearCutTime,
+    p11SoldierSpeed,
+    p11CurveLen,
+    p11LeadStartDist,
     p12Start,
     p12End,
-    soldierLeadPos: new THREE.Vector3(0, 0, p11LeadStartZ),
-    soldierCenterPos: new THREE.Vector3(0, 0, p11LeadStartZ - 1.9),
+    soldierLeadPos: p11StartLeadPos.clone(),
+    soldierCenterPos: p11StartCenterPos.clone(),
     carriageBlueGlow: 0,
     fadeOpacity: 0,
     princeHeadPos: new THREE.Vector3(0, 6.65, -48.95),
@@ -993,27 +1035,39 @@ export function createTimelineDirector({
     }
 
     // Mounted soldiers (Panels 11–12): exact 1.0x native `Run` clip speed (0.433s loop)
-    // Gallop in V-wedge formation south (+Z) through open iron gate down Long_Road
+    // Curve smoothly around the EAST (+X) side of Fountain_Basin, straighten onto x=0,
+    // then charge south (+Z) through the open iron gate down Long_Road.
     if (inChaseEnding) {
       const localChase = Math.max(0, t - p11Start);
-      const leadZ = p11LeadStartZ + localChase * p11SoldierSpeed;
+      const leadS = p11LeadStartDist + localChase * p11SoldierSpeed;
       for (let i = 0; i < soldierEntries.length; i++) {
         const sObj = soldierEntries[i];
         const cfg = SOLDIER_FORMATION[i % SOLDIER_FORMATION.length];
-        const sx = cfg.x;
-        const sz = leadZ + cfg.dz;
+        const sHorse = Math.max(0, leadS + cfg.dz);
+        const curveU = sampleSoldierPath(sHorse, pTmp, tanTmp);
+        // Slightly tighter column around fountain curve (0.78×), opening into full V-wedge for gate
+        const latScale = THREE.MathUtils.lerp(0.78, 1.0, smoothstep(0.60, 0.96, curveU));
+        const lat = cfg.x * latScale;
+        // Right-hand perpendicular vector in XZ plane: (tz, -tx) -> positive lat = right of motion
+        const sx = pTmp.x - tanTmp.z * lat;
+        const sz = pTmp.z + tanTmp.x * lat;
         const gy = colliders.sampleGroundY(sx, sz, 12);
         sObj.root.position.set(sx, gy, sz);
-        sObj.root.rotation.y = 0.0; // verified +Z forward axis in soldier_horse.glb!
+        sObj.root.rotation.y = Math.atan2(tanTmp.x, tanTmp.z); // verified +Z forward axis in soldier_horse.glb
         setMixerClipTime(sObj.entry, 'Run', localChase + cfg.phase, { loop: true });
         groundHorseByHooves(sObj.root, sObj.hooves, gy);
       }
-      state.soldierLeadPos.set(0.0, colliders.sampleGroundY(0.0, leadZ, 12), leadZ);
-      state.soldierCenterPos.set(0.0, colliders.sampleGroundY(0.0, leadZ - 1.9, 12), leadZ - 1.9);
+      // Smooth ground-level tracking positions (never follow horse gallop bounce!)
+      sampleSoldierPath(leadS, pTmp, tanTmp);
+      state.soldierLeadPos.set(pTmp.x, colliders.sampleGroundY(pTmp.x, pTmp.z, 12), pTmp.z);
+      sampleSoldierPath(Math.max(0, leadS - 1.9), pTmp, tanTmp);
+      state.soldierCenterPos.set(pTmp.x, colliders.sampleGroundY(pTmp.x, pTmp.z, 12), pTmp.z);
     }
 
-    // Distant blue carriage point-of-light glow (Panel 12 only) & pure-time ending fade-out
-    const blueGlow = t < p12Start - 0.3 ? 0 : smoothstep(p12Start - 0.3, p12Start + 0.6, t);
+    // Distant blue carriage point-of-light glow (visible down Long_Road from Beat 11c through Panel 12)
+    // and pure-time ending fade-out
+    const blueGlowStart = p11RearCutTime - 0.1;
+    const blueGlow = t < blueGlowStart ? 0 : smoothstep(blueGlowStart, blueGlowStart + 1.0, t);
     state.carriageBlueGlow = blueGlow;
     if (carriageBlueGlow) {
       carriageBlueGlow.visible = blueGlow > 1e-3;
